@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-pdf/
-web/public/data/
+web/src/generated/
 web/public/pdf/
 *.log

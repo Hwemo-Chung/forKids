@@ -85,6 +85,21 @@ export function loadHangul() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hangul/lessons.json'), 'utf8'));
 }
 
+export function kanjiIn(units) {
+  const text = units.flatMap((u) => [u.titleJa, ...u.ja, ...u.terms.map((t) => t.ja)]).join('').replace(/《[^》]*》/g, '');
+  return new Set([...text].filter((c) => HAN.test(c) && c !== '々'));
+}
+
+export function loadStrokes(units) {
+  const strokes = {};
+  for (const c of kanjiIn(units)) {
+    const file = path.join(ROOT, 'node_modules/@madcat/kanjivg/dist/main', `${c.codePointAt(0).toString(16).padStart(5, '0')}.svg`);
+    if (!fs.existsSync(file)) continue;
+    strokes[c] = [...fs.readFileSync(file, 'utf8').matchAll(/<path[^>]*?\sd="([^"]+)"/g)].map((m) => m[1]);
+  }
+  return strokes;
+}
+
 const GRID_COLUMNS = 15;
 export function validateHangul(lessons) {
   return lessons.flatMap((l) => [

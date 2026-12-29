@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, SUBJECTS, HAN, loadUnits, loadHangul, validate, validateHangul } from './lib.mjs';
+import { ROOT, SUBJECTS, kanjiIn, loadUnits, loadHangul, loadStrokes, validate, validateHangul } from './lib.mjs';
+import { buildFonts } from './build-fonts.mjs';
 
 const units = loadUnits();
 const hangul = loadHangul();
@@ -13,18 +14,20 @@ const count = SUBJECTS.map((s) => `${s.ko} ${units.filter((u) => u.subject === s
 console.log(`검사 통과: ${units.length}단원 (${count})`);
 if (process.argv.includes('--check')) process.exit(0);
 
-const kanji = new Set(units.flatMap((u) => [u.titleJa, ...u.ja, ...u.terms.map((t) => t.ja)])
-  .join('').replace(/《[^》]*》/g, '').split('').filter((c) => HAN.test(c) && c !== '々'));
-const strokes = {};
-for (const c of kanji) {
-  const file = path.join(ROOT, 'node_modules/@madcat/kanjivg/dist/main', `${c.codePointAt(0).toString(16).padStart(5, '0')}.svg`);
-  if (!fs.existsSync(file)) continue;
-  strokes[c] = [...fs.readFileSync(file, 'utf8').matchAll(/<path[^>]*?\sd="([^"]+)"/g)].map((m) => m[1]);
-}
-const out = path.join(ROOT, 'web/public/data');
+const out = path.join(ROOT, 'web/src/generated');
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, 'content.json'), JSON.stringify({ subjects: SUBJECTS, units, strokes, hangul }));
+const write = (name, value) => fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(value));
+write('index', { subjects: SUBJECTS, hangul,
+  units: units.map(({ id, subject, week, title, titleJa, quiz }) => ({ id, subject, week, title, titleJa, questions: quiz.length })) });
+const strokes = loadStrokes(units);
+for (const s of SUBJECTS) {
+  const list = units.filter((u) => u.subject === s.id).map(({ checks, where, ...u }) => ({ ...u, quiz: u.quiz.map(({ where: _, ...q }) => q) }));
+  write(`units-${s.id}`, list);
+  write(`strokes-${s.id}`, Object.fromEntries([...kanjiIn(list)].filter((c) => strokes[c]).map((c) => [c, strokes[c]])));
+}
+const source = path.join(ROOT, 'web/src');
+await buildFonts(JSON.stringify([SUBJECTS, units, hangul]) + fs.readdirSync(source).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(source, f), 'utf8')).join(''), out);
 
 const glossary = units.flatMap((u) => u.terms.map((t) => ({ subject: u.subject, unit: u.id, ...t })));
 fs.writeFileSync(path.join(ROOT, 'curriculum/glossary.json'), `${JSON.stringify(glossary, null, 1)}\n`);
-console.log(`한자 ${Object.keys(strokes).length}/${kanji.size}자 획순, 용어 ${glossary.length}개`);
+console.log(`한자 ${Object.keys(strokes).length}/${kanjiIn(units).size}자 획순, 용어 ${glossary.length}개`);
