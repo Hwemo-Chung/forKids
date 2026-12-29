@@ -512,6 +512,518 @@
   "extra": "慰勞"
  },
  {
+  "subject": "korean",
+  "unit": "korean-17",
+  "word": "국어사전",
+  "ja": "国語辞典《こくごじてん》",
+  "meaning": "낱말의 뜻을 차례대로 풀이해 놓은 책",
+  "extra": "國語辭典"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-17",
+  "word": "고명",
+  "ja": "料理《りょうり》のかざり",
+  "meaning": "음식을 보기 좋고 맛있게 하려고 위에 올리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-17",
+  "word": "얹다",
+  "ja": "上《うえ》にのせる",
+  "meaning": "위에 올려놓다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-17",
+  "word": "기본형",
+  "ja": "言《い》い切《き》りの形《かたち》",
+  "meaning": "'-다'로 끝나는, 낱말의 바탕이 되는 꼴",
+  "extra": "基本形"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-18",
+  "word": "문단",
+  "ja": "段落《だんらく》",
+  "meaning": "한 가지 내용을 이야기하는 문장들의 묶음",
+  "extra": "文段"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-18",
+  "word": "뒷받침 문장",
+  "ja": "くわしく説明《せつめい》する文《ぶん》",
+  "meaning": "중심 문장을 자세히 풀어 주는 문장",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-18",
+  "word": "보자기",
+  "ja": "ふろしき",
+  "meaning": "물건을 싸는 네모난 천",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-18",
+  "word": "조각보",
+  "ja": "布《ぬの》をつなぎ合《あ》わせたふろしき",
+  "meaning": "여러 천 조각을 이어 만든 보자기",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-19",
+  "word": "이어 주는 말",
+  "ja": "つなぎ言葉《ことば》",
+  "meaning": "문장과 문장을 이어 주는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-19",
+  "word": "그래서",
+  "ja": "だから・それで",
+  "meaning": "앞의 일이 까닭이 되어 뒤의 일이 일어날 때 쓰는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-19",
+  "word": "하지만",
+  "ja": "でも・しかし",
+  "meaning": "앞의 내용과 뒤의 내용이 서로 맞설 때 쓰는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-19",
+  "word": "그리고",
+  "ja": "そして",
+  "meaning": "앞의 내용에 뒤의 내용을 나란히 덧붙일 때 쓰는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-20",
+  "word": "꾸며 주는 말",
+  "ja": "修飾語《しゅうしょくご》",
+  "meaning": "뒤에 오는 말의 뜻을 더 자세하게 해 주는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-20",
+  "word": "게시판",
+  "ja": "けいじ板《ばん》",
+  "meaning": "여러 사람에게 알리는 글을 붙이는 판",
+  "extra": "揭示板"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-20",
+  "word": "손등",
+  "ja": "手《て》のこう",
+  "meaning": "손바닥의 반대쪽",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-20",
+  "word": "조심조심",
+  "ja": "そっと、気《き》をつけて",
+  "meaning": "잘못되지 않게 아주 조심하는 모양",
+  "extra": "操心操心"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-21",
+  "word": "표정",
+  "ja": "表情《ひょうじょう》",
+  "meaning": "마음이 얼굴에 드러난 모습",
+  "extra": "表情"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-21",
+  "word": "말투",
+  "ja": "話《はな》し方《かた》",
+  "meaning": "말하는 태도나 버릇",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-21",
+  "word": "대본",
+  "ja": "台本《だいほん》",
+  "meaning": "연극을 하려고 인물의 말과 움직임을 적은 글",
+  "extra": "臺本"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-21",
+  "word": "엎지르다",
+  "ja": "こぼす",
+  "meaning": "그릇에 담긴 물 따위를 쏟다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-22",
+  "word": "전기문",
+  "ja": "伝記《でんき》",
+  "meaning": "실제로 살았던 사람의 삶을 적은 글",
+  "extra": "傳記文"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-22",
+  "word": "뭍",
+  "ja": "陸《りく》・本土《ほんど》",
+  "meaning": "섬이 아닌 큰 땅",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-22",
+  "word": "흉년",
+  "ja": "不作《ふさく》の年《とし》",
+  "meaning": "농사가 잘되지 않아 먹을 것이 모자란 해",
+  "extra": "凶年"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-22",
+  "word": "소원",
+  "ja": "願《ねが》い",
+  "meaning": "이루어지기를 바라는 일",
+  "extra": "所願"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-23",
+  "word": "사회자",
+  "ja": "司会者《しかいしゃ》",
+  "meaning": "회의를 차례에 맞게 이끄는 사람",
+  "extra": "司會者"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-23",
+  "word": "기록자",
+  "ja": "記録係《きろくがかり》",
+  "meaning": "회의에서 나온 말을 적는 사람",
+  "extra": "記錄者"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-23",
+  "word": "주제",
+  "ja": "議題《ぎだい》",
+  "meaning": "회의에서 함께 이야기할 거리",
+  "extra": "主題"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-23",
+  "word": "다수결",
+  "ja": "多数決《たすうけつ》",
+  "meaning": "더 많은 사람이 고른 쪽으로 정하는 방법",
+  "extra": "多數決"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-24",
+  "word": "관용 표현",
+  "ja": "慣用句《かんようく》",
+  "meaning": "둘 이상의 낱말이 합쳐져 새로운 뜻으로 굳어진 말",
+  "extra": "慣用表現"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-24",
+  "word": "손이 크다",
+  "ja": "気前《きまえ》がいい",
+  "meaning": "무엇이든 넉넉하게 마련하다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-24",
+  "word": "발이 넓다",
+  "ja": "顔《かお》が広《ひろ》い",
+  "meaning": "아는 사람이 많다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-24",
+  "word": "입이 무겁다",
+  "ja": "口《くち》がかたい",
+  "meaning": "비밀을 함부로 말하지 않다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-25",
+  "word": "설명하는 글",
+  "ja": "説明文《せつめいぶん》",
+  "meaning": "잘 모르는 사람이 알기 쉽게 풀어서 알려 주는 글",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-25",
+  "word": "란도셀",
+  "ja": "ランドセル",
+  "meaning": "일본의 많은 초등학생이 메는 책가방",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-25",
+  "word": "반듯하다",
+  "ja": "形《かたち》がきちんとしている",
+  "meaning": "비뚤어지거나 굽은 데가 없이 바르다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-25",
+  "word": "빠뜨리다",
+  "ja": "書《か》きわすれる・ぬかす",
+  "meaning": "넣어야 할 것을 넣지 않다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-26",
+  "word": "주장",
+  "ja": "主張《しゅちょう》",
+  "meaning": "자기의 의견을 굳게 내세우는 것",
+  "extra": "主張"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-26",
+  "word": "근거",
+  "ja": "根拠《こんきょ》",
+  "meaning": "주장을 뒷받침하는 까닭이나 사실",
+  "extra": "根據"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-26",
+  "word": "그늘막",
+  "ja": "日《ひ》よけ",
+  "meaning": "햇볕을 가리려고 치는 막",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-26",
+  "word": "온도",
+  "ja": "温度《おんど》",
+  "meaning": "따뜻하고 찬 정도를 나타낸 수",
+  "extra": "溫度"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-27",
+  "word": "글감",
+  "ja": "題材《だいざい》",
+  "meaning": "글로 쓸 만한 이야깃거리",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-27",
+  "word": "비유",
+  "ja": "たとえ",
+  "meaning": "어떤 것을 비슷한 다른 것에 빗대어 나타내는 방법",
+  "extra": "比喩"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-27",
+  "word": "대롱대롱",
+  "ja": "ぶらぶら",
+  "meaning": "작은 것이 매달려 가볍게 흔들리는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-27",
+  "word": "지은이",
+  "ja": "作者《さくしゃ》",
+  "meaning": "글이나 시를 지은 사람",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-28",
+  "word": "실마리",
+  "ja": "手《て》がかり",
+  "meaning": "모르는 일을 풀어 나가게 도와주는 것",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-28",
+  "word": "의심하다",
+  "ja": "うたがう",
+  "meaning": "정말 그런지 믿지 못하다",
+  "extra": "疑心하다"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-28",
+  "word": "깃털",
+  "ja": "羽《はね》",
+  "meaning": "새의 몸을 덮고 있는 털",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-28",
+  "word": "나란히",
+  "ja": "並《なら》んで",
+  "meaning": "여럿이 줄지어 가지런하게",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-29",
+  "word": "일기",
+  "ja": "日記《にっき》",
+  "meaning": "날마다 겪은 일과 느낌을 적는 글",
+  "extra": "日記"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-29",
+  "word": "생활문",
+  "ja": "生活文《せいかつぶん》",
+  "meaning": "생활에서 겪은 일을 자세히 쓴 글",
+  "extra": "生活文"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-29",
+  "word": "모",
+  "ja": "豆腐《とうふ》を数《かぞ》える「丁《ちょう》」",
+  "meaning": "두부나 묵을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-29",
+  "word": "으깨다",
+  "ja": "つぶす",
+  "meaning": "덩어리를 눌러 부스러뜨리다",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-30",
+  "word": "띄어쓰기",
+  "ja": "分《わ》かち書《が》き",
+  "meaning": "낱말과 낱말 사이를 띄어서 쓰는 일",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-30",
+  "word": "문자",
+  "ja": "メッセージ",
+  "meaning": "휴대 전화로 주고받는 짧은 글",
+  "extra": "文字"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-30",
+  "word": "게",
+  "ja": "カニ",
+  "meaning": "집게발이 있고 단단한 껍데기로 덮인 동물",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-30",
+  "word": "다발",
+  "ja": "束《たば》",
+  "meaning": "꽃이나 채소의 묶음, 또는 그것을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-31",
+  "word": "요약",
+  "ja": "要約《ようやく》",
+  "meaning": "글의 중요한 내용만 짧게 간추림",
+  "extra": "要約"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-31",
+  "word": "철새",
+  "ja": "わたり鳥《どり》",
+  "meaning": "철에 따라 사는 곳을 옮기는 새",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-31",
+  "word": "둥지",
+  "ja": "巣《す》",
+  "meaning": "새가 알을 낳고 새끼를 기르는 집",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-31",
+  "word": "이듬해",
+  "ja": "次《つぎ》の年《とし》",
+  "meaning": "바로 다음 해",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-32",
+  "word": "문집",
+  "ja": "文集《ぶんしゅう》",
+  "meaning": "여러 글을 모아 엮은 책",
+  "extra": "文集"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-32",
+  "word": "머리말",
+  "ja": "前書《まえが》き・はじめに",
+  "meaning": "책의 첫머리에 책을 만든 까닭 따위를 적은 글",
+  "extra": ""
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-32",
+  "word": "표지",
+  "ja": "表紙《ひょうし》",
+  "meaning": "책의 맨 앞과 맨 뒤의 겉장",
+  "extra": "表紙"
+ },
+ {
+  "subject": "korean",
+  "unit": "korean-32",
+  "word": "편",
+  "ja": "作品《さくひん》を数《かぞ》える言葉《ことば》",
+  "meaning": "글이나 영화를 세는 말",
+  "extra": "篇"
+ },
+ {
   "subject": "english",
   "unit": "english-01",
   "word": "apple",
@@ -1021,6 +1533,518 @@
   "word": "food",
   "ja": "食《た》べ物《もの》",
   "meaning": "음식",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-17",
+  "word": "sunny",
+  "ja": "晴《は》れ",
+  "meaning": "해가 나서 맑은",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-17",
+  "word": "rainy",
+  "ja": "雨《あめ》",
+  "meaning": "비가 오는",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-17",
+  "word": "cloudy",
+  "ja": "くもり",
+  "meaning": "구름이 많은, 흐린",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-17",
+  "word": "snowy",
+  "ja": "雪《ゆき》",
+  "meaning": "눈이 오는",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-18",
+  "word": "Monday",
+  "ja": "月曜日《げつようび》",
+  "meaning": "월요일",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-18",
+  "word": "Wednesday",
+  "ja": "水曜日《すいようび》",
+  "meaning": "수요일",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-18",
+  "word": "Saturday",
+  "ja": "土曜日《どようび》",
+  "meaning": "토요일",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-18",
+  "word": "today",
+  "ja": "今日《きょう》",
+  "meaning": "오늘",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-19",
+  "word": "time",
+  "ja": "時間《じかん》・時刻《じこく》",
+  "meaning": "시간, 시각",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-19",
+  "word": "clock",
+  "ja": "時計《とけい》",
+  "meaning": "벽에 걸거나 책상에 두는 시계",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-19",
+  "word": "o'clock",
+  "ja": "ちょうど～時《じ》",
+  "meaning": "~시 정각",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-19",
+  "word": "thirty",
+  "ja": "三十《さんじゅう》",
+  "meaning": "30, 삼십",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-20",
+  "word": "coat",
+  "ja": "コート",
+  "meaning": "외투",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-20",
+  "word": "pants",
+  "ja": "ズボン",
+  "meaning": "바지",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-20",
+  "word": "socks",
+  "ja": "くつ下《した》",
+  "meaning": "양말",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-20",
+  "word": "gloves",
+  "ja": "手《て》ぶくろ",
+  "meaning": "장갑",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-21",
+  "word": "kitchen",
+  "ja": "台所《だいどころ》",
+  "meaning": "부엌",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-21",
+  "word": "bathroom",
+  "ja": "おふろ場《ば》・トイレ",
+  "meaning": "욕실, 화장실",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-21",
+  "word": "bedroom",
+  "ja": "寝室《しんしつ》",
+  "meaning": "침실",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-21",
+  "word": "living room",
+  "ja": "居間《いま》・リビング",
+  "meaning": "거실",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-22",
+  "word": "on",
+  "ja": "～の上《うえ》に",
+  "meaning": "(겉에 닿아) ~ 위에",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-22",
+  "word": "under",
+  "ja": "～の下《した》に",
+  "meaning": "~ 아래에",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-22",
+  "word": "behind",
+  "ja": "～の後《うし》ろに",
+  "meaning": "~ 뒤에",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-22",
+  "word": "desk",
+  "ja": "机《つくえ》",
+  "meaning": "책상",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-23",
+  "word": "head",
+  "ja": "頭《あたま》",
+  "meaning": "머리",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-23",
+  "word": "hand",
+  "ja": "手《て》",
+  "meaning": "손",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-23",
+  "word": "foot",
+  "ja": "足《あし》",
+  "meaning": "발",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-23",
+  "word": "tooth",
+  "ja": "歯《は》",
+  "meaning": "이",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-24",
+  "word": "play",
+  "ja": "(スポーツを)する",
+  "meaning": "(운동 경기를) 하다",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-24",
+  "word": "baseball",
+  "ja": "野球《やきゅう》",
+  "meaning": "야구",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-24",
+  "word": "basketball",
+  "ja": "バスケットボール",
+  "meaning": "농구",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-24",
+  "word": "badminton",
+  "ja": "バドミントン",
+  "meaning": "배드민턴",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-25",
+  "word": "teacher",
+  "ja": "先生《せんせい》",
+  "meaning": "선생님",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-25",
+  "word": "farmer",
+  "ja": "農家《のうか》の人《ひと》",
+  "meaning": "농부",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-25",
+  "word": "doctor",
+  "ja": "医者《いしゃ》",
+  "meaning": "의사",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-25",
+  "word": "cook",
+  "ja": "料理人《りょうりにん》・コック",
+  "meaning": "요리사",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-26",
+  "word": "cake",
+  "ja": "ケーキ",
+  "meaning": "케이크",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-26",
+  "word": "bike",
+  "ja": "自転車《じてんしゃ》",
+  "meaning": "자전거",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-26",
+  "word": "nose",
+  "ja": "鼻《はな》",
+  "meaning": "코",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-26",
+  "word": "cute",
+  "ja": "かわいい",
+  "meaning": "귀여운",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-27",
+  "word": "ship",
+  "ja": "船《ふね》",
+  "meaning": "(물에 뜨는 큰) 배",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-27",
+  "word": "fish",
+  "ja": "魚《さかな》",
+  "meaning": "물고기, 생선",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-27",
+  "word": "chair",
+  "ja": "いす",
+  "meaning": "의자",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-27",
+  "word": "lunch",
+  "ja": "昼《ひる》ごはん",
+  "meaning": "점심밥",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-28",
+  "word": "bath",
+  "ja": "おふろ",
+  "meaning": "목욕",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-28",
+  "word": "weather",
+  "ja": "天気《てんき》",
+  "meaning": "날씨",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-28",
+  "word": "phone",
+  "ja": "電話《でんわ》",
+  "meaning": "전화, 전화기",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-28",
+  "word": "dolphin",
+  "ja": "イルカ",
+  "meaning": "돌고래",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-29",
+  "word": "shop",
+  "ja": "店《みせ》",
+  "meaning": "가게",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-29",
+  "word": "money",
+  "ja": "お金《かね》",
+  "meaning": "돈",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-29",
+  "word": "dollar",
+  "ja": "ドル",
+  "meaning": "달러(미국 등에서 쓰는 돈의 단위)",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-29",
+  "word": "notebook",
+  "ja": "ノート",
+  "meaning": "공책",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-30",
+  "word": "library",
+  "ja": "図書館《としょかん》",
+  "meaning": "도서관",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-30",
+  "word": "left",
+  "ja": "左《ひだり》",
+  "meaning": "왼쪽",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-30",
+  "word": "right",
+  "ja": "右《みぎ》",
+  "meaning": "오른쪽",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-30",
+  "word": "straight",
+  "ja": "まっすぐ",
+  "meaning": "곧장, 똑바로",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-31",
+  "word": "letter",
+  "ja": "手紙《てがみ》",
+  "meaning": "편지",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-31",
+  "word": "dear",
+  "ja": "～さんへ",
+  "meaning": "(편지 첫머리에서) ~에게",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-31",
+  "word": "funny",
+  "ja": "おもしろい・おかしい",
+  "meaning": "웃기는, 재미있는",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-31",
+  "word": "soon",
+  "ja": "もうすぐ・すぐに",
+  "meaning": "곧",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-32",
+  "word": "snowman",
+  "ja": "雪《ゆき》だるま",
+  "meaning": "눈사람",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-32",
+  "word": "warm",
+  "ja": "あたたかい",
+  "meaning": "따뜻한",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-32",
+  "word": "ground",
+  "ja": "地面《じめん》",
+  "meaning": "땅바닥",
+  "extra": ""
+ },
+ {
+  "subject": "english",
+  "unit": "english-32",
+  "word": "bird",
+  "ja": "鳥《とり》",
+  "meaning": "새",
   "extra": ""
  },
  {
@@ -1536,6 +2560,518 @@
   "extra": "確認"
  },
  {
+  "subject": "math",
+  "unit": "math-17",
+  "word": "곱해지는 수",
+  "ja": "かけられる数《かず》",
+  "meaning": "236×3에서 236처럼 곱셈 기호 앞에 있는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-17",
+  "word": "곱하는 수",
+  "ja": "かける数《かず》",
+  "meaning": "236×3에서 3처럼 곱셈 기호 뒤에 있는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-17",
+  "word": "백의 자리",
+  "ja": "百《ひゃく》の位《くらい》",
+  "meaning": "100이 몇 개인지 나타내는 자리",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-17",
+  "word": "운동장",
+  "ja": "校庭《こうてい》",
+  "meaning": "학교에서 뛰어놀거나 체육을 하는 넓은 마당",
+  "extra": "運動場"
+ },
+ {
+  "subject": "math",
+  "unit": "math-18",
+  "word": "두 자리 수",
+  "ja": "2けたの数《かず》",
+  "meaning": "24나 13처럼 십의 자리와 일의 자리가 있는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-18",
+  "word": "십의 자리",
+  "ja": "十《じゅう》の位《くらい》",
+  "meaning": "10이 몇 개인지 나타내는 자리",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-18",
+  "word": "화단",
+  "ja": "花《か》だん",
+  "meaning": "꽃을 심으려고 흙을 돋운 곳",
+  "extra": "花壇"
+ },
+ {
+  "subject": "math",
+  "unit": "math-18",
+  "word": "알뿌리",
+  "ja": "球根《きゅうこん》",
+  "meaning": "튤립처럼 뿌리나 줄기, 잎이 땅속에서 양분을 모아 둥글게 커진 부분",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-19",
+  "word": "묶음",
+  "ja": "たば",
+  "meaning": "여러 개를 한데 모아 묶은 덩어리",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-19",
+  "word": "낱개",
+  "ja": "ばら",
+  "meaning": "묶지 않은 하나하나",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-19",
+  "word": "모둠",
+  "ja": "はん",
+  "meaning": "함께 공부하거나 활동하는 작은 모임",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-19",
+  "word": "나누는 수",
+  "ja": "わる数《かず》",
+  "meaning": "72÷3에서 3처럼 나눗셈 기호 뒤에 있는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-20",
+  "word": "나머지",
+  "ja": "あまり",
+  "meaning": "똑같이 나누고 남은 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-20",
+  "word": "나누어떨어지다",
+  "ja": "わり切《き》れる",
+  "meaning": "남는 것 없이 똑같이 나누어지다",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-20",
+  "word": "검산",
+  "ja": "確《たし》かめの計算《けいさん》",
+  "meaning": "계산이 맞는지 알아보려고 다시 하는 계산",
+  "extra": "檢算"
+ },
+ {
+  "subject": "math",
+  "unit": "math-20",
+  "word": "보트",
+  "ja": "ボート",
+  "meaning": "노를 저어 움직이는 작은 배",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-21",
+  "word": "원",
+  "ja": "円《えん》",
+  "meaning": "한 점에서 똑같은 거리에 있는 점들이 이룬 동그란 도형",
+  "extra": "圓"
+ },
+ {
+  "subject": "math",
+  "unit": "math-21",
+  "word": "중심",
+  "ja": "中心《ちゅうしん》",
+  "meaning": "원의 한가운데에 있는 점",
+  "extra": "中心"
+ },
+ {
+  "subject": "math",
+  "unit": "math-21",
+  "word": "반지름",
+  "ja": "半径《はんけい》",
+  "meaning": "원의 중심과 원 위의 한 점을 이은 선분",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-21",
+  "word": "지름",
+  "ja": "直径《ちょっけい》",
+  "meaning": "원의 중심을 지나 원 위의 두 점을 이은 선분",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-22",
+  "word": "컴퍼스",
+  "ja": "コンパス",
+  "meaning": "원을 그리거나 길이를 옮길 때 쓰는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-22",
+  "word": "바늘",
+  "ja": "はり",
+  "meaning": "컴퍼스에서 중심에 꽂는 뾰족한 부분",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-22",
+  "word": "둘레",
+  "ja": "まわり",
+  "meaning": "어떤 것을 에워싼 가장자리나 그 길이",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-22",
+  "word": "벌리다",
+  "ja": "開《ひら》く",
+  "meaning": "둘 사이를 떼어 넓게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-23",
+  "word": "진분수",
+  "ja": "真分数《しんぶんすう》",
+  "meaning": "분자가 분모보다 작은 분수",
+  "extra": "眞分數"
+ },
+ {
+  "subject": "math",
+  "unit": "math-23",
+  "word": "가분수",
+  "ja": "仮分数《かぶんすう》",
+  "meaning": "분자가 분모와 같거나 분모보다 큰 분수",
+  "extra": "假分數"
+ },
+ {
+  "subject": "math",
+  "unit": "math-23",
+  "word": "자연수",
+  "ja": "整数《せいすう》",
+  "meaning": "1, 2, 3처럼 물건을 셀 때 쓰는 수 (일본 초등학교에서 쓰는 整数에는 0도 들어감)",
+  "extra": "自然數"
+ },
+ {
+  "subject": "math",
+  "unit": "math-23",
+  "word": "조각",
+  "ja": "切《き》れ",
+  "meaning": "큰 것에서 잘라 낸 한 부분",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-24",
+  "word": "대분수",
+  "ja": "帯分数《たいぶんすう》",
+  "meaning": "자연수와 진분수를 함께 쓴 분수",
+  "extra": "帶分數"
+ },
+ {
+  "subject": "math",
+  "unit": "math-24",
+  "word": "계량컵",
+  "ja": "計量《けいりょう》カップ",
+  "meaning": "요리할 재료의 양을 재는 컵",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-24",
+  "word": "반죽",
+  "ja": "生地《きじ》",
+  "meaning": "가루에 물이나 우유를 넣고 섞어 이긴 것",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-24",
+  "word": "붓다",
+  "ja": "注《そそ》ぐ",
+  "meaning": "물 같은 것을 다른 그릇에 옮겨 담다",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-25",
+  "word": "들이",
+  "ja": "かさ",
+  "meaning": "그릇 안을 가득 채우는 양",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-25",
+  "word": "리터",
+  "ja": "リットル",
+  "meaning": "1000mL와 같은 들이의 단위(L)",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-25",
+  "word": "밀리리터",
+  "ja": "ミリリットル",
+  "meaning": "1L를 똑같이 1000으로 나눈 것 중의 하나(mL)",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-25",
+  "word": "데시리터",
+  "ja": "デシリットル",
+  "meaning": "일본 학교에서 배우는 들이의 단위(dL). 1dL는 100mL",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-26",
+  "word": "무게",
+  "ja": "重《おも》さ",
+  "meaning": "물건의 무거운 정도",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-26",
+  "word": "저울",
+  "ja": "はかり",
+  "meaning": "무게를 재는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-26",
+  "word": "톤",
+  "ja": "トン",
+  "meaning": "1000kg과 같은 무게의 단위(t)",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-26",
+  "word": "빈 상자",
+  "ja": "空《から》の箱《はこ》",
+  "meaning": "안에 아무것도 들어 있지 않은 상자",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-27",
+  "word": "만",
+  "ja": "一万《いちまん》",
+  "meaning": "1000이 10개 모인 수",
+  "extra": "萬"
+ },
+ {
+  "subject": "math",
+  "unit": "math-27",
+  "word": "천",
+  "ja": "千《せん》",
+  "meaning": "100이 10개 모인 수",
+  "extra": "千"
+ },
+ {
+  "subject": "math",
+  "unit": "math-27",
+  "word": "저금통",
+  "ja": "貯金箱《ちょきんばこ》",
+  "meaning": "돈을 넣어 모으는 통",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-27",
+  "word": "지폐",
+  "ja": "お札《さつ》",
+  "meaning": "종이로 만든 돈",
+  "extra": "紙幣"
+ },
+ {
+  "subject": "math",
+  "unit": "math-28",
+  "word": "이등변삼각형",
+  "ja": "二等辺三角形《にとうへんさんかくけい》",
+  "meaning": "두 변의 길이가 같은 삼각형",
+  "extra": "二等邊三角形"
+ },
+ {
+  "subject": "math",
+  "unit": "math-28",
+  "word": "정삼각형",
+  "ja": "正三角形《せいさんかくけい》",
+  "meaning": "세 변의 길이가 모두 같은 삼각형",
+  "extra": "正三角形"
+ },
+ {
+  "subject": "math",
+  "unit": "math-28",
+  "word": "각의 크기",
+  "ja": "角《かく》の大《おお》きさ",
+  "meaning": "각의 두 변이 벌어진 정도",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-28",
+  "word": "겹치다",
+  "ja": "重《かさ》なる",
+  "meaning": "하나 위에 다른 하나가 포개지다",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-29",
+  "word": "네모",
+  "ja": "しかく",
+  "meaning": "식에서 모르는 수를 대신하는 □를 읽는 말",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-29",
+  "word": "모르는 수",
+  "ja": "分《わ》からない数《かず》",
+  "meaning": "아직 얼마인지 알지 못하는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-29",
+  "word": "거꾸로",
+  "ja": "ぎゃくに",
+  "meaning": "차례나 방향이 반대로",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-29",
+  "word": "알맞은 수",
+  "ja": "あてはまる数《かず》",
+  "meaning": "빈자리에 넣으면 식이 맞는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-30",
+  "word": "표",
+  "ja": "表《ひょう》",
+  "meaning": "조사한 것을 칸에 맞추어 정리한 것",
+  "extra": "表"
+ },
+ {
+  "subject": "math",
+  "unit": "math-30",
+  "word": "막대그래프",
+  "ja": "ぼうグラフ",
+  "meaning": "수나 양의 크기를 막대의 길이로 나타낸 그래프",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-30",
+  "word": "눈금",
+  "ja": "目《め》もり",
+  "meaning": "수나 양을 읽을 수 있게 일정하게 나눈 표시",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-30",
+  "word": "합계",
+  "ja": "合計《ごうけい》",
+  "meaning": "모두 더한 수",
+  "extra": "合計"
+ },
+ {
+  "subject": "math",
+  "unit": "math-31",
+  "word": "그림그래프",
+  "ja": "絵《え》グラフ",
+  "meaning": "조사한 수를 그림으로 나타낸 그래프",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-31",
+  "word": "농장",
+  "ja": "農場《のうじょう》",
+  "meaning": "농사를 짓거나 가축을 기르는 곳",
+  "extra": "農場"
+ },
+ {
+  "subject": "math",
+  "unit": "math-31",
+  "word": "조사",
+  "ja": "調《しら》べること",
+  "meaning": "궁금한 것을 알아보려고 살피고 묻는 일",
+  "extra": "調査"
+ },
+ {
+  "subject": "math",
+  "unit": "math-31",
+  "word": "나타내다",
+  "ja": "表《あらわ》す",
+  "meaning": "그림이나 글, 수로 드러내 보이다",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-32",
+  "word": "복습",
+  "ja": "復習《ふくしゅう》",
+  "meaning": "배운 것을 다시 익히는 일",
+  "extra": "復習"
+ },
+ {
+  "subject": "math",
+  "unit": "math-32",
+  "word": "접시",
+  "ja": "皿《さら》",
+  "meaning": "음식을 담는 납작한 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-32",
+  "word": "실수",
+  "ja": "まちがい",
+  "meaning": "잘 살피지 않아서 잘못하는 일",
+  "extra": "失手"
+ },
+ {
+  "subject": "math",
+  "unit": "math-32",
+  "word": "방법",
+  "ja": "方法《ほうほう》",
+  "meaning": "어떤 일을 해 나가는 길이나 솜씨",
+  "extra": "方法"
+ },
+ {
   "subject": "science",
   "unit": "science-01",
   "word": "관찰",
@@ -2046,6 +3582,518 @@
   "ja": "まとめ・レポート",
   "meaning": "알아본 것을 적은 글",
   "extra": "報告書"
+ },
+ {
+  "subject": "science",
+  "unit": "science-17",
+  "word": "물체",
+  "ja": "物体《ぶったい》",
+  "meaning": "모양이 있고 자리를 차지하는 것",
+  "extra": "物體"
+ },
+ {
+  "subject": "science",
+  "unit": "science-17",
+  "word": "물질",
+  "ja": "物質《ぶっしつ》",
+  "meaning": "물체를 이루는 재료",
+  "extra": "物質"
+ },
+ {
+  "subject": "science",
+  "unit": "science-17",
+  "word": "금속",
+  "ja": "金《きん》ぞく",
+  "meaning": "철, 구리, 알루미늄처럼 윤이 나는 물질",
+  "extra": "金屬"
+ },
+ {
+  "subject": "science",
+  "unit": "science-17",
+  "word": "성질",
+  "ja": "性質《せいしつ》",
+  "meaning": "그것이 본디 가지고 있는 특징",
+  "extra": "性質"
+ },
+ {
+  "subject": "science",
+  "unit": "science-18",
+  "word": "고체",
+  "ja": "固体《こたい》",
+  "meaning": "그릇이 바뀌어도 모양과 부피가 그대로인 상태",
+  "extra": "固體"
+ },
+ {
+  "subject": "science",
+  "unit": "science-18",
+  "word": "액체",
+  "ja": "液体《えきたい》",
+  "meaning": "모양은 변해도 부피는 그대로인 상태",
+  "extra": "液體"
+ },
+ {
+  "subject": "science",
+  "unit": "science-18",
+  "word": "기체",
+  "ja": "気体《きたい》",
+  "meaning": "담긴 공간을 가득 채우는 상태",
+  "extra": "氣體"
+ },
+ {
+  "subject": "science",
+  "unit": "science-18",
+  "word": "부피",
+  "ja": "かさ・体積《たいせき》",
+  "meaning": "차지하는 공간의 크기",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-19",
+  "word": "지구",
+  "ja": "地球《ちきゅう》",
+  "meaning": "우리가 사는 둥근 천체",
+  "extra": "地球"
+ },
+ {
+  "subject": "science",
+  "unit": "science-19",
+  "word": "육지",
+  "ja": "陸地《りくち》",
+  "meaning": "바다가 아닌 땅",
+  "extra": "陸地"
+ },
+ {
+  "subject": "science",
+  "unit": "science-19",
+  "word": "바닷물",
+  "ja": "海水《かいすい》",
+  "meaning": "바다에 있는 짠물",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-19",
+  "word": "지구본",
+  "ja": "地球《ちきゅう》ぎ",
+  "meaning": "지구를 본떠 만든 작은 모형",
+  "extra": "地球本"
+ },
+ {
+  "subject": "science",
+  "unit": "science-20",
+  "word": "흙",
+  "ja": "土《つち》",
+  "meaning": "바위가 잘게 부서진 것에 썩은 나뭇잎 등이 섞인 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-20",
+  "word": "모래",
+  "ja": "すな",
+  "meaning": "자갈보다 잘게 부서진 돌 알갱이",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-20",
+  "word": "알갱이",
+  "ja": "つぶ",
+  "meaning": "작고 동그스름한 것 하나하나",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-20",
+  "word": "스며들다",
+  "ja": "しみこむ",
+  "meaning": "물 등이 속으로 배어들다",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-21",
+  "word": "소리",
+  "ja": "音《おと》",
+  "meaning": "물체가 떨려서 귀에 들리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-21",
+  "word": "떨림",
+  "ja": "ふるえ",
+  "meaning": "물체가 작고 빠르게 자꾸 흔들리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-21",
+  "word": "작은북",
+  "ja": "小《こ》だいこ",
+  "meaning": "채로 두드려 소리 내는 작은 북",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-21",
+  "word": "소리의 세기",
+  "ja": "音《おと》の大《おお》きさ",
+  "meaning": "소리가 크고 작은 정도",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-22",
+  "word": "전달",
+  "ja": "伝《つた》わること",
+  "meaning": "한 곳에서 다른 곳으로 전해짐",
+  "extra": "傳達"
+ },
+ {
+  "subject": "science",
+  "unit": "science-22",
+  "word": "실 전화기",
+  "ja": "糸電話《いとでんわ》",
+  "meaning": "컵 두 개를 실로 이어 말을 주고받는 장난감",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-22",
+  "word": "팽팽하다",
+  "ja": "ぴんとはる",
+  "meaning": "줄이 늘어지지 않게 당겨져 있다",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-22",
+  "word": "고막",
+  "ja": "鼓膜《こまく》",
+  "meaning": "소리를 받아 떨리는 귓속의 얇은 막",
+  "extra": "鼓膜"
+ },
+ {
+  "subject": "science",
+  "unit": "science-23",
+  "word": "감염병",
+  "ja": "感染症《かんせんしょう》",
+  "meaning": "세균이나 바이러스 등이 몸에 들어와 생기는 병",
+  "extra": "感染病"
+ },
+ {
+  "subject": "science",
+  "unit": "science-23",
+  "word": "바이러스",
+  "ja": "ウイルス",
+  "meaning": "세균보다도 작으며, 병을 일으키기도 하는 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-23",
+  "word": "예방",
+  "ja": "予防《よぼう》",
+  "meaning": "병이나 사고가 생기기 전에 미리 막음",
+  "extra": "豫防"
+ },
+ {
+  "subject": "science",
+  "unit": "science-23",
+  "word": "환기",
+  "ja": "かん気《き》",
+  "meaning": "방 안의 공기를 바깥 공기로 바꿈",
+  "extra": "換氣"
+ },
+ {
+  "subject": "science",
+  "unit": "science-24",
+  "word": "자석",
+  "ja": "じしゃく",
+  "meaning": "철로 된 물체를 끌어당기는 물체",
+  "extra": "磁石"
+ },
+ {
+  "subject": "science",
+  "unit": "science-24",
+  "word": "철",
+  "ja": "鉄《てつ》",
+  "meaning": "못이나 클립을 만드는 단단한 금속",
+  "extra": "鐵"
+ },
+ {
+  "subject": "science",
+  "unit": "science-24",
+  "word": "극",
+  "ja": "極《きょく》",
+  "meaning": "자석에서 힘이 가장 센 양쪽 끝부분",
+  "extra": "極"
+ },
+ {
+  "subject": "science",
+  "unit": "science-24",
+  "word": "나침반",
+  "ja": "方位《ほうい》じしん",
+  "meaning": "자석 바늘로 방향을 알려 주는 도구",
+  "extra": "羅針盤"
+ },
+ {
+  "subject": "science",
+  "unit": "science-25",
+  "word": "전기",
+  "ja": "電気《でんき》",
+  "meaning": "전구를 켜고 기계를 움직이게 하는 것",
+  "extra": "電氣"
+ },
+ {
+  "subject": "science",
+  "unit": "science-25",
+  "word": "전지",
+  "ja": "かん電池《でんち》",
+  "meaning": "회로에 전기를 흐르게 하는 작은 통",
+  "extra": "電池"
+ },
+ {
+  "subject": "science",
+  "unit": "science-25",
+  "word": "전구",
+  "ja": "電球《でんきゅう》",
+  "meaning": "전기가 흐르면 빛이 나는 물건. 꼬마전구는 豆電球(まめでんきゅう)",
+  "extra": "電球"
+ },
+ {
+  "subject": "science",
+  "unit": "science-25",
+  "word": "회로",
+  "ja": "回路《かいろ》",
+  "meaning": "전기가 지나도록 한 바퀴로 이어진 길",
+  "extra": "回路"
+ },
+ {
+  "subject": "science",
+  "unit": "science-26",
+  "word": "빛",
+  "ja": "光《ひかり》",
+  "meaning": "밝게 비추어 물체를 볼 수 있게 하는 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-26",
+  "word": "그림자",
+  "ja": "かげ",
+  "meaning": "물체가 빛을 막아 생기는 어두운 부분",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-26",
+  "word": "직진",
+  "ja": "まっすぐ進《すす》むこと",
+  "meaning": "곧게 나아감",
+  "extra": "直進"
+ },
+ {
+  "subject": "science",
+  "unit": "science-26",
+  "word": "투명",
+  "ja": "とう明《めい》",
+  "meaning": "빛이 잘 지나가 속까지 비침",
+  "extra": "透明"
+ },
+ {
+  "subject": "science",
+  "unit": "science-27",
+  "word": "태양",
+  "ja": "太陽《たいよう》",
+  "meaning": "스스로 빛을 내며 땅을 데우는 천체",
+  "extra": "太陽"
+ },
+ {
+  "subject": "science",
+  "unit": "science-27",
+  "word": "양지",
+  "ja": "日《ひ》なた",
+  "meaning": "볕이 바로 드는 곳",
+  "extra": "陽地"
+ },
+ {
+  "subject": "science",
+  "unit": "science-27",
+  "word": "그늘",
+  "ja": "日《ひ》かげ",
+  "meaning": "볕이 가려진 곳",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-27",
+  "word": "온도",
+  "ja": "温度《おんど》",
+  "meaning": "차갑고 뜨거운 정도",
+  "extra": "溫度"
+ },
+ {
+  "subject": "science",
+  "unit": "science-28",
+  "word": "바람",
+  "ja": "風《かぜ》",
+  "meaning": "움직이는 공기",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-28",
+  "word": "돛",
+  "ja": "帆《ほ》",
+  "meaning": "배에 달아 바람을 받는 넓은 천",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-28",
+  "word": "세기",
+  "ja": "強《つよ》さ",
+  "meaning": "힘이나 바람이 세고 약한 정도",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-28",
+  "word": "풍력 발전",
+  "ja": "風力発電《ふうりょくはつでん》",
+  "meaning": "바람의 힘으로 전기를 만드는 일",
+  "extra": "風力發電"
+ },
+ {
+  "subject": "science",
+  "unit": "science-29",
+  "word": "고무줄",
+  "ja": "輪《わ》ゴム",
+  "meaning": "고무로 만들어 잘 늘어나는 줄. 옷에 넣는 긴 고무줄은 ゴムひも",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-29",
+  "word": "늘이다",
+  "ja": "のばす",
+  "meaning": "당겨서 더 길게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-29",
+  "word": "비틀다",
+  "ja": "ねじる",
+  "meaning": "양쪽을 서로 반대로 돌리다",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-29",
+  "word": "거리",
+  "ja": "きょり",
+  "meaning": "두 곳이 서로 떨어진 길이",
+  "extra": "距離"
+ },
+ {
+  "subject": "science",
+  "unit": "science-30",
+  "word": "얼음",
+  "ja": "氷《こおり》",
+  "meaning": "물이 얼어 고체가 된 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-30",
+  "word": "수증기",
+  "ja": "水《すい》じょう気《き》",
+  "meaning": "물이 기체로 바뀐 것",
+  "extra": "水蒸氣"
+ },
+ {
+  "subject": "science",
+  "unit": "science-30",
+  "word": "증발",
+  "ja": "じょう発《はつ》",
+  "meaning": "겉면에서 물이 수증기로 바뀌는 것",
+  "extra": "蒸發"
+ },
+ {
+  "subject": "science",
+  "unit": "science-30",
+  "word": "응결",
+  "ja": "結《けつ》ろ",
+  "meaning": "수증기가 차가워져 물로 바뀌는 것",
+  "extra": "凝結"
+ },
+ {
+  "subject": "science",
+  "unit": "science-31",
+  "word": "달",
+  "ja": "月《つき》",
+  "meaning": "지구 둘레를 도는 천체",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-31",
+  "word": "보름달",
+  "ja": "満月《まんげつ》",
+  "meaning": "둥글게 보이는 달",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-31",
+  "word": "별자리",
+  "ja": "星座《せいざ》",
+  "meaning": "별을 이어 어떤 모습으로 나타낸 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-31",
+  "word": "북극성",
+  "ja": "北極星《ほっきょくせい》",
+  "meaning": "북쪽 하늘에서 거의 움직이지 않는 별",
+  "extra": "北極星"
+ },
+ {
+  "subject": "science",
+  "unit": "science-32",
+  "word": "생물",
+  "ja": "生《い》き物《もの》",
+  "meaning": "동물이나 식물처럼 살아 있는 것",
+  "extra": "生物"
+ },
+ {
+  "subject": "science",
+  "unit": "science-32",
+  "word": "환경",
+  "ja": "かんきょう",
+  "meaning": "생물을 둘러싸고 영향을 주는 것",
+  "extra": "環境"
+ },
+ {
+  "subject": "science",
+  "unit": "science-32",
+  "word": "낙엽",
+  "ja": "落《お》ち葉《ば》",
+  "meaning": "떨어진 나뭇잎",
+  "extra": "落葉"
+ },
+ {
+  "subject": "science",
+  "unit": "science-32",
+  "word": "먹이 사슬",
+  "ja": "食物《しょくもつ》れんさ",
+  "meaning": "먹고 먹히는 관계가 이어진 것",
+  "extra": ""
  },
  {
   "subject": "social",
@@ -2560,6 +4608,518 @@
   "extra": "方位"
  },
  {
+  "subject": "social",
+  "unit": "social-17",
+  "word": "도시",
+  "ja": "都市《とし》",
+  "meaning": "많은 사람이 모여 살고 시설이 많은 곳",
+  "extra": "都市"
+ },
+ {
+  "subject": "social",
+  "unit": "social-17",
+  "word": "촌락",
+  "ja": "村《むら》",
+  "meaning": "자연을 이용해 일하는 사람이 많은 마을",
+  "extra": "村落"
+ },
+ {
+  "subject": "social",
+  "unit": "social-17",
+  "word": "농촌",
+  "ja": "農村《のうそん》",
+  "meaning": "농사를 짓는 사람이 많은 마을",
+  "extra": "農村"
+ },
+ {
+  "subject": "social",
+  "unit": "social-17",
+  "word": "어촌",
+  "ja": "漁村《ぎょそん》",
+  "meaning": "바다에서 일하는 사람이 많은 마을",
+  "extra": "漁村"
+ },
+ {
+  "subject": "social",
+  "unit": "social-18",
+  "word": "교류",
+  "ja": "交流《こうりゅう》",
+  "meaning": "서로 오가며 주고받음",
+  "extra": "交流"
+ },
+ {
+  "subject": "social",
+  "unit": "social-18",
+  "word": "직거래",
+  "ja": "産地直売《さんちちょくばい》",
+  "meaning": "기른 사람과 살 사람이 바로 사고팖",
+  "extra": "直去來"
+ },
+ {
+  "subject": "social",
+  "unit": "social-18",
+  "word": "체험",
+  "ja": "体験《たいけん》",
+  "meaning": "직접 해 보는 것",
+  "extra": "體驗"
+ },
+ {
+  "subject": "social",
+  "unit": "social-18",
+  "word": "기술",
+  "ja": "技術《ぎじゅつ》",
+  "meaning": "무엇을 만들거나 다루는 방법과 솜씨",
+  "extra": "技術"
+ },
+ {
+  "subject": "social",
+  "unit": "social-19",
+  "word": "선택",
+  "ja": "選《えら》ぶこと",
+  "meaning": "여럿 가운데에서 고름",
+  "extra": "選擇"
+ },
+ {
+  "subject": "social",
+  "unit": "social-19",
+  "word": "용돈",
+  "ja": "おこづかい",
+  "meaning": "자유롭게 쓰도록 받은 돈",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-19",
+  "word": "비교",
+  "ja": "比《くら》べること",
+  "meaning": "둘 이상을 견주어 봄",
+  "extra": "比較"
+ },
+ {
+  "subject": "social",
+  "unit": "social-19",
+  "word": "저축",
+  "ja": "貯金《ちょきん》",
+  "meaning": "돈을 쓰지 않고 모아 둠",
+  "extra": "貯蓄"
+ },
+ {
+  "subject": "social",
+  "unit": "social-20",
+  "word": "소비",
+  "ja": "消費《しょうひ》",
+  "meaning": "물건이나 서비스를 사서 쓰는 것",
+  "extra": "消費"
+ },
+ {
+  "subject": "social",
+  "unit": "social-20",
+  "word": "서비스",
+  "ja": "サービス",
+  "meaning": "사람들이 편하게 지내도록 돕는 일",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-20",
+  "word": "소득",
+  "ja": "収入《しゅうにゅう》",
+  "meaning": "일을 해서 번 돈",
+  "extra": "所得"
+ },
+ {
+  "subject": "social",
+  "unit": "social-20",
+  "word": "생산자",
+  "ja": "生産者《せいさんしゃ》",
+  "meaning": "물건이나 서비스를 만드는 사람",
+  "extra": "生産者"
+ },
+ {
+  "subject": "social",
+  "unit": "social-21",
+  "word": "가족",
+  "ja": "家族《かぞく》",
+  "meaning": "한집안을 이루어 서로 돌보는 사람들",
+  "extra": "家族"
+ },
+ {
+  "subject": "social",
+  "unit": "social-21",
+  "word": "역할",
+  "ja": "役割《やくわり》",
+  "meaning": "저마다 맡은 일",
+  "extra": "役割"
+ },
+ {
+  "subject": "social",
+  "unit": "social-21",
+  "word": "집안일",
+  "ja": "家《いえ》の仕事《しごと》",
+  "meaning": "청소와 빨래처럼 집에서 하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-21",
+  "word": "돌보다",
+  "ja": "世話《せわ》をする",
+  "meaning": "관심을 가지고 보살피다",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-22",
+  "word": "인사",
+  "ja": "あいさつ",
+  "meaning": "만나거나 헤어질 때 하는 말과 몸짓",
+  "extra": "人事"
+ },
+ {
+  "subject": "social",
+  "unit": "social-22",
+  "word": "악수",
+  "ja": "握手《あくしゅ》",
+  "meaning": "서로 손을 내밀어 잡는 인사",
+  "extra": "握手"
+ },
+ {
+  "subject": "social",
+  "unit": "social-22",
+  "word": "편견",
+  "ja": "偏見《へんけん》",
+  "meaning": "잘 모르면서 한쪽으로 치우친 생각",
+  "extra": "偏見"
+ },
+ {
+  "subject": "social",
+  "unit": "social-22",
+  "word": "다양성",
+  "ja": "多様性《たようせい》",
+  "meaning": "여러 가지 모습이 함께 있는 것",
+  "extra": "多樣性"
+ },
+ {
+  "subject": "social",
+  "unit": "social-23",
+  "word": "주민",
+  "ja": "住民《じゅうみん》",
+  "meaning": "그 지역에 사는 사람",
+  "extra": "住民"
+ },
+ {
+  "subject": "social",
+  "unit": "social-23",
+  "word": "참여",
+  "ja": "参加《さんか》",
+  "meaning": "어떤 일에 함께 나섬",
+  "extra": "參與"
+ },
+ {
+  "subject": "social",
+  "unit": "social-23",
+  "word": "의견",
+  "ja": "意見《いけん》",
+  "meaning": "어떤 일에 대한 생각",
+  "extra": "意見"
+ },
+ {
+  "subject": "social",
+  "unit": "social-23",
+  "word": "자치회",
+  "ja": "自治会《じちかい》",
+  "meaning": "동네의 일을 스스로 의논하는 모임",
+  "extra": "自治會"
+ },
+ {
+  "subject": "social",
+  "unit": "social-24",
+  "word": "문제",
+  "ja": "問題《もんだい》",
+  "meaning": "불편하거나 곤란하여 풀어야 할 일",
+  "extra": "問題"
+ },
+ {
+  "subject": "social",
+  "unit": "social-24",
+  "word": "원인",
+  "ja": "原因《げんいん》",
+  "meaning": "어떤 일이 생긴 까닭",
+  "extra": "原因"
+ },
+ {
+  "subject": "social",
+  "unit": "social-24",
+  "word": "의논",
+  "ja": "話《はな》し合《あ》い",
+  "meaning": "여럿이 생각을 주고받음",
+  "extra": "議論"
+ },
+ {
+  "subject": "social",
+  "unit": "social-24",
+  "word": "해결",
+  "ja": "解決《かいけつ》",
+  "meaning": "문제를 잘 풀어냄",
+  "extra": "解決"
+ },
+ {
+  "subject": "social",
+  "unit": "social-25",
+  "word": "쓰레기",
+  "ja": "ごみ",
+  "meaning": "쓸모가 없어 버리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-25",
+  "word": "분리배출",
+  "ja": "ごみの分別《ぶんべつ》",
+  "meaning": "쓰레기를 종류에 따라 나누어 내놓음",
+  "extra": "分離排出"
+ },
+ {
+  "subject": "social",
+  "unit": "social-25",
+  "word": "재활용",
+  "ja": "リサイクル",
+  "meaning": "쓰고 난 것을 재료로 삼아 새 물건을 만듦",
+  "extra": "再活用"
+ },
+ {
+  "subject": "social",
+  "unit": "social-25",
+  "word": "재사용",
+  "ja": "リユース",
+  "meaning": "쓰던 물건을 그대로 다시 씀",
+  "extra": "再使用"
+ },
+ {
+  "subject": "social",
+  "unit": "social-26",
+  "word": "정수장",
+  "ja": "浄水場《じょうすいじょう》",
+  "meaning": "강물을 깨끗하게 하여 수돗물을 만드는 곳",
+  "extra": "淨水場"
+ },
+ {
+  "subject": "social",
+  "unit": "social-26",
+  "word": "수돗물",
+  "ja": "水道《すいどう》の水《みず》",
+  "meaning": "수도관을 지나 집으로 오는 물",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-26",
+  "word": "하수 처리장",
+  "ja": "下水処理場《げすいしょりじょう》",
+  "meaning": "쓰고 버린 물을 깨끗하게 하는 곳",
+  "extra": "下水處理場"
+ },
+ {
+  "subject": "social",
+  "unit": "social-26",
+  "word": "소독",
+  "ja": "消毒《しょうどく》",
+  "meaning": "병을 일으키는 균을 없앰",
+  "extra": "消毒"
+ },
+ {
+  "subject": "social",
+  "unit": "social-27",
+  "word": "에너지",
+  "ja": "エネルギー",
+  "meaning": "빛과 열을 내거나 물건을 움직이는 힘",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-27",
+  "word": "발전소",
+  "ja": "発電所《はつでんしょ》",
+  "meaning": "전기를 만드는 곳",
+  "extra": "發電所"
+ },
+ {
+  "subject": "social",
+  "unit": "social-27",
+  "word": "송전선",
+  "ja": "送電線《そうでんせん》",
+  "meaning": "전기를 멀리 보내는 굵은 전선",
+  "extra": "送電線"
+ },
+ {
+  "subject": "social",
+  "unit": "social-27",
+  "word": "정전",
+  "ja": "停電《ていでん》",
+  "meaning": "들어오던 전기가 끊김",
+  "extra": "停電"
+ },
+ {
+  "subject": "social",
+  "unit": "social-28",
+  "word": "행정 구역",
+  "ja": "行政区画《ぎょうせいくかく》",
+  "meaning": "나라의 살림을 나누어 맡으려고 구분한 땅",
+  "extra": "行政區域"
+ },
+ {
+  "subject": "social",
+  "unit": "social-28",
+  "word": "시·도",
+  "ja": "市《し》と道《どう》",
+  "meaning": "한국을 가장 크게 나눈 행정 구역",
+  "extra": "市道"
+ },
+ {
+  "subject": "social",
+  "unit": "social-28",
+  "word": "도청",
+  "ja": "道庁《どうちょう》・県庁《けんちょう》",
+  "meaning": "도의 살림을 맡아보는 곳",
+  "extra": "道廳"
+ },
+ {
+  "subject": "social",
+  "unit": "social-28",
+  "word": "현",
+  "ja": "県《けん》",
+  "meaning": "일본의 큰 행정 구역 가운데 하나",
+  "extra": "縣"
+ },
+ {
+  "subject": "social",
+  "unit": "social-29",
+  "word": "특산물",
+  "ja": "特産物《とくさんぶつ》",
+  "meaning": "어떤 지역에서 많이 나거나 이름난 물건",
+  "extra": "特産物"
+ },
+ {
+  "subject": "social",
+  "unit": "social-29",
+  "word": "기후",
+  "ja": "気候《きこう》",
+  "meaning": "어떤 지역에서 오랫동안 나타나는 날씨",
+  "extra": "氣候"
+ },
+ {
+  "subject": "social",
+  "unit": "social-29",
+  "word": "감귤",
+  "ja": "みかん",
+  "meaning": "따뜻한 곳에서 나는 주황색 과일",
+  "extra": "柑橘"
+ },
+ {
+  "subject": "social",
+  "unit": "social-29",
+  "word": "도자기",
+  "ja": "焼《や》き物《もの》",
+  "meaning": "흙으로 빚어 불에 구운 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "social",
+  "unit": "social-30",
+  "word": "관광",
+  "ja": "観光《かんこう》",
+  "meaning": "다른 고장을 찾아가 구경하고 즐김",
+  "extra": "觀光"
+ },
+ {
+  "subject": "social",
+  "unit": "social-30",
+  "word": "일정",
+  "ja": "日程《にってい》",
+  "meaning": "언제 무엇을 할지 정한 계획",
+  "extra": "日程"
+ },
+ {
+  "subject": "social",
+  "unit": "social-30",
+  "word": "유적",
+  "ja": "遺跡《いせき》",
+  "meaning": "옛사람들이 남긴 건물이나 터",
+  "extra": "遺跡"
+ },
+ {
+  "subject": "social",
+  "unit": "social-30",
+  "word": "숙소",
+  "ja": "泊《と》まる所《ところ》",
+  "meaning": "집을 떠나 머물며 자는 곳",
+  "extra": "宿所"
+ },
+ {
+  "subject": "social",
+  "unit": "social-31",
+  "word": "국제",
+  "ja": "国際《こくさい》",
+  "meaning": "여러 나라 사이에 관계된 것",
+  "extra": "國際"
+ },
+ {
+  "subject": "social",
+  "unit": "social-31",
+  "word": "자매도시",
+  "ja": "姉妹都市《しまいとし》",
+  "meaning": "서로 가깝게 지내기로 약속한 도시",
+  "extra": "姉妹都市"
+ },
+ {
+  "subject": "social",
+  "unit": "social-31",
+  "word": "통역",
+  "ja": "通訳《つうやく》",
+  "meaning": "다른 나라 말을 바로 옮겨 전해 주는 일",
+  "extra": "通譯"
+ },
+ {
+  "subject": "social",
+  "unit": "social-31",
+  "word": "축제",
+  "ja": "祭《まつ》り",
+  "meaning": "여러 사람이 모여 즐기는 큰 행사",
+  "extra": "祝祭"
+ },
+ {
+  "subject": "social",
+  "unit": "social-32",
+  "word": "발표",
+  "ja": "発表《はっぴょう》",
+  "meaning": "여러 사람 앞에서 알리는 것",
+  "extra": "發表"
+ },
+ {
+  "subject": "social",
+  "unit": "social-32",
+  "word": "주제",
+  "ja": "テーマ",
+  "meaning": "이야기의 중심이 되는 내용",
+  "extra": "主題"
+ },
+ {
+  "subject": "social",
+  "unit": "social-32",
+  "word": "자료",
+  "ja": "資料《しりょう》",
+  "meaning": "내용을 알리는 데 쓰는 글, 사진, 그림",
+  "extra": "資料"
+ },
+ {
+  "subject": "social",
+  "unit": "social-32",
+  "word": "청중",
+  "ja": "聞《き》き手《て》",
+  "meaning": "발표를 듣는 사람들",
+  "extra": "聽衆"
+ },
+ {
   "subject": "history",
   "unit": "history-01",
   "word": "옛날",
@@ -3070,5 +5630,517 @@
   "ja": "節約《せつやく》",
   "meaning": "아껴 씀",
   "extra": "節約"
+ },
+ {
+  "subject": "history",
+  "unit": "history-17",
+  "word": "쟁기",
+  "ja": "すき",
+  "meaning": "소가 끌어 논밭의 흙을 갈아엎는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-17",
+  "word": "호미",
+  "ja": "草取《くさと》りに使《つか》う小《ちい》さなくわ",
+  "meaning": "잡초를 뽑고 흙을 파는 작은 도구",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-17",
+  "word": "낫",
+  "ja": "かま",
+  "meaning": "벼나 풀을 베는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-17",
+  "word": "탈곡",
+  "ja": "脱穀《だっこく》",
+  "meaning": "이삭에서 낟알을 떨어내는 일",
+  "extra": "脫穀"
+ },
+ {
+  "subject": "history",
+  "unit": "history-18",
+  "word": "장날",
+  "ja": "市《いち》が開《ひら》かれる日《ひ》",
+  "meaning": "장이 서는 날",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-18",
+  "word": "오일장",
+  "ja": "五日《いつか》ごとの市《いち》",
+  "meaning": "닷새마다 서는 장",
+  "extra": "五日場"
+ },
+ {
+  "subject": "history",
+  "unit": "history-18",
+  "word": "보부상",
+  "ja": "行商人《ぎょうしょうにん》",
+  "meaning": "봇짐이나 등짐을 지고 다니며 물건을 팔던 장사꾼",
+  "extra": "褓負商"
+ },
+ {
+  "subject": "history",
+  "unit": "history-18",
+  "word": "흥정",
+  "ja": "値段《ねだん》の話《はな》し合《あ》い",
+  "meaning": "물건값을 서로 의논하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-19",
+  "word": "해시계",
+  "ja": "日時計《ひどけい》",
+  "meaning": "그림자의 위치로 시각을 아는 시계",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-19",
+  "word": "물시계",
+  "ja": "水時計《みずどけい》",
+  "meaning": "흐르는 물을 이용한 시계",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-19",
+  "word": "시각",
+  "ja": "時刻《じこく》",
+  "meaning": "시간의 어느 한 때",
+  "extra": "時刻"
+ },
+ {
+  "subject": "history",
+  "unit": "history-19",
+  "word": "그림자",
+  "ja": "かげ",
+  "meaning": "물체가 빛을 가려 생기는 어두운 모양",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-20",
+  "word": "동전",
+  "ja": "硬貨《こうか》",
+  "meaning": "쇠붙이로 만든 둥근 돈",
+  "extra": "銅錢"
+ },
+ {
+  "subject": "history",
+  "unit": "history-20",
+  "word": "지폐",
+  "ja": "お札《さつ》・紙幣《しへい》",
+  "meaning": "종이로 만든 돈",
+  "extra": "紙幣"
+ },
+ {
+  "subject": "history",
+  "unit": "history-20",
+  "word": "엽전",
+  "ja": "四角《しかく》いあなのある昔《むかし》のお金《かね》",
+  "meaning": "가운데에 네모난 구멍이 뚫린 옛날 동전",
+  "extra": "葉錢"
+ },
+ {
+  "subject": "history",
+  "unit": "history-20",
+  "word": "베",
+  "ja": "布《ぬの》",
+  "meaning": "실로 짠 옷감",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-21",
+  "word": "목간",
+  "ja": "木簡《もっかん》",
+  "meaning": "글자를 쓴 나뭇조각",
+  "extra": "木簡"
+ },
+ {
+  "subject": "history",
+  "unit": "history-21",
+  "word": "꼬리표",
+  "ja": "荷札《にふだ》",
+  "meaning": "보내는 짐에 달아 두는 표",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-21",
+  "word": "한지",
+  "ja": "韓紙《ハンジ》",
+  "meaning": "닥나무 껍질로 만든 한국의 전통 종이",
+  "extra": "韓紙"
+ },
+ {
+  "subject": "history",
+  "unit": "history-21",
+  "word": "닥나무",
+  "ja": "こうぞ",
+  "meaning": "껍질을 종이의 재료로 쓰는 나무",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-22",
+  "word": "훈민정음",
+  "ja": "訓民正音《くんみんせいおん》",
+  "meaning": "한글의 처음 이름",
+  "extra": "訓民正音"
+ },
+ {
+  "subject": "history",
+  "unit": "history-22",
+  "word": "자음자",
+  "ja": "子音《しいん》を表《あらわ》す文字《もじ》",
+  "meaning": "ㄱ, ㄴ, ㅁ처럼 자음을 적는 글자",
+  "extra": "子音字"
+ },
+ {
+  "subject": "history",
+  "unit": "history-22",
+  "word": "백성",
+  "ja": "民《たみ》",
+  "meaning": "옛날에 나라의 보통 사람들을 이르던 말",
+  "extra": "百姓"
+ },
+ {
+  "subject": "history",
+  "unit": "history-22",
+  "word": "한글날",
+  "ja": "ハングルの日《ひ》",
+  "meaning": "한글을 기념하는 날",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-23",
+  "word": "히라가나",
+  "ja": "ひらがな",
+  "meaning": "한자를 흘려 쓴 모양에서 나온 둥근 일본 글자",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-23",
+  "word": "가타카나",
+  "ja": "かたかな",
+  "meaning": "한자의 한 부분에서 나온 글자가 많은 일본 글자",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-23",
+  "word": "한자",
+  "ja": "漢字《かんじ》",
+  "meaning": "중국에서 만들어져 여러 나라에 퍼진 글자",
+  "extra": "漢字"
+ },
+ {
+  "subject": "history",
+  "unit": "history-23",
+  "word": "획",
+  "ja": "画《かく》",
+  "meaning": "글자를 이루는 선이나 점",
+  "extra": "劃"
+ },
+ {
+  "subject": "history",
+  "unit": "history-24",
+  "word": "지명",
+  "ja": "地名《ちめい》",
+  "meaning": "마을이나 산, 강 등의 이름",
+  "extra": "地名"
+ },
+ {
+  "subject": "history",
+  "unit": "history-24",
+  "word": "유래",
+  "ja": "由来《ゆらい》",
+  "meaning": "어떤 것이 생겨난 까닭이나 내력",
+  "extra": "由來"
+ },
+ {
+  "subject": "history",
+  "unit": "history-24",
+  "word": "창고",
+  "ja": "倉庫《そうこ》",
+  "meaning": "물건을 넣어 두는 건물",
+  "extra": "倉庫"
+ },
+ {
+  "subject": "history",
+  "unit": "history-24",
+  "word": "빙고",
+  "ja": "氷《こおり》の倉《くら》",
+  "meaning": "얼음을 넣어 두던 창고",
+  "extra": "氷庫"
+ },
+ {
+  "subject": "history",
+  "unit": "history-25",
+  "word": "축제",
+  "ja": "祭《まつ》り",
+  "meaning": "여럿이 함께 즐기고 기념하는 행사",
+  "extra": "祝祭"
+ },
+ {
+  "subject": "history",
+  "unit": "history-25",
+  "word": "미코시",
+  "ja": "みこし",
+  "meaning": "일본의 축제에서 여럿이 메는, 신을 모시는 가마",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-25",
+  "word": "줄다리기",
+  "ja": "つな引《ひ》き",
+  "meaning": "두 편이 줄을 잡고 서로 당기는 놀이",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-25",
+  "word": "풍년",
+  "ja": "豊作《ほうさく》",
+  "meaning": "농사가 잘되어 곡식을 많이 거둔 해",
+  "extra": "豐年"
+ },
+ {
+  "subject": "history",
+  "unit": "history-26",
+  "word": "궁궐",
+  "ja": "宮殿《きゅうでん》",
+  "meaning": "임금이 살면서 나랏일을 하던 곳",
+  "extra": "宮闕"
+ },
+ {
+  "subject": "history",
+  "unit": "history-26",
+  "word": "성",
+  "ja": "城《しろ》",
+  "meaning": "함부로 들어오지 못하게 쌓은 벽이나 건물",
+  "extra": "城"
+ },
+ {
+  "subject": "history",
+  "unit": "history-26",
+  "word": "해자",
+  "ja": "堀《ほり》",
+  "meaning": "성 둘레를 파서 물을 채운 도랑",
+  "extra": "垓子"
+ },
+ {
+  "subject": "history",
+  "unit": "history-26",
+  "word": "임금",
+  "ja": "王《おう》さま",
+  "meaning": "옛날에 나라를 다스리던 사람",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-27",
+  "word": "전시물",
+  "ja": "展示品《てんじひん》",
+  "meaning": "여러 사람이 볼 수 있게 놓아둔 물건",
+  "extra": "展示物"
+ },
+ {
+  "subject": "history",
+  "unit": "history-27",
+  "word": "전시실",
+  "ja": "展示室《てんじしつ》",
+  "meaning": "전시물을 놓고 보여 주는 방",
+  "extra": "展示室"
+ },
+ {
+  "subject": "history",
+  "unit": "history-27",
+  "word": "토기",
+  "ja": "土器《どき》",
+  "meaning": "흙으로 빚어 구운 그릇",
+  "extra": "土器"
+ },
+ {
+  "subject": "history",
+  "unit": "history-27",
+  "word": "설명판",
+  "ja": "説明《せつめい》パネル",
+  "meaning": "전시물에 대한 글을 적어 둔 판",
+  "extra": "說明板"
+ },
+ {
+  "subject": "history",
+  "unit": "history-28",
+  "word": "옛이야기",
+  "ja": "昔話《むかしばなし》",
+  "meaning": "옛날부터 전해 오는 이야기",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-28",
+  "word": "바가지",
+  "ja": "ひょうたんなどのうつわ",
+  "meaning": "박을 반으로 타서 만든, 물을 뜨는 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-28",
+  "word": "땔감",
+  "ja": "たきぎ",
+  "meaning": "불을 땔 때 쓰는 나무나 풀",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-28",
+  "word": "절구",
+  "ja": "うす",
+  "meaning": "곡식을 넣고 공이로 찧는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-29",
+  "word": "약장수",
+  "ja": "薬売《くすりう》り",
+  "meaning": "약을 가지고 다니며 팔던 사람",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-29",
+  "word": "약재",
+  "ja": "薬《くすり》の材料《ざいりょう》",
+  "meaning": "약을 만드는 데 쓰는 재료",
+  "extra": "藥材"
+ },
+ {
+  "subject": "history",
+  "unit": "history-29",
+  "word": "약연",
+  "ja": "薬研《やげん》",
+  "meaning": "약재를 바퀴로 갈아 가루로 만드는 도구",
+  "extra": "藥碾"
+ },
+ {
+  "subject": "history",
+  "unit": "history-29",
+  "word": "동의보감",
+  "ja": "東医宝鑑《とういほうかん》",
+  "meaning": "허준이 쓴 조선의 의학책",
+  "extra": "東醫寶鑑"
+ },
+ {
+  "subject": "history",
+  "unit": "history-30",
+  "word": "급식",
+  "ja": "給食《きゅうしょく》",
+  "meaning": "학교 등에서 식사를 만들어 주는 일",
+  "extra": "給食"
+ },
+ {
+  "subject": "history",
+  "unit": "history-30",
+  "word": "도시락",
+  "ja": "弁当《べんとう》",
+  "meaning": "그릇에 담아 가지고 다니는 밥과 반찬",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-30",
+  "word": "난로",
+  "ja": "ストーブ",
+  "meaning": "불을 피워 방을 데우는 기구",
+  "extra": "暖爐"
+ },
+ {
+  "subject": "history",
+  "unit": "history-30",
+  "word": "교실",
+  "ja": "教室《きょうしつ》",
+  "meaning": "학교에서 공부하는 방",
+  "extra": "敎室"
+ },
+ {
+  "subject": "history",
+  "unit": "history-31",
+  "word": "질문지",
+  "ja": "質問《しつもん》を書《か》いた紙《かみ》",
+  "meaning": "물어볼 내용을 적은 종이",
+  "extra": "質問紙"
+ },
+ {
+  "subject": "history",
+  "unit": "history-31",
+  "word": "허락",
+  "ja": "許可《きょか》",
+  "meaning": "부탁한 일을 해도 된다고 들어줌",
+  "extra": "許諾"
+ },
+ {
+  "subject": "history",
+  "unit": "history-31",
+  "word": "녹음",
+  "ja": "録音《ろくおん》",
+  "meaning": "소리를 기계에 담아 두는 일",
+  "extra": "錄音"
+ },
+ {
+  "subject": "history",
+  "unit": "history-31",
+  "word": "확인",
+  "ja": "確認《かくにん》",
+  "meaning": "틀림없는지 알아봄",
+  "extra": "確認"
+ },
+ {
+  "subject": "history",
+  "unit": "history-32",
+  "word": "생활사",
+  "ja": "くらしの歴史《れきし》",
+  "meaning": "사람들이 살아온 모습의 역사",
+  "extra": "生活史"
+ },
+ {
+  "subject": "history",
+  "unit": "history-32",
+  "word": "표지",
+  "ja": "表紙《ひょうし》",
+  "meaning": "책의 맨 앞과 뒤를 싸는 겉장",
+  "extra": "表紙"
+ },
+ {
+  "subject": "history",
+  "unit": "history-32",
+  "word": "차례",
+  "ja": "目次《もくじ》",
+  "meaning": "책의 내용을 순서대로 적은 목록",
+  "extra": ""
+ },
+ {
+  "subject": "history",
+  "unit": "history-32",
+  "word": "출처",
+  "ja": "出典《しゅってん》",
+  "meaning": "말이나 글의 내용을 얻은 곳",
+  "extra": "出處"
  }
 ]
