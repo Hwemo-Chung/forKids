@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-pdf/
+web/public/data/
+web/public/pdf/
+*.log

@@ -1,0 +1,27 @@
+{
+  "name": "kids-bilingual-workbook-10y",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "한·일 이중언어 6과목 학습지 (웹 + A4 PDF)",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "validate": "node scripts/build-data.mjs --check",
+    "audit:furigana": "node scripts/audit-furigana.mjs",
+    "dev": "npm run data && vite web",
+    "build": "npm run data && vite build web",
+    "preview": "vite preview web",
+    "pdf": "npm run data && node print/build-pdf.mjs",
+    "test": "npm run validate && npm run build && node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "@fontsource/gowun-dodum": "^5.0.0",
+    "@fontsource/klee-one": "^5.0.0",
+    "@madcat/kanjivg": "^5.0.0",
+    "kuromoji": "^0.1.2"
+  }
+}

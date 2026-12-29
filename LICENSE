@@ -1,6 +1,6 @@
-MIT License
+코드(scripts/, web/, print/): MIT License
 
-Copyright (c) 2026 정휘모
+Copyright (c) 2026 Hwemo-Chung
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+학습 콘텐츠(content/, curriculum/, docs/): CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/deed.ko
+
+제3자 자료
+- 한자 획순 데이터: KanjiVG (Ulrich Apel), CC BY-SA 3.0, https://kanjivg.tagaini.net
+- 글꼴: Gowun Dodum, Klee One (SIL Open Font License 1.1)

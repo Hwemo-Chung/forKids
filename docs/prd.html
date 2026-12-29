@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한·일 이중언어 6과목 학습지 PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+ color-scheme: light dark;
+ --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+ --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+ --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+ --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+ --ease: cubic-bezier(0.2, 0, 0, 1);
+ --surface: #faf9f9;
+ --surface-bright: #ffffff;
+ --surface-dim: #f2f0f0;
+ --surface-high: #e6e6e6;
+ --on-surface: #000000;
+ --on-surface-variant: rgba(0, 0, 0, 0.55);
+ --on-surface-low: rgba(0, 0, 0, 0.08);
+ --stroke: rgba(0, 0, 0, 0.12);
+ --accent: #3186ff;     --accent-bg: #f0f5fa;
+ --positive: #008052;   --positive-bg: #eef6f0;
+ --warning: #7a5200;    --warning-bg: #f8f5ec;
+ --error: #c52824;      --error-bg: #faf1f1;
+ --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+[data-theme="dark"] {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+ margin: 0; background: var(--surface); color: var(--on-surface);
+ font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+ --page-px: 16px;
+ width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+ display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+ container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+ main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; word-break: keep-all; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; word-break: keep-all; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; word-break: keep-all; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 6px; word-break: keep-all; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; font-size: 15px; line-height: 22px; word-break: keep-all; }
+strong, b, .emph { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+code {
+ font-family: var(--ff-mono); font-size: 13px; background: var(--surface-dim);
+ padding: 1px 6px; border-radius: 6px; word-break: break-all;
+}
+a {
+ color: inherit;
+ text-decoration-line: underline;
+ text-decoration-style: dotted;
+ text-decoration-color: currentColor;
+ text-decoration-thickness: 0.08em;
+ text-decoration-skip-ink: none;
+ text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+ width: 100%; margin: 0;
+ background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+ display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+ .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.callout {
+ width: 100%; margin: 0;
+ background: var(--surface-dim); border-radius: var(--r-well); padding: 14px 16px;
+ font-size: 14px; line-height: 21px; display: flex; flex-direction: column; gap: 4px; word-break: keep-all;
+}
+.callout--warn { background: var(--warning-bg); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; }
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+ .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 22px; line-height: 28px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); display: block; margin-top: 2px; }
+@container lumi (max-width: 420px) {
+ .fact { border-radius: 18px; padding: 12px 14px; }
+ .fact b { font-size: 19px; line-height: 25px; }
+}
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 460px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 18px 20px; min-width: 0; overflow-wrap: anywhere; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 10px; }
+.dual ul { padding-left: 18px; margin: 0; }
+.dual li { font-size: 14px; line-height: 20px; margin-bottom: 8px; }
+.dual li:last-child { margin-bottom: 0; }
+.tag {
+ display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+ font-size: 13px; line-height: 17px; font-weight: 540;
+ padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.pan-container {
+ overflow-x: auto; -webkit-overflow-scrolling: touch;
+ margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+ width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; word-break: keep-all; }
+th:first-child, td:first-child { padding-inline-start: 0; white-space: nowrap; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+@container lumi (max-width: 460px) {
+ th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.meta { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); margin-top: 10px; word-break: keep-all; }
+.steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 12px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; margin: 0; counter-increment: step; font-size: 15px; line-height: 22px; }
+.steps li::before {
+ content: counter(step); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+ background: var(--surface-dim); font-size: 13px; font-weight: 540;
+ display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.steps .step-body { min-width: 0; }
+.steps .step-body p { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; line-height: 19px; }
+.bar-head span:last-child { font-variant-numeric: tabular-nums; font-weight: 540; white-space: nowrap; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--accent { background: var(--data-3); }
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold > summary {
+ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+ gap: 8px; min-height: 44px; padding: 8px 0; font-size: 14px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-list { display: flex; flex-direction: column; padding-bottom: 4px; }
+.fold-row { padding: 10px 0; border-top: 1px solid var(--on-surface-low); font-size: 14px; line-height: 20px; word-break: keep-all; }
+.fold-row:first-child { border-top: 0; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); margin: 0; }
+.sources li { margin-bottom: 6px; font-size: 13px; line-height: 19px; word-break: break-word; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+<header>
+  <h1>한·일 이중언어 6과목 학습지 PRD</h1>
+  <p class="intro">만 10세 한국어 모국어 아동을 위한 1년 목차·1학기 완성본 제작 명세와 다중 AI 모델 브랜치 공정 평가 기준입니다.</p>
+</header>
+
+<section>
+  <div class="callout callout--warn">
+    <div class="callout-title">저장소 생성 및 Git Push 사전 안내</div>
+    <div>클라우드 AI는 로컬 GitHub 인증 정보를 보유하지 않으므로 <code>tolaria@naver.com</code> 계정의 신규 공개 저장소를 직접 생성하거나 푸시할 수 없습니다. 저장소 초기화는 로컬 터미널에서 <code>gh repo create</code> 명령으로 직접 실행한 뒤 모델별 브랜치를 분기해야 합니다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="facts">
+    <div class="fact"><b>6과목</b><span>국·영·수·과·사·역사</span></div>
+    <div class="fact"><b>1년+1학기</b><span>전 과정 목차·1학기 본문</span></div>
+    <div class="fact"><b>Web+PDF</b><span>이중 출력 체계</span></div>
+    <div class="fact"><b>100점</b><span>객관 평가 루브릭</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>한·일 공식 교육과정 사실 기준</h2>
+  <div class="pan-container">
+    <table>
+      <thead>
+        <tr>
+          <th>교과</th>
+          <th>한국 2022 개정 (초3)</th>
+          <th>일본 MEXT (小3)</th>
+          <th>PRD 반영 범위</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>국어</td>
+          <td>3~4학년군 총 408시간(2년). 읽기·쓰기 심화 기초.</td>
+          <td>国語 연 245시간. 한자 읽기·쓰기 및 문장 이해.</td>
+          <td>한글 읽기·쓰기 집중 강화(장문 독해·원고지 쓰기).</td>
+        </tr>
+        <tr>
+          <td>영어</td>
+          <td>초3 정식 교과 시작. 3~4학년군 136시간(2년).</td>
+          <td>外国語活動 연 35시간(小3·4). 정식 교과 小5부터.</td>
+          <td>알파벳·파닉스·생활 표현 중심(한·일 뜻 병기).</td>
+        </tr>
+        <tr>
+          <td>수학</td>
+          <td>3~4학년군 총 272시간(2년). 사칙·도형·분수 기초.</td>
+          <td>算数 연 175시간. 곱셈·나눗셈·도형·길이·무게.</td>
+          <td>한국 초3 진도 기준 + 일본 수학 한자 용어 병기.</td>
+        </tr>
+        <tr>
+          <td>과학</td>
+          <td>초3 정식 교과 시작. 3~4학년군 204시간(2년).</td>
+          <td>理科 연 90시간. 관찰·실험 기초, 식물·곤충·힘.</td>
+          <td>관찰 기록 쓰기와 한·일 과학 용어 비교 카드.</td>
+        </tr>
+        <tr>
+          <td>사회</td>
+          <td>초3 정식 교과 시작. 사회/도덕 272시간(2년).</td>
+          <td>社会 연 70시간. 지역 사회(地域学習)·생활 변화.</td>
+          <td>우리 고장 탐구·지도 읽기 및 생활권 비교.</td>
+        </tr>
+        <tr>
+          <td>역사</td>
+          <td>필수 독립과목 아님(초5~6 사회 편성). 초3은 생활사 기초.</td>
+          <td>독립 역사 교과 아님(小6 편성). 小3은 昔のくらし.</td>
+          <td>옛날 도구·문화유산·시간 흐름(생활사)으로 한정.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">적용 시점: 한국 2022 개정 교육과정은 초3·4학년 기준 2025년 3월 1일부터 시행 중이며(수업시수는 2개 학년 합산), 일본 문부과학성 소학교 학습지도요령(平成29年告示) 제3학년 표준 수업시수는 총 980단위시간 기준입니다. 원문 대조가 완료되지 않은 세부 성취기준 코드나 교과서 지문은 임의로 생성·인용하지 않습니다.</p>
+</section>
+
+<section>
+  <h2>제품 요구사항 및 이중언어 설계</h2>
+  <div class="dual">
+    <div>
+      <span class="tag tag--pos">학습·언어 원칙</span>
+      <ul>
+        <li><b>대상:</b> 한국어 모국어 만 10세 남아, 자기주도·학부모 병행 학습 기준.</li>
+        <li><b>한글 집중:</b> 모든 단원에 독해 지문, 어휘 풀이, 짧은 글쓰기·받아쓰기 활동 배치.</li>
+        <li><b>한·일 병기:</b> 설명은 자연스러운 한국어, 핵심 용어·개념만 일본어 한자와 후리가나(요미가나) 병기.</li>
+        <li><b>저작권 안전:</b> 기존 교과서 본문·삽화 복사 금지, 100% 창작 지문과 개념 설명만 작성.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag">듀얼 출력 규격</span>
+      <ul>
+        <li><b>웹 워크북:</b> 태블릿·PC 대응, 퀴즈 채점, 쓰기 입력칸, <code>localStorage</code> 진도 저장.</li>
+        <li><b>A4 PDF 워크북:</b> 큰 글씨 가독성, 줄 노트·원고지형 쓰기 칸, 학부모용 분리 정답지.</li>
+        <li><b>콘텐츠 범위:</b> 6과목 1년 전체 목차(JSON/MD) + 1학기 전체 본문·문항·정답지 완성.</li>
+        <li><b>정확도 원칙:</b> 한·일 교육과정 용어가 다를 경우 한국 초3 기준을 주축으로 두고 일본 대응어를 부기.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Git 협업 및 브랜치 운영</h2>
+  <ol class="steps">
+    <li>
+      <div class="step-body">
+        <b>로컬 공개 저장소 초기화</b>
+        <p><code>tolaria@naver.com</code> 계정으로 <code>gh repo create</code>를 실행하고 본 PRD와 공통 디렉토리 구조를 <code>main</code> 브랜치에 커밋합니다.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <b>모델별 독립 브랜치 분기</b>
+        <p>동일한 기준 커밋에서 <code>model/gemini</code>, <code>model/claude</code> 등 모델명 브랜치를 생성해 상호 간섭 없이 작업합니다.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <b>Conventional Commits 세분화</b>
+        <p><code>feat(kor):</code>, <code>feat(pdf):</code>, <code>fix(jp):</code>, <code>docs:</code> 규칙으로 과목·기능 단위 작은 커밋을 유지하며 대량 일괄 커밋을 금지합니다.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <b>사실 검증 및 PR 평가</b>
+        <p>모든 브랜치는 1학기 본문·PDF·웹 빌드가 완료된 시점에 동일 루브릭으로 채점한 뒤 최종 머지 또는 조합을 결정합니다.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>브랜치 객관 평가 루브릭 (총 100점)</h2>
+  <div class="lumi-card">
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-head"><span>교육과정 사실성 (코드·시수·역사 범위)</span><span>25점</span></div>
+        <div class="bar-fill bar-fill--accent" style="width: 100%;"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>국어 읽기·쓰기 집중 심도</span><span>20점</span></div>
+        <div class="bar-fill" style="width: 80%;"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>한·일 용어·한자·후리가나 정확도</span><span>15점</span></div>
+        <div class="bar-fill" style="width: 60%;"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>A4 PDF 인쇄 품질 (여백·쓰기칸·정답지)</span><span>15점</span></div>
+        <div class="bar-fill" style="width: 60%;"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>웹 워크북 UX (반응형·퀴즈·저장)</span><span>15점</span></div>
+        <div class="bar-fill" style="width: 60%;"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>Git 커밋 세분화 및 저작권 준수</span><span>10점</span></div>
+        <div class="bar-fill" style="width: 40%;"></div>
+      </div>
+    </div>
+
+    <details class="lumi-fold">
+      <summary>
+        <span>항목별 세부 채점 및 감점 기준 보기</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="fold-list">
+        <div class="fold-row"><b>교육과정 사실성 (25):</b> 초5~6 한국사 통사를 초3 필수로 오기재하거나 미확인 성취기준 코드를 날조하면 즉시 0점. 공식 출처·수업시수·생활사 범위 정확 시 만점.</div>
+        <div class="fold-row"><b>국어 읽기·쓰기 심도 (20):</b> 단답 퀴즈 위주면 10점 이하. 모든 과목의 읽기 지문 길이, 문맥 어휘, 문장 서술형·원고지형 활동이 균형 있게 구현되면 만점.</div>
+        <div class="fold-row"><b>한·일 한자·후리가나 (15):</b> 요미가나 오독·부자연스러운 번역 1건당 -2점. 초3 수준 대응 한자와 정확한 <code>&lt;ruby&gt;</code>/괄호 독음 표기 시 만점.</div>
+        <div class="fold-row"><b>A4 PDF 인쇄 품질 (15):</b> 페이지 잘림·작은 글씨(-5점), 쓰기 여백 부족(-5점), 학부모용 정답지 미분리(-5점). 실물 A4 인쇄 시 즉시 사용 가능하면 만점.</div>
+        <div class="fold-row"><b>웹 워크북 UX (15):</b> 태블릿 화면 깨짐·콘솔 오류(-5점), <code>localStorage</code> 진도 유지 실패(-5점), 쓰기 입력칸 누락(-5점). 무오류 동작 시 만점.</div>
+        <div class="fold-row"><b>Git·저작권 준수 (10):</b> Conventional Commits 위반(-3점), 단일 거대 커밋(-4점), 교과서 문장 무단 복제 의심 시 즉시 실격.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&amp;lev=0&amp;statusYN=W&amp;s=moe&amp;m=0404&amp;opType=N&amp;boardSeq=93458" target="_blank" rel="noopener noreferrer">교육부 고시 제2022-33호 — 초·중등학교 교육과정 총론 및 교과별 별책(시행 시기 포함)</a></li>
+    <li><a href="https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%B4%88%C2%B7%EC%A4%91%EB%93%B1%ED%95%99%EA%B5%90%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 초·중등학교 교육과정(행정규칙, 초3·4 2025년 적용 확인)</a></li>
+    <li><a href="https://www.dge.go.kr/dgnbe/cm/cntnts/cntntsView.do?mi=7136&amp;cntntsId=119" target="_blank" rel="noopener noreferrer">대구광역시교육청 — 2022 개정 교육과정 초등학교 학년군별 시간 배당 기준</a></li>
+    <li><a href="https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/" target="_blank" rel="noopener noreferrer">文部科学省 — 小学校学習指導要領(平成29年告示) 및 표준 수업시수</a></li>
+    <li><a href="https://www.mext.go.jp/a_menu/shotou/new-cs/1387014.htm" target="_blank" rel="noopener noreferrer">文部科学省 — 小学校学習指導要領解説(総則·国語·社会·算数·理科 등)</a></li>
+    <li><a href="https://www.mext.go.jp/content/220221-mxt_kyoiku02-100002180_001.pdf" target="_blank" rel="noopener noreferrer">文部科学省 — 小学校学習指導要領解説 総則編 PDF(第3学年 標準授業時数 980시간)</a></li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>
