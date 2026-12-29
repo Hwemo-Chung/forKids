@@ -15,9 +15,12 @@ npm run audit:furigana            # 후리가나를 형태소 분석기 읽기�
 
 ## PDF
 
-- `{과목}-workbook.pdf`, `{과목}-answers.pdf`: 과목별 16주
+- `{과목}-workbook.pdf`, `{과목}-answers.pdf`: 과목별 1학기 (1~16주)
+- `{과목}-2-workbook.pdf`, `{과목}-2-answers.pdf`: 과목별 2학기 (17~32주)
 - `week-NN-workbook.pdf`, `week-NN-answers.pdf`: 주차별 여섯 과목
 - `hangul-workbook.pdf`: 한글 기초
+
+책 목록은 `web/src/books.js`가 단원의 주차를 보고 만듭니다. PDF 생성과 보호자 화면의 링크가 이 목록을 함께 쓰므로, 단원 파일을 추가하면 둘 다 늘어납니다.
 
 A4, 배율 100%로 인쇄합니다. 빌드는 한 쪽을 넘치는 단원이 있으면 실패합니다. 원고지 칸 수 때문에 받아쓰기 문장은 30자, 한글 기초의 문장은 15자를 넘으면 콘텐츠 검사에서 멈춥니다.
 
