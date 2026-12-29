@@ -20,6 +20,11 @@ const unify = (s) => s.normalize('NFC')
 const dropMarks = (s) => s.replace(/[,!?"()[\]…]|\.(?!\d)/g, '');
 
 export const answerKey = (s) => dropMarks(unify(s)).toLowerCase().replace(/[\s']/g, '');
+export const accepts = (answers, value) => {
+  const given = answerKey(value);
+  const word = given.replace(/(?:이에요|예요|입니다)$/, '');
+  return answers.map(answerKey).some((a) => a === given || a === word);
+};
 export const dictationKey = (s) => dropMarks(unify(s)).replace(/\s+/g, ' ').trim();
 
 export const sentences = (line) => line.match(/\S.*?(?:[.?!]+["'”’)\]]*(?=\s+(?!하고\s)|$)|$)/g) ?? [];

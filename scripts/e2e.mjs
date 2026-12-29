@@ -4,7 +4,7 @@ import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { ROOT, loadUnits, loadHangul, loadStrokes } from './lib.mjs';
-import { answerKey, dictationKey, align, hint, sentences, soundKey } from '../web/src/text.js';
+import { accepts, answerKey, dictationKey, align, hint, sentences, soundKey } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt } from '../web/src/strokes.js';
 
 assert.notEqual(answerKey('27'), answerKey('2.7'), '소수점을 지우면 안 됨');
@@ -12,6 +12,10 @@ assert.equal(answerKey(' 2.7. '), '2.7');
 assert.equal(answerKey('２.７'), '2.7', '전각 숫자');
 assert.equal(answerKey('우유'.normalize('NFD')), '우유', '풀어쓴 한글');
 assert.equal(answerKey('1,000'), '1000');
+for (const said of ['달팽이', '달팽이예요.', '달팽이입니다']) assert.ok(accepts(['달팽이'], said), `문장으로 쓴 답: ${said}`);
+for (const said of ['금강산이에요', '금강산 입니다']) assert.ok(accepts(['금강산'], said), `문장으로 쓴 답: ${said}`);
+for (const said of ['달팽', '예요', '달팽이가 아니에요', '개구리예요']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);
+assert.ok(accepts(['멈춰요', '예요'], '예요'));
 assert.deepEqual(sentences('그래서 4cm 7mm는 4.7cm라고 써요. 0.1은 "영 점 일"이에요.'), ['그래서 4cm 7mm는 4.7cm라고 써요.', '0.1은 "영 점 일"이에요.']);
 assert.deepEqual(sentences('"가자!" 하고 말했어요. "좋아. 가자."'), ['"가자!" 하고 말했어요.', '"좋아.', '가자."']);
 const hints = (want, got) => align(dictationKey(want), dictationKey(got)).map(hint).filter(Boolean);
@@ -108,7 +112,7 @@ try {
     const card = cards.nth(i);
     if (q.type === 'choice') await card.getByRole('button', { name: q.answer, exact: true }).click();
     else {
-      await card.locator('input').fill(q.answers[0]);
+      await card.locator('input').fill(q.type === 'short' ? `${q.answers[0]}입니다.` : q.answers[0]);
       await card.getByRole('button', { name: '확인' }).click();
     }
     assert.match(await card.locator('.feedback').textContent(), /^정답!/, q.q);

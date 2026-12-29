@@ -1,9 +1,9 @@
 import { h } from './ui.js';
 import { state, save } from './store.js';
 import { speakList } from './speech.js';
-import { answerKey } from './text.js';
+import { accepts, answerKey } from './text.js';
 
-export const isCorrect = (q, value) => (q.type === 'choice' ? value === q.answer : q.answers.some((a) => answerKey(a) === answerKey(value)));
+export const isCorrect = (q, value) => (q.type === 'choice' ? value === q.answer : accepts(q.answers, value));
 
 export const wrongKeys = (data) => Object.keys(state.wrong).map((key) => key.split(':'))
   .filter(([id, i]) => Number(i) < data.units.find((u) => u.id === id)?.questions);
