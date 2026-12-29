@@ -40,4 +40,4 @@ A4, 배율 100%로 인쇄합니다. 빌드는 한 쪽을 넘치는 단원이 있
 
 ## GitHub Pages
 
-저장소 Settings → Pages → Source가 `GitHub Actions`여야 합니다. `main`에 푸시하면 PDF 생성, 검사, 빌드를 거쳐 https://hwemo-chung.github.io/forKids/ 에 올라갑니다.
+`main`에 푸시하면 PDF 생성, 검사, 빌드를 거쳐 결과를 `gh-pages` 브랜치에 올리고, GitHub Pages가 그 브랜치를 https://hwemo-chung.github.io/forKids/ 에 공개합니다. 저장소 Settings → Pages의 Source는 `Deploy from a branch`, 브랜치는 `gh-pages`여야 합니다. `gh-pages`는 배포할 때마다 새로 만들어지므로 직접 고치지 않습니다.
