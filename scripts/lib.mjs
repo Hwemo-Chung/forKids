@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jamoParts } from '../web/src/strokes.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SUBJECTS = [
@@ -80,6 +81,19 @@ export function loadUnits() {
   });
 }
 
+export function loadHangul() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hangul/lessons.json'), 'utf8'));
+}
+
+const GRID_COLUMNS = 15;
+export function validateHangul(lessons) {
+  return lessons.flatMap((l) => [
+    ...l.letters.filter((c) => !jamoParts(c)).map((c) => `${l.id} 획순이 없는 글자: ${c}`),
+    ...l.words.filter(([ko]) => [...ko].length * 2 + 1 > GRID_COLUMNS).map(([ko]) => `${l.id} 한 줄에 두 번 쓸 수 없는 낱말: ${ko}`),
+    ...l.sentences.filter((s) => [...s].length > GRID_COLUMNS).map((s) => `${l.id} ${GRID_COLUMNS}칸을 넘는 문장: ${s}`),
+  ]);
+}
+
 export function validate(units) {
   const errors = [];
   const bad = (u, msg) => errors.push(`${u.id} (${u.where}) ${msg}`);
@@ -97,6 +111,7 @@ export function validate(units) {
     if (u.read.length !== 3 || u.read.some((r) => !r.q || !r.a || !r.why)) bad(u, '읽기 질문 3개가 완전하지 않음');
     if (u.write.length !== 2 || u.write.some((w) => !w.prompt || !w.model)) bad(u, '쓰기 2개가 완전하지 않음');
     if (u.dict.length !== 2) bad(u, '받아쓰기 2문장이 아님');
+    u.dict.filter((d) => [...d].length > GRID_COLUMNS * 2).forEach((d) => bad(u, `받아쓰기가 원고지 두 줄을 넘음: ${d}`));
     if (u.quiz.length !== 5) bad(u, `퀴즈 ${u.quiz.length}문항`);
     [u.titleJa ?? '', ...u.ja].forEach((s) => rubyOk(u, s));
     u.terms.forEach((t) => { if (!t.word || !t.ja || !t.meaning) bad(u, `용어 칸 부족: ${t.word}`); else rubyOk(u, t.ja); });

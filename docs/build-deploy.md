@@ -9,6 +9,7 @@ npm run dev                       # 웹 교재 실행
 npm run pdf                       # web/public/pdf/ 에 PDF 생성
 npm run pdf korean                # 이름이 korean 으로 시작하는 책만
 npm test                          # 콘텐츠 검사, 빌드, 브라우저 검사
+SHOTS=/경로 npm test              # 검사하면서 화면 그림도 저장
 npm run audit:furigana            # 후리가나를 형태소 분석기 읽기와 비교
 ```
 
@@ -18,7 +19,11 @@ npm run audit:furigana            # 후리가나를 형태소 분석기 읽기�
 - `week-NN-workbook.pdf`, `week-NN-answers.pdf`: 주차별 여섯 과목
 - `hangul-workbook.pdf`: 한글 기초
 
-A4, 배율 100%로 인쇄합니다. 빌드는 한 쪽을 넘치는 단원이 있으면 실패합니다.
+A4, 배율 100%로 인쇄합니다. 빌드는 한 쪽을 넘치는 단원이 있으면 실패합니다. 원고지 칸 수 때문에 받아쓰기 문장은 30자, 한글 기초의 문장은 15자를 넘으면 콘텐츠 검사에서 멈춥니다.
+
+## 브라우저 검사가 보지 못하는 것
+
+검사 환경에는 음성이 없어서 가짜 음성으로 요청만 확인합니다. 실제 발음, 태블릿 화면 자판, 펜과 손바닥 구분은 쓰는 기기에서 확인합니다.
 
 ## GitHub Pages
 

@@ -24,4 +24,11 @@ export function ja(text) {
 }
 export const reading = (text) => text.replace(RUBY, '$2');
 export const kanjiOf = (texts) => [...new Set(texts.join('').replace(/《[^》]*》/g, '').match(/\p{Script=Han}/gu) ?? [])];
-export const sentences = (line) => line.match(/[^.?!]+(?:[.?!]+["'”’)]*|$)\s*/g)?.map((s) => s.trim()).filter(Boolean) ?? [line];
+
+let hide = 0;
+export function notify(message) {
+  const box = document.getElementById('notice');
+  box.textContent = message;
+  clearTimeout(hide);
+  hide = setTimeout(() => { box.textContent = ''; }, 8000);
+}
