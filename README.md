@@ -1,4 +1,4 @@
-# 한·일 이중언어 6과목 학습지
+# forKids: 한·일 이중언어 6과목 학습지
 
 일본 소학교 3학년에 다니는 한국어 모국어 어린이가 한글 읽기·쓰기를 다지면서, 학교에서 만나는 일본어 용어와 한자도 함께 익히는 교재입니다.
 
@@ -14,6 +14,8 @@
 ## 실행
 
 ```sh
+git clone https://github.com/Hwemo-Chung/forKids.git
+cd forKids
 npm ci
 npm run dev
 ```

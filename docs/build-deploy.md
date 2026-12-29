@@ -28,10 +28,3 @@ A4, 배율 100%로 인쇄합니다. 빌드는 한 쪽을 넘치는 단원이 있
 ## GitHub Pages
 
 저장소 Settings → Pages → Source를 `GitHub Actions`로 바꾼 뒤 기본 브랜치에 푸시합니다. 배포는 기본 브랜치에서만 하고, 다른 브랜치는 검사와 빌드만 합니다.
-
-## 저장소에 올리기
-
-```sh
-git remote add origin https://github.com/<계정>/kids-bilingual-workbook-10y.git
-git push -u origin main model/claude
-```
