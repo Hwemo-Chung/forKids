@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { ROOT, SUBJECTS, loadUnits, loadHangul, loadStrokes } from '../scripts/lib.mjs';
+import { books } from '../web/src/books.js';
 import { unitSheets, answerKey, cover, hangulSheet } from './templates.mjs';
 
 const only = process.argv[2];
@@ -13,26 +14,18 @@ fs.mkdirSync(out, { recursive: true });
 const css = ['@fontsource/gowun-dodum/index.css', '@fontsource/klee-one/400.css'].map((f) => path.join(ROOT, 'node_modules', f))
   .concat(path.join(ROOT, 'print/print.css')).map((f) => `<link rel="stylesheet" href="${pathToFileURL(f)}">`).join('');
 
-const books = [];
-for (const s of SUBJECTS) {
-  const list = units.filter((u) => u.subject === s.id);
-  books.push([`${s.id}-workbook`, cover(`${s.ko} 학습지`, '1학기 16주', s.color) + list.map((u) => unitSheets(u, strokes)).join('')]);
-  books.push([`${s.id}-answers`, `<div class="flow"><h1>${s.ko} 정답과 해설 (보호자용)</h1>${list.map(answerKey).join('')}</div>`]);
-}
-for (let week = 1; week <= 16; week++) {
-  const list = units.filter((u) => u.week === week);
-  const n = String(week).padStart(2, '0');
-  books.push([`week-${n}-workbook`, cover(`${week}주 학습지`, '여섯 과목', '#c2410c') + list.map((u) => unitSheets(u, strokes)).join('')]);
-  books.push([`week-${n}-answers`, `<div class="flow"><h1>${week}주 정답과 해설 (보호자용)</h1>${list.map(answerKey).join('')}</div>`]);
-}
-books.push(['hangul-workbook', cover('한글 기초 다지기', '10단계', '#155e75') + loadHangul().map((l, i) => hangulSheet(l, i)).join('')]);
+const pages = books(SUBJECTS, units).flatMap((b) => [
+  [`${b.file}-workbook`, cover(`${b.title} 학습지`, b.subtitle, b.color) + b.units.map((u) => unitSheets(u, strokes)).join('')],
+  [`${b.file}-answers`, `<div class="flow"><h1>${b.label} 정답과 해설 (보호자용)</h1>${b.units.map(answerKey).join('')}</div>`],
+]);
+pages.push(['hangul-workbook', cover('한글 기초 다지기', '10단계', '#155e75') + loadHangul().map((l, i) => hangulSheet(l, i)).join('')]);
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
-const tmp = path.join(out, '_book.html');
+const tmp = path.join(out, `_book-${process.pid}.html`);
 const overflows = new Set();
 try {
-  for (const [name, body] of books) {
+  for (const [name, body] of pages) {
     if (only && !name.startsWith(only)) continue;
     fs.writeFileSync(tmp, `<!doctype html><html lang="ko"><head><meta charset="utf-8">${css}</head><body>${body}</body></html>`);
     await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });

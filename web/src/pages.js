@@ -4,6 +4,7 @@ import { speak } from './speech.js';
 import { pad, strokeView, jamoParts } from './strokes.js';
 import { question, wrongItems, wrongKeys } from './quiz.js';
 import { soundKey } from './text.js';
+import { books } from './books.js';
 
 const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
@@ -117,8 +118,7 @@ export function parent(data) {
       location.reload();
     } catch (e) { alert(`불러오지 못했습니다: ${e.message}`); file.value = ''; }
   } });
-  const pdfs = [['hangul', '한글 기초'], ...data.subjects.map((s) => [s.id, s.ko]),
-    ...Array.from({ length: 16 }, (_, i) => [`week-${String(i + 1).padStart(2, '0')}`, `${i + 1}주 여섯 과목`])];
+  const pdfs = [{ file: 'hangul', label: '한글 기초' }, ...books(data.subjects, data.units)];
   return h('div', null, h('h1', null, '보호자 페이지'),
     h('div', { class: 'card' }, h('h2', null, '과목별 진도'), data.subjects.map((s) => {
       const list = data.units.filter((u) => u.subject === s.id);
@@ -127,7 +127,7 @@ export function parent(data) {
     })),
     h('div', { class: 'card' }, h('h2', null, '아이가 쓴 글'), written.length ? written.slice(-40).reverse().map(([u, t]) => h('p', null, h('small', null, `${u.title} `), t)) : h('p', { class: 'hint' }, '아직 없습니다.')),
     h('div', { class: 'card' }, h('h2', null, '인쇄용 PDF'), h('p', { class: 'hint' }, 'A4, 배율 100%로 인쇄합니다. 인터넷에 연결되어 있어야 열립니다.'),
-      pdfs.map(([file, label]) => h('p', null, h('a', { href: `pdf/${file}-workbook.pdf` }, `${label} 학습지`), file === 'hangul' ? null : [' · ', h('a', { href: `pdf/${file}-answers.pdf` }, '정답')]))),
+      pdfs.map(({ file, label }) => h('p', null, h('a', { href: `pdf/${file}-workbook.pdf` }, `${label} 학습지`), file === 'hangul' ? null : [' · ', h('a', { href: `pdf/${file}-answers.pdf` }, '정답')]))),
     h('div', { class: 'card' }, h('h2', null, '기록 옮기기'), h('p', { class: 'hint' }, '기록은 이 기기의 이 브라우저에만 저장됩니다. 아이패드에서는 공유 버튼의 "홈 화면에 추가"로 설치해 쓰세요. 설치하지 않고 7일 넘게 쓰지 않으면 Safari가 기록을 지울 수 있습니다.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => {
         const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })), download: 'study-record.json' });

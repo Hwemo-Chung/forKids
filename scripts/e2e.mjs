@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { ROOT, loadUnits, loadHangul, loadStrokes } from './lib.mjs';
@@ -260,6 +261,12 @@ try {
   await page.reload();
 
   await go('/parent');
+  const links = await page.locator('a[href^="pdf/"]').evaluateAll((list) => list.map((a) => a.getAttribute('href')));
+  for (const week of new Set(units.map((u) => u.week))) {
+    for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/week-${String(week).padStart(2, '0')}-${kind}.pdf`), `${week}주 ${kind} PDF 링크`);
+  }
+  const pdf = path.join(ROOT, 'dist/pdf');
+  if (fs.existsSync(pdf)) assert.deepEqual(fs.readdirSync(pdf).filter((f) => f.endsWith('.pdf') && !links.includes(`pdf/${f}`)), [], '만든 PDF는 모두 보호자 화면에 있음');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '내보내기' }).click()]);
   const saved = await download.path();
   page.once('dialog', (d) => d.accept());
@@ -301,7 +308,8 @@ try {
   await traveller.setOffline(true);
   await offline.reload();
   await offline.waitForSelector('.hero');
-  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-16/kanji`);
+  const last = Math.max(...units.map((u) => u.week));
+  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-${last}/kanji`);
   assert.ok((await offline.locator('.strokes .ink').count()) > 0, '인터넷 없이 획순 보기');
   assert.ok(await offline.evaluate(() => document.fonts.load("20px 'Klee One'", '漢字').then((f) => f.every((x) => x.status === 'loaded'))), '인터넷 없이 글꼴 보기');
   await traveller.close();
