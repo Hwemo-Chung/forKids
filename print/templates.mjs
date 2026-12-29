@@ -8,6 +8,8 @@ const reading = (s) => s.replace(RUBY, '$2');
 const subjectOf = (u) => SUBJECTS.find((s) => s.id === u.subject);
 const vars = (s) => `style="--c:${s.color};--soft:${s.soft}"`;
 const lines = (rows) => `<div class="lines" style="--rows:${rows}">${'<i></i>'.repeat(rows)}</div>`;
+// 손으로 쓰면 한 줄에 스물다섯 자쯤 들어갑니다.
+const rowsFor = (model) => Math.min(4, Math.max(2, Math.ceil(model.length / 25)));
 const grid = (cells, rows) => {
   const list = [...cells];
   return `<div class="grid">${Array.from({ length: rows * 15 }, (_, i) => `<span>${esc(list[i] ?? ' ')}</span>`).join('')}</div>`;
@@ -31,7 +33,7 @@ export function unitSheets(u, strokes) {
 <h2>읽기: 소리 내어 세 번 읽고 ○를 색칠해요 ○ ○ ○</h2><div class="passage${long ? ' long' : ''}">${u.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
 <h2>낱말: 한국어와 일본어</h2><table>${u.terms.map((t) => `<tr><td>${esc(t.word)}</td><td style="font-size:13pt">${ja(t.ja)}</td><td>${esc(t.meaning)}</td></tr>`).join('')}</table>`;
   const p2 = `<h2>읽고 답하기</h2>${u.read.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q)}</p>${lines(2)}`).join('')}
-<h2>써 보기</h2>${u.write.map((w, i) => `<p class="q">${i + 1}. ${esc(w.prompt.replace(/___/g, '________'))}</p>${lines(2)}`).join('')}
+<h2>써 보기</h2>${u.write.map((w, i) => `<p class="q">${i + 1}. ${esc(w.prompt.replace(/___/g, '________'))}</p>${lines(rowsFor(w.model))}`).join('')}
 <h2>받아쓰기: 어른이 불러 주는 문장을 써요</h2>${u.dict.map(() => grid('', 2)).join('')}`;
   const p3 = `<h2>퀴즈</h2>${u.quiz.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　　　)'))}${q.type !== 'short' ? '' : '　답: ______________'}</p>${q.type === 'choice' ? `<div class="opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>` : ''}`).join('')}
 ${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</span></h2>${kanji.map((c) => `<div class="kanji-row">${strokeSvg(strokes[c], 7)}<div class="cells">${[c, c, c, '', '', '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}` : ''}
