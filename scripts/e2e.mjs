@@ -196,6 +196,18 @@ try {
   await page.getByRole('button', { name: '문제 듣기' }).nth(spoken).click();
   await page.waitForFunction(() => window.said.length > 0);
   assert.match(await page.evaluate(() => window.said[0][1]), /분의/, '분수를 우리말로 읽음');
+  const heard = async (hash, part) => {
+    await go(hash);
+    await page.evaluate(() => { window.said.length = 0; });
+    await page.locator('.sentence', { hasText: part }).first().click();
+    await page.waitForFunction(() => window.said.length > 0);
+    return (await page.evaluate(() => window.said.map(([, text]) => text).join(' '))).replace(/\s+/g, ' ');
+  };
+  assert.match(await heard('/u/math-29/read', '□+8=23'), /네모 더하기 8 는 23/, '□를 네모로 읽음');
+  assert.match(await heard('/u/math-29/read', '20-□=14'), /20 빼기 네모/, '□ 앞의 빼기를 읽음');
+  assert.match(await heard('/u/math-20/read', '17÷5=3…2'), /3 나머지 2/, '나머지를 읽음');
+  assert.doesNotMatch(await heard('/u/math-30/read', '■■■'), /■|네모/, '그래프의 그림은 읽지 않음');
+  await go('/u/math-14/quiz');
   await page.evaluate(() => { sessionStorage.mute = '1'; });
   await page.getByRole('button', { name: '문제 듣기' }).first().click();
   assert.match(await page.locator('#notice').textContent(), /한국어 음성/, '음성이 없으면 알림');

@@ -8,13 +8,17 @@ const JA = '\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}々ー';
 const RUN = new RegExp(`[A-Za-z][A-Za-z0-9 ,.'’?!-]*|[${JA}][${JA}、。・ ]*|[^A-Za-z${JA}]+`, 'gu');
 const IS_JA = new RegExp(`^[${JA}]`, 'u');
 
+const SHAPES = { '□': '네모', '■': '검은 네모', '○': '흰 동그라미', '●': '검은 동그라미', '◎': '겹동그라미', '♣': '클로버' };
+
 const readable = (text) => text
+  .replace(/[□■○●◎♣←→―]{2,}/g, ' ')
+  .replace(/(\d)…(?=\d)/g, '$1 나머지 ')
   .replace(/(\d+)\s*\/\s*(\d+)/g, '$2분의 $1')
   .replace(/(\d)\s?(km|cm|mm|kg|mL|m|g|L)(?![A-Za-z])/g, (_, n, unit) => n + UNITS[unit])
-  .replace(/([\d_)])\s*[-−]\s*(?=[\d_(])/g, '$1 빼기 ')
+  .replace(/([\d_)□])\s*[-−]\s*(?=[\d_(□])/g, '$1 빼기 ')
   .replace(/\+/g, ' 더하기 ').replace(/×/g, ' 곱하기 ').replace(/÷/g, ' 나누기 ')
   .replace(/=/g, ' 는 ').replace(/>/g, ' 크다 ').replace(/</g, ' 작다 ')
-  .replace(/_{2,}/g, ' 무엇 ');
+  .replace(/_{2,}/g, ' 무엇 ').replace(/[□■○●◎♣]/g, (c) => SHAPES[c]);
 
 export function segments(text, lang) {
   const runs = lang ? [[text, lang]] : (readable(text).match(RUN) ?? [])
