@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, loadUnits, loadHangul } from './lib.mjs';
+import { ROOT, loadUnits, loadHangul, loadStrokes } from './lib.mjs';
 import { answerKey, dictationKey, align, hint, sentences, soundKey } from '../web/src/text.js';
-import { jamoParts, numberAt } from '../web/src/strokes.js';
+import { jamoParts, numberBox, numbersAt } from '../web/src/strokes.js';
 
 assert.notEqual(answerKey('27'), answerKey('2.7'), '소수점을 지우면 안 됨');
 assert.equal(answerKey(' 2.7. '), '2.7');
@@ -26,8 +26,13 @@ const STROKES = { ㄱ: 1, ㄴ: 1, ㄷ: 2, ㄹ: 3, ㅁ: 3, ㅂ: 4, ㅅ: 2, ㅇ: 1
 for (const [j, n] of Object.entries(STROKES)) {
   const paths = jamoParts(j);
   assert.equal(paths.length, n, `${j} 획수`);
-  assert.equal(new Set(paths.map((d) => numberAt(d).join())).size, n, `${j} 획 번호가 겹침`);
 }
+const covered = (paths, size) => numbersAt(paths, size).some(([x, y], i, all) => all.slice(0, i).some(([a, b], k) => {
+  const [[w, tall], [w2, tall2]] = [numberBox(i, size), numberBox(k, size)];
+  return Math.abs(x - a) < (w + w2) / 2 && Math.abs(y - b) < (tall + tall2) / 2;
+}));
+const drawings = [...Object.keys(STROKES).map((j) => [j, jamoParts(j)]), ...Object.entries(loadStrokes(loadUnits()))];
+assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size !== 10 || paths.length <= 8) && covered(paths, size))).map(([c]) => c), [], '획 번호가 서로 가려짐');
 
 
 const server = await preview({ configFile: false, root: `${ROOT}/web`, build: { outDir: '../dist' }, preview: { port: 4317, strictPort: true }, logLevel: 'error' });

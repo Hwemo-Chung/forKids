@@ -53,21 +53,63 @@ export function jamoParts(j) {
   return PAIRS[j] && [...PAIRS[j]].flatMap((part, i) => J[part].map((d) => half(d, i ? 47 : 0)));
 }
 
-export function numberAt(d) {
-  const [, x, y, cmd, rest] = d.match(/^[Mm]\s*([\d.]+)[\s,]*([\d.]+)\s*([A-Za-z])(.*)/);
-  const n = rest.match(/-?(?:\d+\.?\d*|\.\d+)/g).map(Number);
-  const own = cmd === cmd.toLowerCase();
-  const [sx, sy] = [Number(x), Number(y)];
-  const points = { h: [[n[0], own ? 0 : sy]], v: [[own ? 0 : sx, n[0]]] }[cmd.toLowerCase()]
-    ?? Array.from({ length: { l: 1, q: 2, c: 3 }[cmd.toLowerCase()] }, (_, i) => [n[i * 2], n[i * 2 + 1]]);
-  const ways = points.map(([px, py]) => (own ? [px, py] : [px - sx, py - sy]));
-  const [dx, dy] = ways.find((w) => Math.hypot(...w) > 5) ?? ways.at(-1);
-  const len = Math.hypot(dx, dy) || 1;
-  const [ux, uy] = [dx / len, dy / len];
-  const side = ux > 0.3 && uy > 0.3 ? 1 : -1;
-  const along = 8 + 5 * Math.abs(uy);
-  const at = [sx + ux * along + side * Math.abs(uy) * 8, sy + uy * along - Math.abs(ux) * 8];
-  return at.map((v) => Math.round(Math.min(104, Math.max(5, v))));
+const SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, S: 4 };
+function pointsOn(d) {
+  const out = [];
+  let [x, y] = [0, 0];
+  let turn = null;
+  for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
+    const type = cmd.toUpperCase();
+    const own = cmd !== type;
+    const n = (args.match(/-?(?:\d+\.?\d*|\.\d+)/g) ?? []).map(Number);
+    for (let i = 0; i < n.length; i += SIZE[type]) {
+      const part = n.slice(i, i + SIZE[type]);
+      const at = (k) => [part[k] + (own ? x : 0), part[k + 1] + (own ? y : 0)];
+      const from = [x, y];
+      const knots = { M: () => [at(0)], L: () => [from, at(0)], H: () => [from, [part[0] + (own ? x : 0), y]], V: () => [from, [x, part[0] + (own ? y : 0)]],
+        Q: () => [from, at(0), at(2)], C: () => [from, at(0), at(2), at(4)], S: () => [from, turn ?? from, at(0), at(2)] }[type]();
+      [x, y] = knots.at(-1);
+      turn = 'CS'.includes(type) ? [2 * x - knots.at(-2)[0], 2 * y - knots.at(-2)[1]] : null;
+      const steps = knots.length > 1 ? 12 : 0;
+      for (let s = Math.min(1, steps); s <= steps; s++) {
+        let level = knots;
+        while (level.length > 1) level = level.slice(1).map((q, k) => q.map((v, j) => level[k][j] + (v - level[k][j]) * (s / steps)));
+        out.push(level[0]);
+      }
+    }
+  }
+  return out;
+}
+
+export const numberBox = (i, size) => [String(i + 1).length * size * 0.58, size * 0.74];
+export function numbersAt(paths, size) {
+  const lines = paths.map(pointsOn);
+  const ink = lines.flat();
+  const placed = [];
+  lines.forEach(([[sx, sy]], i) => {
+    const [w, tall] = numberBox(i, size);
+    const reach = size * 2.6 + w + 3;
+    const near = ink.filter(([px, py]) => Math.abs(px - sx) < reach && Math.abs(py - sy) < reach);
+    let best = null;
+    for (let r = size * 0.6; r <= size * 2.6 && !(best?.cost <= r * 0.8); r += size * 0.2) {
+      for (let k = 0; k < 24; k++) {
+        const x = sx + r * Math.cos((k * Math.PI) / 12);
+        const y = sy + r * Math.sin((k * Math.PI) / 12);
+        if (x < w / 2 || x > 109 - w / 2 || y < tall / 2 || y > 109 - tall / 2) continue;
+        let cost = r * 0.8;
+        for (const o of placed) if (Math.abs(o.x - x) < (o.w + w) / 2 + 0.6 && Math.abs(o.y - y) < (o.tall + tall) / 2 + 0.6) cost += 1000;
+        for (const [px, py] of near) {
+          if (best && cost >= best.cost) break;
+          const dx = Math.max(0, Math.abs(px - x) - w / 2);
+          const dy = Math.max(0, Math.abs(py - y) - tall / 2);
+          if (dx < 3 && dy < 3) cost += Math.max(0, 3 - Math.sqrt(dx * dx + dy * dy));
+        }
+        if (!best || cost < best.cost) best = { x, y, w, tall, cost };
+      }
+    }
+    placed.push(best);
+  });
+  return placed.map(({ x, y }) => [x, y].map((v) => Math.round(v * 10) / 10));
 }
 
 const PEN = 8;
@@ -75,7 +117,7 @@ export function strokeView(paths, label) {
   const inks = paths.map((d) => h('path', { d, pathLength: 1, class: 'ink' }));
   const svg = h('svg', { viewBox: '0 0 109 109', class: 'strokes', role: 'img', 'aria-label': `${label} 획순, ${paths.length}획` },
     paths.map((d) => h('path', { d, class: 'ghost' })), inks,
-    paths.map((d, i) => { const [x, y] = numberAt(d); return h('text', { x, y: y + 3 }, String(i + 1)); }));
+    numbersAt(paths, 9).map(([x, y], i) => h('text', { x, y: y + 3.2 }, String(i + 1))));
   const play = () => inks.forEach((p, i) => p.animate(
     [{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0.99, opacity: 1, offset: 0.01 }, { strokeDashoffset: 0, opacity: 1 }],
     { duration: 650, delay: i * 750, fill: 'both', easing: 'ease-in-out' },

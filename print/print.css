@@ -30,7 +30,7 @@ td:first-child { font-size: 13pt; white-space: nowrap; }
 .kanji-row svg path { fill: none; stroke: #555; stroke-width: 3; stroke-linecap: round; }
 .kanji-row svg text { font: 7px sans-serif; }
 .letters svg text { font: 700 10px sans-serif; }
-.kanji-row svg text, .letters svg text { fill: #c2410c; text-anchor: middle; }
+.kanji-row svg text, .letters svg text { fill: #c2410c; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
 .cells { display: flex; }
 .cells span { width: 17mm; height: 17mm; border: .6pt solid #b07a4a; margin-left: -.6pt; display: grid; place-items: center; font: 34pt 'Klee One'; color: #c9c9c9; background: linear-gradient(#e3d3c2, #e3d3c2) center/100% .4pt no-repeat, linear-gradient(#e3d3c2, #e3d3c2) center/.4pt 100% no-repeat; }
 .letters { display: flex; flex-wrap: wrap; gap: 3mm; }

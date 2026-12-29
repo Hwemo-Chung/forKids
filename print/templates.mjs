@@ -1,5 +1,5 @@
 import { RUBY, HAN, SUBJECTS } from '../scripts/lib.mjs';
-import { jamoParts, numberAt } from '../web/src/strokes.js';
+import { jamoParts, numbersAt } from '../web/src/strokes.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ja = (s) => `<span lang="ja">${esc(s).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>')}</span>`;
@@ -13,13 +13,8 @@ const grid = (cells, rows) => {
   return `<div class="grid">${Array.from({ length: rows * 15 }, (_, i) => `<span>${esc(list[i] ?? ' ')}</span>`).join('')}</div>`;
 };
 
-function numbers(paths) {
-  return paths.map((d, i) => {
-    const [x, y] = numberAt(d);
-    return `<text x="${x}" y="${y + 3}">${i + 1}</text>`;
-  }).join('');
-}
-const strokeSvg = (paths) => `<svg viewBox="0 0 109 109">${paths.map((d) => `<path d="${d}"/>`).join('')}${numbers(paths)}</svg>`;
+const strokeSvg = (paths, size) => `<svg viewBox="0 0 109 109">${paths.map((d) => `<path d="${d}"/>`).join('')}${numbersAt(paths, size)
+  .map(([x, y], i) => `<text x="${x}" y="${y + size * 0.36}">${i + 1}</text>`).join('')}</svg>`;
 
 function sheet(u, page, body) {
   const s = subjectOf(u);
@@ -39,7 +34,7 @@ export function unitSheets(u, strokes) {
 <h2>써 보기</h2>${u.write.map((w, i) => `<p class="q">${i + 1}. ${esc(w.prompt.replace(/___/g, '________'))}</p>${lines(2)}`).join('')}
 <h2>받아쓰기: 어른이 불러 주는 문장을 써요</h2>${u.dict.map(() => grid('', 2)).join('')}`;
   const p3 = `<h2>퀴즈</h2>${u.quiz.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　　　)'))}${q.type !== 'short' ? '' : '　답: ______________'}</p>${q.type === 'choice' ? `<div class="opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>` : ''}`).join('')}
-${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</span></h2>${kanji.map((c) => `<div class="kanji-row">${strokeSvg(strokes[c])}<div class="cells">${[c, c, c, '', '', '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}` : ''}
+${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</span></h2>${kanji.map((c) => `<div class="kanji-row">${strokeSvg(strokes[c], 7)}<div class="cells">${[c, c, c, '', '', '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}` : ''}
 <h2>일본어 읽고 옮겨 쓰기</h2><div class="jp">${u.ja.map((t) => `<p>${ja(t)}</p>`).join('')}</div>${lines(reading(u.ja.join('')).length > 45 ? 3 : 2)}`;
   return sheet(u, 1, p1) + sheet(u, 2, p2) + sheet(u, 3, p3);
 }
@@ -59,7 +54,7 @@ export function cover(title, subtitle, color) {
 
 const jamo = (c) => {
   const paths = jamoParts(c);
-  return `<figure>${strokeSvg(paths)}<figcaption>${c} ${paths.length}획</figcaption></figure>`;
+  return `<figure>${strokeSvg(paths, 10)}<figcaption>${c} ${paths.length}획</figcaption></figure>`;
 };
 
 export function hangulSheet(l, i) {

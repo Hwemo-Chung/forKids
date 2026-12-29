@@ -82,7 +82,7 @@ summary::before { content: '▸'; color: var(--c); }
 .stroke-box { margin: 0; text-align: center; }
 .strokes { width: 190px; height: 190px; background: #fff; border: 2px solid #c9a27a; border-radius: 12px; display: block; margin: 0 auto 8px; }
 .strokes path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.strokes text { font: 700 9px sans-serif; fill: #c2410c; text-anchor: middle; }
+.strokes text { font: 700 9px sans-serif; fill: #c2410c; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
 .strokes .ghost { stroke: #e5e0d8; }
 .strokes .ink { stroke: #1f2937; stroke-dasharray: 1 2; }
 .kanji { font-size: 1.7rem; min-width: 56px; min-height: 56px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; }
