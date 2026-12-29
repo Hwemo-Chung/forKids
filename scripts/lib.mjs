@@ -21,7 +21,7 @@ export function shuffle(list, seed) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
     h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-    const j = h % (i + 1);
+    const j = Math.floor((h / 2 ** 32) * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
