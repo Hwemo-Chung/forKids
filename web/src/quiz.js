@@ -5,13 +5,12 @@ import { answerKey } from './text.js';
 
 export const isCorrect = (q, value) => (q.type === 'choice' ? value === q.answer : q.answers.some((a) => answerKey(a) === answerKey(value)));
 
-export function wrongItems(data) {
-  return Object.keys(state.wrong).flatMap((key) => {
-    const [id, i] = key.split(':');
-    const u = data.units.find((x) => x.id === id);
-    return u?.quiz[i] ? [{ u, q: u.quiz[i], key }] : [];
-  });
-}
+export const wrongKeys = (data) => Object.keys(state.wrong).map((key) => key.split(':'))
+  .filter(([id, i]) => Number(i) < data.units.find((u) => u.id === id)?.questions);
+export const wrongItems = (data) => wrongKeys(data).map(([id, i]) => {
+  const u = data.units.find((x) => x.id === id);
+  return { u, q: u.quiz[i], key: `${id}:${i}` };
+});
 
 export function question(q, key, onDone) {
   const feedback = h('p', { class: 'feedback', 'aria-live': 'polite' });

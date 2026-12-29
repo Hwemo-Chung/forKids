@@ -2,7 +2,7 @@ import { h, ja } from './ui.js';
 import { state, stars, replace, reset, touchToday } from './store.js';
 import { speak } from './speech.js';
 import { pad, strokeView, jamoParts } from './strokes.js';
-import { question, wrongItems } from './quiz.js';
+import { question, wrongItems, wrongKeys } from './quiz.js';
 import { soundKey } from './text.js';
 
 const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
@@ -14,7 +14,7 @@ export function home(data) {
   const next = data.units.filter((u) => stars(u.id) < 5).sort((a, b) => a.week - b.week)[0];
   return h('div', null,
     h('h1', null, '오늘도 한 걸음'),
-    h('p', { class: 'sub' }, `공부한 날 ${state.days.length}일 · 모은 별 ${total}개 · 다시 풀 문제 ${wrongItems(data).length}개`),
+    h('p', { class: 'sub' }, `공부한 날 ${state.days.length}일 · 모은 별 ${total}개 · 다시 풀 문제 ${wrongKeys(data).length}개`),
     next ? h('a', { class: 'hero', href: `#/u/${next.id}/read` }, h('small', null, '이어서 하기'), h('b', null, `${data.subjects.find((s) => s.id === next.subject).ko} ${next.week}주 · ${next.title}`)) : null,
     h('a', { class: 'hero hangul', href: '#/hangul' }, h('small', null, '읽기가 어려우면 여기부터'), h('b', null, `한글 기초 다지기 · ${Object.keys(state.hangul).length}/${data.hangul.length}`)),
     h('div', { class: 'subjects' }, data.subjects.map((s) => {
@@ -92,7 +92,7 @@ export function review(data) {
   const items = wrongItems(data);
   const sub = h('p', { class: 'sub', 'aria-live': 'polite' });
   const count = () => {
-    const n = wrongItems(data).length;
+    const n = wrongKeys(data).length;
     sub.textContent = n ? `다시 풀 문제 ${n}개. 맞히면 목록에서 빠집니다.` : '다시 풀 문제가 없어요.';
   };
   count();
@@ -126,14 +126,16 @@ export function parent(data) {
       return h('div', { class: 'row between' }, h('span', null, s.ko), meter(done, list.length), h('span', null, `${done}/${list.length} 단원 완료`));
     })),
     h('div', { class: 'card' }, h('h2', null, '아이가 쓴 글'), written.length ? written.slice(-40).reverse().map(([u, t]) => h('p', null, h('small', null, `${u.title} `), t)) : h('p', { class: 'hint' }, '아직 없습니다.')),
-    h('div', { class: 'card' }, h('h2', null, '인쇄용 PDF'), h('p', { class: 'hint' }, '배포 사이트나 `npm run pdf`로 PDF를 만든 경우에 열립니다.'),
+    h('div', { class: 'card' }, h('h2', null, '인쇄용 PDF'), h('p', { class: 'hint' }, 'A4, 배율 100%로 인쇄합니다. 인터넷에 연결되어 있어야 열립니다.'),
       pdfs.map(([file, label]) => h('p', null, h('a', { href: `pdf/${file}-workbook.pdf` }, `${label} 학습지`), file === 'hangul' ? null : [' · ', h('a', { href: `pdf/${file}-answers.pdf` }, '정답')]))),
-    h('div', { class: 'card' }, h('h2', null, '기록 옮기기'), h('p', { class: 'hint' }, '기록은 이 브라우저에만 저장됩니다.'),
+    h('div', { class: 'card' }, h('h2', null, '기록 옮기기'), h('p', { class: 'hint' }, '기록은 이 기기의 이 브라우저에만 저장됩니다. 아이패드에서는 공유 버튼의 "홈 화면에 추가"로 설치해 쓰세요. 설치하지 않고 7일 넘게 쓰지 않으면 Safari가 기록을 지울 수 있습니다.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => {
         const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })), download: 'study-record.json' });
         a.click();
         // Safari는 클릭한 뒤에 주소를 읽어서 바로 해제하면 내려받기가 실패합니다.
         setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       } }, '내보내기'), h('label', null, '가져오기 ', file),
-      h('button', { class: 'btn ghost', onclick: () => { if (confirm('학습 기록을 모두 지울까요?')) { reset(); location.reload(); } } }, '기록 지우기'))));
+      h('button', { class: 'btn ghost', onclick: () => { if (confirm('학습 기록을 모두 지울까요?')) { reset(); location.reload(); } } }, '기록 지우기'))),
+    h('div', { class: 'card' }, h('h2', null, '출처와 라이선스'),
+      h('p', { class: 'hint' }, '한자 획순은 Ulrich Apel의 ', h('a', { href: 'https://kanjivg.tagaini.net' }, 'KanjiVG'), ' 데이터(', h('a', { href: 'https://creativecommons.org/licenses/by-sa/3.0/' }, 'CC BY-SA 3.0'), ')를 추려 썼습니다. 글꼴은 Gowun Dodum과 Klee One(', h('a', { href: 'https://openfontlicense.org' }, 'SIL Open Font License 1.1'), ')에서 쓰는 글자만 추렸습니다. 원고와 코드는 ', h('a', { href: 'https://github.com/Hwemo-Chung/forKids' }, 'GitHub'), '에 있습니다.')));
 }

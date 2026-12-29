@@ -1,10 +1,10 @@
-import '@fontsource/gowun-dodum';
-import '@fontsource/klee-one/400.css';
-import '@fontsource/klee-one/600.css';
+import './generated/fonts.css';
 import './style.css';
 import { h } from './ui.js';
 import { state, save, stars, progress, onOtherTab } from './store.js';
 import { stop } from './speech.js';
+import { data, loadUnits, loadStrokes } from './data.js';
+import { wrongKeys } from './quiz.js';
 import { unitPage } from './unit.js';
 import { home, subjectPage, hangulList, hangulLesson, review, parent } from './pages.js';
 
@@ -28,32 +28,47 @@ window.addEventListener('progress', () => {
   document.querySelectorAll('[data-part]').forEach((el) => el.classList.toggle('done', Boolean(progress(el.dataset.unit)[el.dataset.part])));
 });
 
-try {
-  const res = await fetch('data/content.json');
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
-  const render = () => {
-    stop();
-    const [page = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
-    const view = page === 'u' ? unitPage(data, a, b)
-      : page === 's' ? subjectPage(data, a)
-      : page === 'hangul' ? (a ? hangulLesson(data, a) : hangulList(data))
-      : page === 'review' ? review(data)
-      : page === 'parent' ? parent(data)
-      : home(data);
-    app.replaceChildren(view);
-    const title = app.querySelector('h1');
-    document.title = `${title.textContent} | 두 나라 배움터`;
-    title.tabIndex = -1;
-    app.querySelector('.tabs [aria-current]')?.scrollIntoView({ inline: 'center' });
-    window.scrollTo(0, 0);
-  };
-  window.addEventListener('hashchange', () => {
-    render();
-    app.querySelector('h1').focus({ preventScroll: true });
+const subjectOf = (id = '') => data.units.find((u) => u.id === id)?.subject;
+const needs = (page, a, b) => {
+  if (page === 'review') return [...new Set(wrongKeys(data).map(([id]) => subjectOf(id)))].map(loadUnits);
+  const subject = page === 'u' && subjectOf(a);
+  if (!subject) return [];
+  return b === 'kanji' ? [loadUnits(subject), loadStrokes(subject)] : [loadUnits(subject)];
+};
+const views = { u: unitPage, s: subjectPage, hangul: (d, id) => (id ? hangulLesson(d, id) : hangulList(d)), review, parent };
+
+async function render({ focus = false } = {}) {
+  const hash = location.hash;
+  const [page, a, b] = hash.replace(/^#\/?/, '').split('/');
+  stop();
+  let view;
+  try {
+    const waiting = needs(page, a, b);
+    if (waiting.length) await Promise.all(waiting);
+    if (hash !== location.hash) return;
+    view = (views[page] ?? home)(data, a, b);
+  } catch {
+    if (hash !== location.hash) return;
+    view = h('div', null, h('h1', null, '교재를 불러오지 못했어요'), h('p', null, '인터넷 연결을 확인하고 다시 눌러 주세요.'), h('button', { class: 'btn', onclick: () => location.reload() }, '다시 불러오기'));
+  }
+  app.replaceChildren(view);
+  app.dataset.route = hash;
+  const title = app.querySelector('h1');
+  document.title = `${title.textContent} | 두 나라 배움터`;
+  title.tabIndex = -1;
+  app.querySelector('.tabs [aria-current]')?.scrollIntoView({ inline: 'center' });
+  window.scrollTo(0, 0);
+  if (focus) title.focus({ preventScroll: true });
+}
+window.addEventListener('hashchange', () => render({ focus: true }));
+onOtherTab(() => { apply(); render(); });
+render();
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    const registration = await navigator.serviceWorker.register('sw.js');
+    if (!registration.waiting) return;
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    registration.waiting.postMessage('activate');
   });
-  onOtherTab(() => { apply(); render(); });
-  render();
-} catch (e) {
-  app.textContent = `교재를 불러오지 못했습니다 (${e.message}). npm run dev 로 실행해 주세요.`;
 }
