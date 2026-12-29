@@ -51,7 +51,8 @@ page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); }
 page.on('pageerror', (e) => problems.push(e.message));
 page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
 const base = 'http://localhost:4317/';
-const go = async (hash) => { await page.goto(`${base}#${hash}`); await page.waitForSelector('#app h1'); };
+const open = async (tab, hash) => { await tab.goto(`${base}#${hash}`); await tab.waitForSelector(`#app[data-route="#${hash}"]`); };
+const go = (hash) => open(page, hash);
 const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 const units = loadUnits();
@@ -195,6 +196,7 @@ try {
     await go(`/hangul/${same.id}`);
     for (let i = 0; i < 20; i++) {
       await page.reload();
+      await page.waitForSelector('.choice');
       const options = await page.locator('.choice').allTextContents();
       assert.equal(new Set(options.map(soundKey)).size, options.length, `소리가 같은 보기: ${options}`);
     }
@@ -203,7 +205,7 @@ try {
   const tablet = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, colorScheme: 'dark' });
   const touch = await tablet.newPage();
   touch.on('pageerror', (e) => problems.push(e.message));
-  await touch.goto(`${base}#/hangul/h02`);
+  await open(touch, '/hangul/h02');
   await touch.waitForSelector('.pad');
   await touch.evaluate(() => document.fonts.ready);
   const canvas = touch.locator('.pad').first();
@@ -229,7 +231,7 @@ try {
   await touch.getByRole('button', { name: '모두 지우기' }).first().click();
   assert.equal(await ink(), 0, '모두 지우기');
 
-  await touch.goto(`${base}#/u/math-01/read`);
+  await open(touch, '/u/math-01/read');
   await touch.waitForSelector('.goal');
   const contrast = await touch.locator('.goal').evaluate((el) => {
     const lum = (c) => c.match(/\d+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -240,7 +242,7 @@ try {
 
   await go('/u/korean-01/write');
   const second = await context.newPage();
-  await second.goto(`${base}#/u/science-01/read`);
+  await open(second, '/u/science-01/read');
   await second.getByRole('button', { name: '소리 내어 읽었어요' }).click();
   await page.waitForFunction(() => document.querySelector('textarea'));
   await page.locator('textarea').first().fill('다른 탭의 기록도 지키기');
@@ -266,6 +268,39 @@ try {
   await page.waitForSelector('.strokes .ink');
   assert.ok((await page.locator('.strokes .ink').count()) > 0, '한자 획순');
 
+  const fresh = await browser.newContext({ serviceWorkers: 'block' });
+  const visit = await fresh.newPage();
+  const network = await fresh.newCDPSession(visit);
+  await network.send('Network.enable');
+  const received = new Map();
+  network.on('Network.responseReceived', (e) => received.set(e.requestId, [e.response.url, 0]));
+  network.on('Network.loadingFinished', (e) => { if (received.has(e.requestId)) received.get(e.requestId)[1] = e.encodedDataLength; });
+  await open(visit, '/');
+  await visit.waitForLoadState('networkidle');
+  const names = [...received.values()].map(([url]) => url);
+  const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
+  assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
+  assert.ok(!names.some((n) => /units-|strokes-|gowun-all/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
+  await open(visit, '/u/korean-01/write');
+  await visit.waitForLoadState('networkidle');
+  assert.ok(![...received.values()].some(([url]) => url.includes('gowun-all')), '교재 글자는 추린 글꼴에 모두 있음');
+  await Promise.all([visit.waitForResponse((r) => r.url().includes('gowun-all')), visit.locator('textarea').first().fill('뷁')]);
+  await fresh.close();
+
+  const traveller = await browser.newContext();
+  const offline = await traveller.newPage();
+  offline.on('pageerror', (e) => problems.push(e.message));
+  await open(offline, '/');
+  await offline.evaluate(() => navigator.serviceWorker.ready);
+  await offline.waitForFunction(() => navigator.serviceWorker.controller);
+  await traveller.setOffline(true);
+  await offline.reload();
+  await offline.waitForSelector('.hero');
+  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-16/kanji`);
+  assert.ok((await offline.locator('.strokes .ink').count()) > 0, '인터넷 없이 획순 보기');
+  assert.ok(await offline.evaluate(() => document.fonts.load("20px 'Klee One'", '漢字').then((f) => f.every((x) => x.status === 'loaded'))), '인터넷 없이 글꼴 보기');
+  await traveller.close();
+
   if (process.env.SHOTS) {
     for (const [name, hash] of [['home', '/'], ['read', '/u/korean-12/read'], ['kanji', '/u/math-13/kanji'], ['hangul', '/hangul/h02']]) {
       await go(hash);
@@ -274,7 +309,7 @@ try {
     }
   }
   assert.deepEqual(problems, []);
-  console.log(`웹 검사 통과: 단원 ${units.length}개 × 3개 화면 폭, 저장·퀴즈·오답·받아쓰기·읽어 주기·터치 필기·획순`);
+  console.log(`웹 검사 통과: 단원 ${units.length}개 × 3개 화면 폭, 저장·퀴즈·오답·받아쓰기·읽어 주기·터치 필기·획순·첫 화면 용량·오프라인`);
 } finally {
   await browser.close();
   await server.close();
