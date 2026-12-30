@@ -1,10 +1,4394 @@
 [
  {
+  "subject": "g1-korean",
+  "unit": "g1-korean-01",
+  "word": "누나",
+  "ja": "おねえさん",
+  "meaning": "남동생이 손위 여자 형제를 부르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-01",
+  "word": "오이",
+  "ja": "きゅうり",
+  "meaning": "길쭉하고 초록색인 채소",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-01",
+  "word": "어느",
+  "ja": "どの",
+  "meaning": "여럿 가운데 어떤",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-02",
+  "word": "아기",
+  "ja": "赤《あか》ちゃん",
+  "meaning": "아주 어린 아이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-02",
+  "word": "구두",
+  "ja": "かわぐつ",
+  "meaning": "가죽으로 만든 신",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-02",
+  "word": "기어가다",
+  "ja": "はいはいする",
+  "meaning": "손과 무릎으로 가다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-03",
+  "word": "나무",
+  "ja": "木《き》",
+  "meaning": "줄기와 가지가 있는 큰 식물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-03",
+  "word": "미로",
+  "ja": "めいろ",
+  "meaning": "길이 많아서 나가기 어려운 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-03",
+  "word": "다리",
+  "ja": "はし",
+  "meaning": "물이나 길 위로 건너가게 만든 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-04",
+  "word": "버스",
+  "ja": "バス",
+  "meaning": "여러 사람이 함께 타는 큰 차",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-04",
+  "word": "나비",
+  "ja": "ちょう",
+  "meaning": "고운 날개로 나는 벌레",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-04",
+  "word": "바다",
+  "ja": "うみ",
+  "meaning": "짠물이 아주 넓게 있는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-05",
+  "word": "여우",
+  "ja": "きつね",
+  "meaning": "귀가 뾰족하고 꼬리가 긴 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-05",
+  "word": "모자",
+  "ja": "ぼうし",
+  "meaning": "머리에 쓰는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-05",
+  "word": "저",
+  "ja": "わたし・ぼく",
+  "meaning": "어른 앞에서 '나' 대신 쓰는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-06",
+  "word": "고추",
+  "ja": "とうがらし",
+  "meaning": "길쭉하고 맛이 매운 채소",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-06",
+  "word": "우유",
+  "ja": "ぎゅうにゅう",
+  "meaning": "소의 젖으로 만든 하얀 마실 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-06",
+  "word": "하나",
+  "ja": "一《ひと》つ",
+  "meaning": "수를 셀 때 맨 처음 세는 수",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-07",
+  "word": "파도",
+  "ja": "なみ",
+  "meaning": "바다에서 밀려오는 물결",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-07",
+  "word": "치타",
+  "ja": "チーター",
+  "meaning": "아주 빨리 달리는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-07",
+  "word": "코",
+  "ja": "はな",
+  "meaning": "숨을 쉬고 냄새를 맡는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-08",
+  "word": "메아리",
+  "ja": "山《やま》びこ",
+  "meaning": "소리가 산에 부딪쳐 되돌아오는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-08",
+  "word": "고개",
+  "ja": "とうげ",
+  "meaning": "산이나 언덕을 넘어가는 길",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-08",
+  "word": "노래",
+  "ja": "うた",
+  "meaning": "목소리로 부르는 음악",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-09",
+  "word": "토끼",
+  "ja": "うさぎ",
+  "meaning": "귀가 길고 깡충깡충 뛰는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-09",
+  "word": "배추",
+  "ja": "はくさい",
+  "meaning": "김치를 담글 때 쓰는 채소",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-09",
+  "word": "빠르다",
+  "ja": "はやい",
+  "meaning": "움직이는 데 걸리는 시간이 짧다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-10",
+  "word": "눈사람",
+  "ja": "ゆきだるま",
+  "meaning": "눈을 뭉쳐 사람처럼 만든 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-10",
+  "word": "당근",
+  "ja": "にんじん",
+  "meaning": "주황색이고 길쭉한 채소",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-10",
+  "word": "마당",
+  "ja": "にわ",
+  "meaning": "집에 딸린 넓고 평평한 땅",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-11",
+  "word": "약국",
+  "ja": "くすりや",
+  "meaning": "약을 파는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-11",
+  "word": "떡",
+  "ja": "おもち",
+  "meaning": "쌀가루를 쪄서 만든 먹을거리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-11",
+  "word": "접시",
+  "ja": "おさら",
+  "meaning": "음식을 담는 납작한 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-12",
+  "word": "공원",
+  "ja": "こうえん",
+  "meaning": "쉬고 놀 수 있게 꾸며 둔 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-12",
+  "word": "그네",
+  "ja": "ぶらんこ",
+  "meaning": "매달린 줄 사이에 앉아 앞뒤로 흔들며 노는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-12",
+  "word": "가위바위보",
+  "ja": "じゃんけん",
+  "meaning": "손 모양으로 이기고 지는 놀이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-13",
+  "word": "빗",
+  "ja": "くし",
+  "meaning": "머리카락을 가지런히 고르는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-13",
+  "word": "빛",
+  "ja": "ひかり",
+  "meaning": "해나 전등에서 나와 밝게 해 주는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-13",
+  "word": "커튼",
+  "ja": "カーテン",
+  "meaning": "창문을 가리는 천",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-14",
+  "word": "돼지",
+  "ja": "ぶた",
+  "meaning": "코가 납작하고 몸이 통통한 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-14",
+  "word": "진흙",
+  "ja": "どろ",
+  "meaning": "물기가 많아 질척한 흙",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-14",
+  "word": "땀",
+  "ja": "あせ",
+  "meaning": "더울 때 살갗에서 나오는 물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-15",
+  "word": "수족관",
+  "ja": "すいぞくかん",
+  "meaning": "물에 사는 동물을 기르고 보여 주는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-15",
+  "word": "장화",
+  "ja": "ながぐつ",
+  "meaning": "비가 올 때 신는 목이 긴 신",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-15",
+  "word": "닮다",
+  "ja": "にて いる",
+  "meaning": "생김새가 서로 비슷하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-16",
+  "word": "교실",
+  "ja": "きょうしつ",
+  "meaning": "학교에서 공부하는 방",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-16",
+  "word": "벽",
+  "ja": "かべ",
+  "meaning": "방의 둘레를 막은 넓은 면",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-16",
+  "word": "한가운데",
+  "ja": "まん中《なか》",
+  "meaning": "꼭 가운데인 자리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-17",
+  "word": "상자",
+  "ja": "はこ",
+  "meaning": "물건을 넣어 두는 네모난 통",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-17",
+  "word": "내밀다",
+  "ja": "出《だ》す",
+  "meaning": "안에 있던 것을 밖으로 나가게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-17",
+  "word": "손뼉을 치다",
+  "ja": "手《て》を たたく",
+  "meaning": "두 손바닥을 마주쳐 소리를 내다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-18",
+  "word": "목소리",
+  "ja": "こえ",
+  "meaning": "사람의 목에서 나오는 소리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-18",
+  "word": "낮추다",
+  "ja": "小《ちい》さく する",
+  "meaning": "목소리를 작게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-18",
+  "word": "가리키다",
+  "ja": "ゆびさす",
+  "meaning": "손가락으로 어느 쪽을 보게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-19",
+  "word": "옥상",
+  "ja": "おくじょう",
+  "meaning": "건물의 맨 꼭대기에 있는 평평한 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-19",
+  "word": "빨래",
+  "ja": "せんたくもの",
+  "meaning": "물에 빤 옷이나 수건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-19",
+  "word": "펄럭펄럭",
+  "ja": "ぱたぱた",
+  "meaning": "천이 바람에 크게 날리는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-20",
+  "word": "캐다",
+  "ja": "ほる",
+  "meaning": "땅에 묻힌 것을 파서 꺼내다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-20",
+  "word": "줄기",
+  "ja": "つる・くき",
+  "meaning": "뿌리와 잎을 이어 주는 긴 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-20",
+  "word": "지렁이",
+  "ja": "みみず",
+  "meaning": "흙 속에 사는 가늘고 긴 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-21",
+  "word": "유모차",
+  "ja": "ベビーカー",
+  "meaning": "아기를 태우고 미는 작은 차",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-21",
+  "word": "단추",
+  "ja": "ボタン",
+  "meaning": "누르면 기계가 움직이는 작은 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-21",
+  "word": "층",
+  "ja": "かい",
+  "meaning": "건물에서 높이를 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-22",
+  "word": "끝말잇기",
+  "ja": "しりとり",
+  "meaning": "앞 낱말의 끝 글자로 새 낱말을 잇는 놀이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-22",
+  "word": "다리미",
+  "ja": "アイロン",
+  "meaning": "옷의 주름을 펴는 뜨거운 기구",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-22",
+  "word": "미역",
+  "ja": "わかめ",
+  "meaning": "바다에서 나는, 국으로 끓여 먹는 먹을거리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-23",
+  "word": "현관",
+  "ja": "げんかん",
+  "meaning": "신발을 벗고 집에 들어가는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-23",
+  "word": "항구",
+  "ja": "みなと",
+  "meaning": "배가 드나들며 쉬는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-23",
+  "word": "등대",
+  "ja": "とうだい",
+  "meaning": "밤에 불을 비추어 배에게 길을 알려 주는 탑",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-24",
+  "word": "안경",
+  "ja": "めがね",
+  "meaning": "눈이 잘 보이게 쓰는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-24",
+  "word": "먼저",
+  "ja": "先《さき》に",
+  "meaning": "다른 것보다 앞서",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-24",
+  "word": "냉장고",
+  "ja": "れいぞうこ",
+  "meaning": "음식을 차갑게 넣어 두는 상자 같은 기계",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-25",
+  "word": "몸집",
+  "ja": "からだの 大《おお》きさ",
+  "meaning": "몸의 크기",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-25",
+  "word": "문틈",
+  "ja": "ドアの すきま",
+  "meaning": "닫힌 문 사이로 조금 벌어진 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-25",
+  "word": "살며시",
+  "ja": "そっと",
+  "meaning": "남이 모르게 조용히",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-26",
+  "word": "거꾸로",
+  "ja": "さかさまに",
+  "meaning": "위와 아래가 바뀌게",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-26",
+  "word": "문어",
+  "ja": "たこ",
+  "meaning": "다리가 여덟 개인 바다 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-26",
+  "word": "화분",
+  "ja": "うえきばち",
+  "meaning": "흙을 담아 꽃을 심는 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-27",
+  "word": "공항",
+  "ja": "くうこう",
+  "meaning": "비행기를 타고 내리는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-27",
+  "word": "마중",
+  "ja": "むかえ",
+  "meaning": "오는 사람을 나가서 맞이하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-27",
+  "word": "까치발",
+  "ja": "つま先《さき》立《だ》ち",
+  "meaning": "발뒤꿈치를 들고 선 발",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-28",
+  "word": "점자 블록",
+  "ja": "てんじブロック",
+  "meaning": "눈이 잘 보이지 않는 사람에게 길을 알려 주는 바닥 판",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-28",
+  "word": "방향",
+  "ja": "ほうこう",
+  "meaning": "앞이나 뒤처럼 어느 곳을 보는 쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-28",
+  "word": "지팡이",
+  "ja": "つえ",
+  "meaning": "걸을 때 손에 쥐고 짚는 긴 막대",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-29",
+  "word": "전학",
+  "ja": "てんこう",
+  "meaning": "다니던 학교를 다른 학교로 옮기는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-29",
+  "word": "이름표",
+  "ja": "名《な》ふだ",
+  "meaning": "이름을 적어서 붙이는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-29",
+  "word": "드디어",
+  "ja": "とうとう",
+  "meaning": "오래 기다린 끝에",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-30",
+  "word": "국물",
+  "ja": "しる・スープ",
+  "meaning": "국이나 국수에서 건더기를 뺀 물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-30",
+  "word": "멸치",
+  "ja": "にぼし・かたくちいわし",
+  "meaning": "국물을 낼 때 쓰는 작은 물고기",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-30",
+  "word": "쪽지",
+  "ja": "メモ",
+  "meaning": "짧은 글을 적은 작은 종이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-31",
+  "word": "수달",
+  "ja": "かわうそ",
+  "meaning": "강에서 헤엄치며 물고기를 잡는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-31",
+  "word": "방울",
+  "ja": "すず",
+  "meaning": "흔들면 소리가 나는 작고 둥근 쇠붙이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-31",
+  "word": "부엉이",
+  "ja": "みみずく・ふくろう",
+  "meaning": "밤에 먹이를 찾는, 눈이 큰 새",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-32",
+  "word": "잔치",
+  "ja": "おまつり・パーティー",
+  "meaning": "기쁜 일이 있을 때 여럿이 모여 즐기는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-32",
+  "word": "모서리",
+  "ja": "かど",
+  "meaning": "물건의 가장자리에서 꺾인 끝",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-32",
+  "word": "닳다",
+  "ja": "すりへる",
+  "meaning": "오래 써서 낡고 줄어들다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-01",
+  "word": "누나",
+  "ja": "おねえさん",
+  "meaning": "남자아이가 손위 여자 형제를 부르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-01",
+  "word": "아이",
+  "ja": "子《こ》ども",
+  "meaning": "나이가 어린 사람",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-01",
+  "word": "너",
+  "ja": "きみ・あなた",
+  "meaning": "친구나 동생을 가리키는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-02",
+  "word": "누구",
+  "ja": "だれ",
+  "meaning": "어떤 사람인지 물을 때 쓰는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-02",
+  "word": "거기",
+  "ja": "そこ",
+  "meaning": "말을 듣는 사람이 있는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-02",
+  "word": "구두",
+  "ja": "くつ",
+  "meaning": "가죽으로 만든 신",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-03",
+  "word": "나무",
+  "ja": "木《き》",
+  "meaning": "줄기와 가지가 있고 잎이 나는 식물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-03",
+  "word": "마루",
+  "ja": "えんがわ・いたのま",
+  "meaning": "나무를 깔아 만든 바닥",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-03",
+  "word": "고구마",
+  "ja": "さつまいも",
+  "meaning": "땅속에서 자라는 달고 길쭉한 먹을거리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-04",
+  "word": "두부",
+  "ja": "とうふ",
+  "meaning": "콩으로 만든 하얗고 말랑한 먹을거리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-04",
+  "word": "비누",
+  "ja": "せっけん",
+  "meaning": "손을 씻을 때 거품을 내는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-04",
+  "word": "고사리",
+  "ja": "わらび",
+  "meaning": "어린잎을 삶아서 나물로 먹는 풀",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-05",
+  "word": "지도",
+  "ja": "ちず",
+  "meaning": "어디에 무엇이 있는지 그린 그림",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-05",
+  "word": "자리",
+  "ja": "ばしょ・せき",
+  "meaning": "사람이나 물건이 있는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-05",
+  "word": "사자",
+  "ja": "ライオン",
+  "meaning": "수컷은 목에 긴 털이 난 큰 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-06",
+  "word": "기차",
+  "ja": "きしゃ・れっしゃ",
+  "meaning": "철길 위를 달리는 긴 차",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-06",
+  "word": "유리",
+  "ja": "ガラス",
+  "meaning": "창문에 끼우는, 밖이 보이는 단단한 판",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-06",
+  "word": "하마",
+  "ja": "カバ",
+  "meaning": "입이 크고 물속에서 많이 지내는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-07",
+  "word": "투표",
+  "ja": "とうひょう",
+  "meaning": "마음에 드는 것을 골라 종이에 써서 내는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-07",
+  "word": "포도",
+  "ja": "ぶどう",
+  "meaning": "작은 알이 송이로 모여 달리는 과일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-07",
+  "word": "코코아",
+  "ja": "ココア",
+  "meaning": "따뜻하게 타서 마시는 달콤한 갈색 마실 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-08",
+  "word": "개",
+  "ja": "犬《いぬ》",
+  "meaning": "'멍멍' 하고 짖는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-08",
+  "word": "게",
+  "ja": "カニ",
+  "meaning": "집게발이 있고 옆으로 걷는 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-08",
+  "word": "가게",
+  "ja": "お店《みせ》",
+  "meaning": "물건을 파는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-09",
+  "word": "씨",
+  "ja": "たね",
+  "meaning": "심으면 싹이 트는 작은 알갱이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-09",
+  "word": "까치",
+  "ja": "カササギ",
+  "meaning": "등은 검고 배는 하얀 새",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-09",
+  "word": "쪼다",
+  "ja": "つつく",
+  "meaning": "부리처럼 뾰족한 끝으로 콕콕 찍다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-10",
+  "word": "엄마",
+  "ja": "お母《かあ》さん",
+  "meaning": "어머니를 정답게 부르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-10",
+  "word": "형",
+  "ja": "お兄《にい》さん",
+  "meaning": "남자아이가 손위 남자 형제를 부르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-10",
+  "word": "카드",
+  "ja": "カード",
+  "meaning": "짧은 글을 써서 보내는 두꺼운 종이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-11",
+  "word": "글",
+  "ja": "文《ぶん》・文《ぶん》しょう",
+  "meaning": "생각을 글자로 적은 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-11",
+  "word": "연필",
+  "ja": "えんぴつ",
+  "meaning": "깎아서 쓰는, 심이 든 글씨 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-11",
+  "word": "작아지다",
+  "ja": "小《ちい》さく なる",
+  "meaning": "크기가 줄어들다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-12",
+  "word": "월요일",
+  "ja": "月《げつ》よう日《び》",
+  "meaning": "일요일 다음에 오는 날",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-12",
+  "word": "의자",
+  "ja": "いす",
+  "meaning": "앉을 때 쓰는 가구",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-12",
+  "word": "화분",
+  "ja": "うえきばち",
+  "meaning": "흙을 담아 꽃을 심는 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-13",
+  "word": "빗",
+  "ja": "くし",
+  "meaning": "머리카락을 가지런히 고르는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-13",
+  "word": "부엌",
+  "ja": "だいどころ",
+  "meaning": "음식을 만드는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-13",
+  "word": "꽃무늬",
+  "ja": "花《はな》の もよう",
+  "meaning": "꽃 모양으로 꾸민 무늬",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-14",
+  "word": "닭",
+  "ja": "にわとり",
+  "meaning": "달걀을 낳고 '꼬꼬댁' 하고 우는 새",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-14",
+  "word": "여덟",
+  "ja": "八《やっ》つ",
+  "meaning": "일곱보다 하나 많은 수",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-14",
+  "word": "흙",
+  "ja": "土《つち》",
+  "meaning": "땅을 이루고, 식물이 뿌리를 내리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-15",
+  "word": "할아버지",
+  "ja": "おじいさん",
+  "meaning": "아버지나 어머니의 아버지",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-15",
+  "word": "발자국",
+  "ja": "足《あし》あと",
+  "meaning": "발로 밟은 자리에 남은 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-15",
+  "word": "얼음과자",
+  "ja": "アイスキャンディー",
+  "meaning": "달콤한 물을 얼려서 만든 먹을거리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-16",
+  "word": "낱말",
+  "ja": "ことば",
+  "meaning": "뜻이 있는 말의 한 덩이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-16",
+  "word": "우산",
+  "ja": "かさ",
+  "meaning": "비를 맞지 않으려고 펴서 쓰는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-16",
+  "word": "뽑다",
+  "ja": "ひく",
+  "meaning": "여럿 가운데에서 골라 빼내다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-17",
+  "word": "칠판",
+  "ja": "こくばん",
+  "meaning": "분필로 글씨를 쓰는 넓은 판",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-17",
+  "word": "잇다",
+  "ja": "つなぐ",
+  "meaning": "앞의 것에 뒤의 것을 붙이다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-17",
+  "word": "춤",
+  "ja": "おどり",
+  "meaning": "흥이 나서 팔다리와 몸을 움직이는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-18",
+  "word": "식탁",
+  "ja": "テーブル",
+  "meaning": "밥을 차려 놓고 먹는 상",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-18",
+  "word": "비다",
+  "ja": "からっぽだ",
+  "meaning": "안에 아무것도 없다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-18",
+  "word": "내밀다",
+  "ja": "さし出《だ》す",
+  "meaning": "앞으로 내어 보이다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-19",
+  "word": "김장",
+  "ja": "冬《ふゆ》の キムチづくり",
+  "meaning": "겨우내 먹을 김치를 한꺼번에 담그는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-19",
+  "word": "썰다",
+  "ja": "きざむ",
+  "meaning": "칼로 잘라 여러 조각을 내다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-19",
+  "word": "나르다",
+  "ja": "はこぶ",
+  "meaning": "물건을 다른 곳으로 옮기다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-20",
+  "word": "온천",
+  "ja": "おんせん",
+  "meaning": "땅속에서 데워진 물이 솟는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-20",
+  "word": "김",
+  "ja": "ゆげ",
+  "meaning": "뜨거운 물에서 하얗게 피어오르는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-20",
+  "word": "금세",
+  "ja": "すぐに",
+  "meaning": "얼마 지나지 않아 바로",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-21",
+  "word": "사라지다",
+  "ja": "なくなる",
+  "meaning": "있던 것이 없어지다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-21",
+  "word": "탐정",
+  "ja": "たんてい",
+  "meaning": "숨은 일을 살펴 알아내는 사람",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-21",
+  "word": "입가",
+  "ja": "口《くち》の まわり",
+  "meaning": "입의 둘레",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-22",
+  "word": "소풍",
+  "ja": "遠足《えんそく》",
+  "meaning": "여럿이 함께 밖으로 나가 놀거나 구경하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-22",
+  "word": "물통",
+  "ja": "水筒《すいとう》",
+  "meaning": "마실 물을 담는 통",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-22",
+  "word": "지퍼",
+  "ja": "ファスナー",
+  "meaning": "옷이나 가방을 여닫는 데 쓰는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-23",
+  "word": "돌멩이",
+  "ja": "石《いし》ころ",
+  "meaning": "손에 쥘 만한 작은 돌",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-23",
+  "word": "회색",
+  "ja": "はいいろ",
+  "meaning": "흰색과 검은색을 섞은 빛깔",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-23",
+  "word": "소개하다",
+  "ja": "しょうかいする",
+  "meaning": "잘 모르는 사람에게 알려 주다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-24",
+  "word": "전학",
+  "ja": "てんこう",
+  "meaning": "다니던 학교에서 다른 학교로 옮기는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-24",
+  "word": "뜀틀",
+  "ja": "とびばこ",
+  "meaning": "달려가서 손을 짚고 뛰어넘는 기구",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-24",
+  "word": "종이접기",
+  "ja": "おりがみ",
+  "meaning": "종이를 접어 여러 가지 모양을 만드는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-25",
+  "word": "미용실",
+  "ja": "びよういん",
+  "meaning": "머리를 자르거나 다듬어 주는 가게",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-25",
+  "word": "재채기",
+  "ja": "くしゃみ",
+  "meaning": "코가 간지러워 갑자기 숨을 세게 내뿜는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-25",
+  "word": "앞머리",
+  "ja": "まえがみ",
+  "meaning": "이마 쪽으로 내려온 머리카락",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-26",
+  "word": "깨물다",
+  "ja": "かじる",
+  "meaning": "이로 세게 물다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-26",
+  "word": "앞니",
+  "ja": "まえば",
+  "meaning": "입의 앞쪽에 난 이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-26",
+  "word": "새다",
+  "ja": "もれる",
+  "meaning": "틈으로 바람이나 물이 조금씩 나오다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-27",
+  "word": "마중",
+  "ja": "おむかえ",
+  "meaning": "오는 사람을 나가서 맞이하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-27",
+  "word": "덕분",
+  "ja": "おかげ",
+  "meaning": "누가 베풀어 준 도움",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-27",
+  "word": "젖다",
+  "ja": "ぬれる",
+  "meaning": "물이 묻어 축축해지다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-28",
+  "word": "주먹밥",
+  "ja": "おにぎり",
+  "meaning": "밥을 손으로 둥글게 뭉친 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-28",
+  "word": "줌",
+  "ja": "ひとにぎり",
+  "meaning": "한 손에 쥘 만한 양을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-28",
+  "word": "두르다",
+  "ja": "まく",
+  "meaning": "둘레를 감싸다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-29",
+  "word": "발표회",
+  "ja": "はっぴょうかい",
+  "meaning": "연습한 것을 여러 사람 앞에서 보여 주는 모임",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-29",
+  "word": "무대",
+  "ja": "ぶたい",
+  "meaning": "노래나 춤, 연극을 보여 주는 높은 자리",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-29",
+  "word": "뿌듯하다",
+  "ja": "ほこらしい きもちだ",
+  "meaning": "기쁘고 자랑스러워 가슴이 가득 찬 듯하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-30",
+  "word": "물웅덩이",
+  "ja": "水《みず》たまり",
+  "meaning": "땅이 파인 곳에 물이 모인 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-30",
+  "word": "부스스하다",
+  "ja": "ぼさぼさだ",
+  "meaning": "머리카락이 어지럽게 일어나 있다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-30",
+  "word": "자장가",
+  "ja": "こもりうた",
+  "meaning": "아기를 재울 때 부르는 노래",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-31",
+  "word": "사촌",
+  "ja": "いとこ",
+  "meaning": "부모님의 형제나 자매의 아이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-31",
+  "word": "복도",
+  "ja": "ろうか",
+  "meaning": "건물 안에서 방과 방을 이어 주는 긴 길",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-31",
+  "word": "궁금하다",
+  "ja": "しりたい",
+  "meaning": "어떤 일을 몹시 알고 싶다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-32",
+  "word": "모으다",
+  "ja": "あつめる",
+  "meaning": "여기저기 있는 것을 한곳에 두다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-32",
+  "word": "제목",
+  "ja": "だい名《めい》",
+  "meaning": "글이나 책에 붙이는 이름",
+  "extra": ""
+ },
+ {
+  "subject": "g1-writing",
+  "unit": "g1-writing-32",
+  "word": "고치다",
+  "ja": "なおす",
+  "meaning": "틀린 것을 바르게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-01",
+  "word": "묶음",
+  "ja": "まとまり",
+  "meaning": "여러 개를 한데 모아 묶은 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-01",
+  "word": "낱개",
+  "ja": "ばら",
+  "meaning": "묶지 않고 따로 있는 하나하나",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-01",
+  "word": "영",
+  "ja": "れい",
+  "meaning": "하나도 없다는 것을 나타내는 수",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-02",
+  "word": "앞",
+  "ja": "前《まえ》",
+  "meaning": "얼굴이 향하는 쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-02",
+  "word": "오른쪽",
+  "ja": "右《みぎ》",
+  "meaning": "왼쪽의 반대쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-02",
+  "word": "번째",
+  "ja": "番目《ばんめ》",
+  "meaning": "차례를 셀 때 붙이는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-03",
+  "word": "모으다",
+  "ja": "合《あ》わせる",
+  "meaning": "따로 있는 것을 하나로 합치다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-03",
+  "word": "가르다",
+  "ja": "分《わ》ける",
+  "meaning": "하나를 둘이나 여럿으로 나누다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-03",
+  "word": "접시",
+  "ja": "お皿《さら》",
+  "meaning": "음식을 담는 납작한 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-04",
+  "word": "덧셈",
+  "ja": "たし算《ざん》",
+  "meaning": "둘을 합해 모두 얼마인지 구하는 셈",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-04",
+  "word": "받아올림",
+  "ja": "くり上《あ》がり",
+  "meaning": "낱개 10개를 열 묶음 하나로 올리는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-04",
+  "word": "달걀",
+  "ja": "たまご",
+  "meaning": "닭이 낳은 알",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-05",
+  "word": "뺄셈",
+  "ja": "ひき算《ざん》",
+  "meaning": "덜어 내고 남은 수를 구하는 셈",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-05",
+  "word": "받아내림",
+  "ja": "くり下《さ》がり",
+  "meaning": "열 묶음 하나를 낱개 10개로 헐어 빼는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-05",
+  "word": "차이",
+  "ja": "ちがい",
+  "meaning": "둘을 견주어 서로 다른 만큼",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-06",
+  "word": "십의 자리",
+  "ja": "十《じゅう》の位《くらい》",
+  "meaning": "열 묶음이 몇 개인지 나타내는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-06",
+  "word": "줄넘기",
+  "ja": "なわとび",
+  "meaning": "줄을 돌리며 뛰어넘는 운동",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-06",
+  "word": "다음",
+  "ja": "次《つぎ》",
+  "meaning": "바로 뒤에 오는 차례",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-07",
+  "word": "견주다",
+  "ja": "比《くら》べる",
+  "meaning": "둘을 나란히 놓고 따져 보다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-07",
+  "word": "긴바늘",
+  "ja": "長《なが》いはり",
+  "meaning": "시계에서 분을 가리키는 바늘",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-07",
+  "word": "몇 시 몇 분",
+  "ja": "何時何分《なんじなんぷん》",
+  "meaning": "시계가 가리키는 때를 묻는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-08",
+  "word": "모양",
+  "ja": "形《かたち》",
+  "meaning": "눈에 보이는 생김새",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-08",
+  "word": "가장",
+  "ja": "一番《いちばん》",
+  "meaning": "여럿 가운데 제일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-math",
+  "unit": "g1-math-08",
+  "word": "크기",
+  "ja": "大《おお》きさ",
+  "meaning": "크고 작은 정도",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-01",
+  "word": "학교 탐험",
+  "ja": "学校《がっこう》たんけん",
+  "meaning": "학교 곳곳을 돌아보며 알아보는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-01",
+  "word": "급식실",
+  "ja": "給食室《きゅうしょくしつ》",
+  "meaning": "급식을 만드는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-01",
+  "word": "복도",
+  "ja": "ろうか",
+  "meaning": "교실 앞을 지나는 긴 길",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-02",
+  "word": "집안일",
+  "ja": "家《いえ》の仕事《しごと》",
+  "meaning": "청소나 빨래처럼 집에서 하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-02",
+  "word": "설거지",
+  "ja": "皿洗《さらあら》い",
+  "meaning": "먹고 난 그릇을 씻는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-02",
+  "word": "빨래",
+  "ja": "せんたくもの",
+  "meaning": "빨 옷이나 빤 옷",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-03",
+  "word": "계절",
+  "ja": "季節《きせつ》",
+  "meaning": "봄, 여름, 가을, 겨울",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-03",
+  "word": "낙엽",
+  "ja": "落《お》ち葉《ば》",
+  "meaning": "떨어진 나뭇잎",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-03",
+  "word": "겨울눈",
+  "ja": "冬芽《ふゆめ》",
+  "meaning": "겨울을 나고 꽃이나 잎이 될 눈",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-04",
+  "word": "솔방울",
+  "ja": "まつぼっくり",
+  "meaning": "소나무에 달리는 단단한 열매 송이",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-04",
+  "word": "규칙",
+  "ja": "きまり",
+  "meaning": "모두가 지키기로 정한 약속",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-04",
+  "word": "차례",
+  "ja": "順番《じゅんばん》",
+  "meaning": "하나씩 돌아오는 순서",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-01",
+  "word": "방금",
+  "ja": "たった今《いま》",
+  "meaning": "바로 조금 전에",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-01",
+  "word": "한마디",
+  "ja": "ひとこと",
+  "meaning": "아주 짧은 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-01",
+  "word": "꿀단지",
+  "ja": "はちみつのつぼ",
+  "meaning": "꿀을 담아 두는 작은 항아리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-01",
+  "word": "드르렁",
+  "ja": "ぐうぐう",
+  "meaning": "코를 크게 고는 소리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-02",
+  "word": "닭",
+  "ja": "にわとり",
+  "meaning": "새벽에 울고 달걀을 낳는 새",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-02",
+  "word": "흙",
+  "ja": "土《つち》",
+  "meaning": "바위가 부스러져 생긴, 땅을 덮은 가루",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-02",
+  "word": "낡다",
+  "ja": "古《ふる》くなる",
+  "meaning": "오래되어 헐고 허름하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-02",
+  "word": "얌전히",
+  "ja": "おとなしく",
+  "meaning": "조용하고 차분하게",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-03",
+  "word": "연필깎이",
+  "ja": "えんぴつけずり",
+  "meaning": "연필을 뾰족하게 깎는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-03",
+  "word": "심",
+  "ja": "しん",
+  "meaning": "연필 속에 든, 글씨가 써지는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-03",
+  "word": "부스러기",
+  "ja": "くず",
+  "meaning": "잘게 부서지거나 깎여 나온 조각",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-03",
+  "word": "당번",
+  "ja": "当番《とうばん》",
+  "meaning": "차례가 되어 일을 맡은 사람",
+  "extra": "當番"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-04",
+  "word": "소포",
+  "ja": "小包《こづつみ》",
+  "meaning": "우체국에서 보내는, 물건을 싼 꾸러미",
+  "extra": "小包"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-04",
+  "word": "우체국",
+  "ja": "郵便局《ゆうびんきょく》",
+  "meaning": "편지와 소포를 받아 보내 주는 곳",
+  "extra": "郵遞局"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-04",
+  "word": "저울",
+  "ja": "はかり",
+  "meaning": "물건의 무게를 재는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-04",
+  "word": "우표",
+  "ja": "切手《きって》",
+  "meaning": "편지를 보낼 때 봉투에 붙이는 작은 종이",
+  "extra": "郵票"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-05",
+  "word": "입구",
+  "ja": "入《い》り口《ぐち》",
+  "meaning": "안으로 들어가는 곳",
+  "extra": "入口"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-05",
+  "word": "작년",
+  "ja": "去年《きょねん》",
+  "meaning": "올해의 바로 앞 해",
+  "extra": "昨年"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-05",
+  "word": "모자라다",
+  "ja": "足《た》りない",
+  "meaning": "필요한 만큼이 되지 않다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-05",
+  "word": "쏜살같이",
+  "ja": "矢《や》のように速《はや》く",
+  "meaning": "쏜 화살처럼 아주 빠르게",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-06",
+  "word": "섬",
+  "ja": "島《しま》",
+  "meaning": "바다나 강으로 둘러싸인 땅",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-06",
+  "word": "나란히",
+  "ja": "ならんで",
+  "meaning": "옆으로 줄을 지은 모양으로",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-06",
+  "word": "화면",
+  "ja": "画面《がめん》",
+  "meaning": "텔레비전이나 컴퓨터에서 그림이 나오는 면",
+  "extra": "畫面"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-06",
+  "word": "달아나다",
+  "ja": "逃《に》げる",
+  "meaning": "빨리 뛰어서 멀리 가 버리다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-07",
+  "word": "낭송",
+  "ja": "朗読《ろうどく》",
+  "meaning": "시의 느낌을 살려 소리 내어 읽는 것",
+  "extra": "朗誦"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-07",
+  "word": "짝꿍",
+  "ja": "となりの席《せき》の子《こ》",
+  "meaning": "옆자리에 앉은 짝",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-07",
+  "word": "옮다",
+  "ja": "うつる",
+  "meaning": "하품이나 병이 다른 사람에게 건너가다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-07",
+  "word": "말똥말똥",
+  "ja": "ぱっちり",
+  "meaning": "눈이 또렷하고 맑은 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-08",
+  "word": "수수께끼",
+  "ja": "なぞなぞ",
+  "meaning": "빗대어 묻고 무엇인지 알아맞히는 놀이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-08",
+  "word": "막히다",
+  "ja": "道《みち》がこむ",
+  "meaning": "길에 차가 많아 잘 가지 못하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-08",
+  "word": "보태다",
+  "ja": "つけ足《た》す",
+  "meaning": "모자란 것을 더하여 채우다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-08",
+  "word": "어느새",
+  "ja": "いつの間《ま》にか",
+  "meaning": "어느 틈에 벌써",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-09",
+  "word": "쌍둥이",
+  "ja": "ふたご",
+  "meaning": "한 어머니에게서 한꺼번에 태어난 두 아이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-09",
+  "word": "얕다",
+  "ja": "浅《あさ》い",
+  "meaning": "물의 겉에서 바닥까지 가깝다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-09",
+  "word": "천둥",
+  "ja": "かみなり",
+  "meaning": "번개가 친 뒤에 하늘에서 크게 울리는 소리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-09",
+  "word": "마주치다",
+  "ja": "ばったり会《あ》う",
+  "meaning": "뜻하지 않게 서로 만나다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-10",
+  "word": "모퉁이",
+  "ja": "曲《ま》がり角《かど》",
+  "meaning": "길이 꺾여 돌아가는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-10",
+  "word": "가파르다",
+  "ja": "坂《さか》が急《きゅう》だ",
+  "meaning": "산이나 길이 몹시 기울어져 있다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-10",
+  "word": "꼭대기",
+  "ja": "てっぺん",
+  "meaning": "높은 곳의 맨 위쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-10",
+  "word": "지치다",
+  "ja": "くたびれる",
+  "meaning": "힘든 일로 기운이 빠지다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-11",
+  "word": "안팎",
+  "ja": "内《うち》と外《そと》",
+  "meaning": "안과 밖",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-11",
+  "word": "여주",
+  "ja": "ゴーヤー",
+  "meaning": "겉이 울퉁불퉁하고 맛이 쓴 채소",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-11",
+  "word": "찡그리다",
+  "ja": "顔《かお》をしかめる",
+  "meaning": "얼굴에 주름이 잡히게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-11",
+  "word": "내밀다",
+  "ja": "さし出《だ》す",
+  "meaning": "앞이나 밖으로 나가게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-12",
+  "word": "성게",
+  "ja": "ウニ",
+  "meaning": "온몸에 뾰족한 가시가 난 바다 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-12",
+  "word": "껍데기",
+  "ja": "から",
+  "meaning": "조개나 달걀의 겉을 싸는 단단한 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-12",
+  "word": "바닷말",
+  "ja": "海《かい》そう",
+  "meaning": "미역이나 다시마처럼 바다에서 자라는 풀 같은 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-12",
+  "word": "손질하다",
+  "ja": "手入《てい》れする",
+  "meaning": "손을 대어 잘 매만지다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-13",
+  "word": "준비물",
+  "ja": "準備《じゅんび》する物《もの》",
+  "meaning": "미리 갖추어 두는 물건",
+  "extra": "準備物"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-13",
+  "word": "줌",
+  "ja": "ひとつかみ",
+  "meaning": "한 손에 쥘 만한 양을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-13",
+  "word": "물기",
+  "ja": "水気《みずけ》",
+  "meaning": "물이 조금 묻어 있어 축축한 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-13",
+  "word": "꾸미다",
+  "ja": "かざる",
+  "meaning": "겉이 보기 좋게 만들다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-14",
+  "word": "안내문",
+  "ja": "案内文《あんないぶん》",
+  "meaning": "장소나 행사에 대해 알려 주는 글",
+  "extra": "案內文"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-14",
+  "word": "표지판",
+  "ja": "標識《ひょうしき》",
+  "meaning": "그림이나 글자로 알릴 것을 나타낸 판",
+  "extra": "標識板"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-14",
+  "word": "별자리",
+  "ja": "星座《せいざ》",
+  "meaning": "별을 이어 동물이나 물건 모양으로 본 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-14",
+  "word": "손전등",
+  "ja": "かい中電灯《ちゅうでんとう》",
+  "meaning": "손에 들고 다니며 비추는 전등",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-15",
+  "word": "가로등",
+  "ja": "街灯《がいとう》",
+  "meaning": "밤에 길을 밝히려고 세운 등",
+  "extra": "街路燈"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-15",
+  "word": "먹구름",
+  "ja": "黒《くろ》い雨雲《あまぐも》",
+  "meaning": "비나 눈이 올 듯한 검은 구름",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-15",
+  "word": "머뭇거리다",
+  "ja": "ためらう",
+  "meaning": "바로 하지 못하고 자꾸 망설이다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-15",
+  "word": "재잘거리다",
+  "ja": "ぺちゃくちゃしゃべる",
+  "meaning": "낮은 소리로 쉬지 않고 이야기하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-16",
+  "word": "쪽지",
+  "ja": "メモ",
+  "meaning": "짧은 글을 적은 작은 종이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-16",
+  "word": "사서",
+  "ja": "図書館《としょかん》の人《ひと》・司書《ししょ》",
+  "meaning": "도서관에서 책을 맡아 돌보는 사람",
+  "extra": "司書"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-16",
+  "word": "표지",
+  "ja": "表紙《ひょうし》",
+  "meaning": "책의 맨 앞과 맨 뒤를 싼 겉장",
+  "extra": "表紙"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-16",
+  "word": "지나치다",
+  "ja": "通《とお》りすぎる",
+  "meaning": "머무르지 않고 그냥 지나가다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-17",
+  "word": "영상 통화",
+  "ja": "ビデオ通話《つうわ》",
+  "meaning": "서로 얼굴을 보면서 하는 전화",
+  "extra": "映像通話"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-17",
+  "word": "이마",
+  "ja": "おでこ",
+  "meaning": "얼굴에서 눈썹 위의 넓은 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-17",
+  "word": "앞니",
+  "ja": "前歯《まえば》",
+  "meaning": "입의 앞쪽에 나는 이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-17",
+  "word": "큰따옴표",
+  "ja": "かぎかっこ「 」",
+  "meaning": "소리 내어 한 말을 적을 때 쓰는 문장 부호 \" \"",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-18",
+  "word": "치과",
+  "ja": "歯《は》いしゃさん",
+  "meaning": "이가 아플 때 가는 병원",
+  "extra": "齒科"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-18",
+  "word": "거꾸로",
+  "ja": "さかさまに",
+  "meaning": "위와 아래가 바뀌게",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-18",
+  "word": "진료실",
+  "ja": "しんさつ室《しつ》",
+  "meaning": "의사가 아픈 곳을 살펴보고 치료하는 방",
+  "extra": "診療室"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-18",
+  "word": "벌떡",
+  "ja": "ぱっと（立《た》つ）",
+  "meaning": "앉거나 누워 있다가 갑자기 일어나는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-19",
+  "word": "방울",
+  "ja": "すず",
+  "meaning": "흔들면 소리가 나는 작고 동그란 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-19",
+  "word": "빈집",
+  "ja": "だれもいない家《いえ》",
+  "meaning": "사람이 살지 않거나 아무도 없는 집",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-19",
+  "word": "이웃",
+  "ja": "近所《きんじょ》の人《ひと》",
+  "meaning": "가까운 곳에 사는 사람",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-19",
+  "word": "떼다",
+  "ja": "はずす・はがす",
+  "meaning": "붙어 있던 것을 떨어지게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-20",
+  "word": "원인",
+  "ja": "わけ・げんいん",
+  "meaning": "어떤 일이 일어나게 한 까닭",
+  "extra": "原因"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-20",
+  "word": "결과",
+  "ja": "けっか",
+  "meaning": "어떤 까닭 때문에 생긴 일",
+  "extra": "結果"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-20",
+  "word": "물뿌리개",
+  "ja": "じょうろ",
+  "meaning": "꽃이나 풀에 물을 뿌려 주는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-20",
+  "word": "새다",
+  "ja": "もれる",
+  "meaning": "물이나 공기가 틈으로 조금씩 빠져나오다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-21",
+  "word": "잃어버리다",
+  "ja": "なくす",
+  "meaning": "가지고 있던 물건이 어디 있는지 모르게 되다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-21",
+  "word": "잊어버리다",
+  "ja": "わすれる",
+  "meaning": "알고 있던 것이나 할 일을 떠올리지 못하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-21",
+  "word": "분실물",
+  "ja": "落《お》とし物《もの》",
+  "meaning": "잃어버린 물건",
+  "extra": "紛失物"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-21",
+  "word": "켤레",
+  "ja": "～足《そく》",
+  "meaning": "신발이나 양말 두 짝을 하나로 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-22",
+  "word": "깻잎",
+  "ja": "エゴマの葉《は》",
+  "meaning": "들깨의 잎. 고기를 싸 먹거나 반찬으로 먹음",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-22",
+  "word": "국물",
+  "ja": "スープ・しる",
+  "meaning": "국이나 찌개에서 건더기를 뺀 물",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-22",
+  "word": "멸치",
+  "ja": "カタクチイワシ・にぼし",
+  "meaning": "국물을 내거나 볶아 먹는 작은 바닷물고기",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-22",
+  "word": "장바구니",
+  "ja": "買《か》い物《もの》かご",
+  "meaning": "장을 볼 때 산 물건을 담는 바구니",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-23",
+  "word": "꾸며 주는 말",
+  "ja": "くわしくする言葉《ことば》",
+  "meaning": "뒤에 오는 말이 어떤지 자세히 알려 주는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-23",
+  "word": "뾰족하다",
+  "ja": "とがっている",
+  "meaning": "끝이 점점 가늘어져서 날카롭다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-23",
+  "word": "통통하다",
+  "ja": "ぽっちゃりしている",
+  "meaning": "살이 올라 몸이 동글동글하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-23",
+  "word": "밀짚모자",
+  "ja": "麦《むぎ》わらぼうし",
+  "meaning": "밀이나 보리의 줄기로 만들어 여름에 쓰는 모자",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-24",
+  "word": "장면",
+  "ja": "場面《ばめん》",
+  "meaning": "이야기나 시에서 눈앞에 그려지는 한 모습",
+  "extra": "場面"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-24",
+  "word": "김이 서리다",
+  "ja": "くもる",
+  "meaning": "따뜻한 김이 차가운 유리에 닿아 하얗게 되다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-24",
+  "word": "소매",
+  "ja": "そで",
+  "meaning": "옷에서 팔이 들어가는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-24",
+  "word": "신호등",
+  "ja": "しんごう",
+  "meaning": "가도 되는지 멈춰야 하는지 불빛으로 알려 주는 등",
+  "extra": "信號燈"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-25",
+  "word": "끼우다",
+  "ja": "はさむ",
+  "meaning": "벌어진 사이에 무엇을 넣고 빠지지 않게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-25",
+  "word": "답장",
+  "ja": "返事《へんじ》の手紙《てがみ》",
+  "meaning": "받은 편지에 답하여 보내는 편지",
+  "extra": "答狀"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-25",
+  "word": "덕분",
+  "ja": "おかげ",
+  "meaning": "다른 사람이나 어떤 일이 준 도움",
+  "extra": "德分"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-25",
+  "word": "구석구석",
+  "ja": "すみずみ",
+  "meaning": "이 구석 저 구석 빠짐없이 모두",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-26",
+  "word": "헌책방",
+  "ja": "古本屋《ふるほんや》",
+  "meaning": "누가 읽던 책을 사고파는 가게",
+  "extra": "헌冊房"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-26",
+  "word": "쉼표",
+  "ja": "読点《とうてん》「、」",
+  "meaning": "문장에서 짧게 쉬는 곳을 알려 주는 부호",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-26",
+  "word": "창가",
+  "ja": "まどぎわ",
+  "meaning": "창문과 가까운 곳",
+  "extra": "窓가"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-26",
+  "word": "턱",
+  "ja": "あご",
+  "meaning": "얼굴에서 입의 아래에 있는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-27",
+  "word": "화단",
+  "ja": "花《か》だん",
+  "meaning": "꽃을 심으려고 꾸며 놓은 꽃밭",
+  "extra": "花壇"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-27",
+  "word": "알뿌리",
+  "ja": "球根《きゅうこん》",
+  "meaning": "땅속에서 양분을 모아 둥글고 통통해진 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-27",
+  "word": "크로커스",
+  "ja": "クロッカス",
+  "meaning": "이른 봄에 피는 키 작은 꽃",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-27",
+  "word": "가리다",
+  "ja": "かくす・さえぎる",
+  "meaning": "앞을 막아 보이지 않게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-28",
+  "word": "의견",
+  "ja": "意見《いけん》",
+  "meaning": "어떤 일에 대하여 가지는 생각",
+  "extra": "意見"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-28",
+  "word": "금붕어",
+  "ja": "金魚《きんぎょ》",
+  "meaning": "집에서 많이 기르는, 빛깔이 고운 작은 물고기",
+  "extra": "金붕어"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-28",
+  "word": "외롭다",
+  "ja": "さびしい",
+  "meaning": "혼자 있는 것 같아 마음이 쓸쓸하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-28",
+  "word": "깃발",
+  "ja": "はた",
+  "meaning": "막대에 천이나 종이를 달아 흔드는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-29",
+  "word": "대회",
+  "ja": "大会《たいかい》",
+  "meaning": "여럿이 모여 솜씨나 힘을 겨루는 행사",
+  "extra": "大會"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-29",
+  "word": "거리",
+  "ja": "きょり",
+  "meaning": "두 곳 사이가 떨어진 길이",
+  "extra": "距離"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-29",
+  "word": "체육관",
+  "ja": "体育館《たいいくかん》",
+  "meaning": "안에서 운동을 할 수 있게 지은 건물",
+  "extra": "體育館"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-29",
+  "word": "재다",
+  "ja": "はかる",
+  "meaning": "길이, 무게, 온도가 얼마인지 알아보다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-30",
+  "word": "맨홀",
+  "ja": "マンホール",
+  "meaning": "땅속의 관을 살피거나 고치러 드나들려고 만든 구멍",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-30",
+  "word": "차례",
+  "ja": "目次《もくじ》",
+  "meaning": "책의 앞쪽에 어떤 내용이 몇 쪽에 있는지 적은 것",
+  "extra": "次例"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-30",
+  "word": "비스듬히",
+  "ja": "ななめに",
+  "meaning": "한쪽으로 조금 기울어지게",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-30",
+  "word": "굴리다",
+  "ja": "ころがす",
+  "meaning": "둥근 것을 돌면서 움직이게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-31",
+  "word": "그림자",
+  "ja": "かげ",
+  "meaning": "빛을 가린 물건의 뒤쪽에 생기는 어두운 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-31",
+  "word": "무렵",
+  "ja": "～ごろ",
+  "meaning": "어떤 때와 가까운 때",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-31",
+  "word": "순간",
+  "ja": "しゅんかん",
+  "meaning": "아주 짧은 동안. 바로 그때",
+  "extra": "瞬間"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-31",
+  "word": "쫑긋",
+  "ja": "ぴんと（耳《みみ》を立《た》てる）",
+  "meaning": "귀를 빳빳하게 세우는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-32",
+  "word": "상장",
+  "ja": "しょうじょう",
+  "meaning": "상을 주는 까닭을 적어서 함께 주는 종이",
+  "extra": "賞狀"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-32",
+  "word": "주인공",
+  "ja": "主人公《しゅじんこう》",
+  "meaning": "이야기의 중심이 되는 인물",
+  "extra": "主人公"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-32",
+  "word": "역무원",
+  "ja": "駅員《えきいん》さん",
+  "meaning": "기차역에서 일하는 사람",
+  "extra": "驛務員"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-32",
+  "word": "눈보라",
+  "ja": "ふぶき",
+  "meaning": "바람에 세차게 날리는 눈",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-01",
+  "word": "문장",
+  "ja": "文《ぶん》",
+  "meaning": "하고 싶은 말을 끝까지 나타낸 것",
+  "extra": "文章"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-01",
+  "word": "소풍",
+  "ja": "遠足《えんそく》",
+  "meaning": "여럿이 밖으로 나가 구경하고 놀다 오는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-01",
+  "word": "양말",
+  "ja": "くつ下《した》",
+  "meaning": "발에 신는, 실로 짠 것",
+  "extra": "洋襪"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-01",
+  "word": "고치다",
+  "ja": "直《なお》す",
+  "meaning": "잘못된 것을 바르게 만들다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-02",
+  "word": "감",
+  "ja": "柿《かき》",
+  "meaning": "가을에 나는 달콤한 주황색 과일",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-02",
+  "word": "자두",
+  "ja": "すもも",
+  "meaning": "여름에 나는 새콤달콤하고 붉은 과일",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-02",
+  "word": "봉지",
+  "ja": "ふくろ",
+  "meaning": "종이나 비닐로 만든 주머니. 거기에 담은 것을 세는 말로도 쓴다",
+  "extra": "封紙"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-02",
+  "word": "채소",
+  "ja": "野菜《やさい》",
+  "meaning": "밭에서 길러 먹는 식물",
+  "extra": "菜蔬"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-03",
+  "word": "조사",
+  "ja": "助詞《じょし》",
+  "meaning": "'이, 가, 을, 를'처럼 낱말 뒤에 붙여 쓰는 말",
+  "extra": "助詞"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-03",
+  "word": "당번",
+  "ja": "当番《とうばん》",
+  "meaning": "차례가 되어 맡은 일을 하는 사람",
+  "extra": "當番"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-03",
+  "word": "토끼장",
+  "ja": "うさぎ小屋《ごや》",
+  "meaning": "토끼를 넣어 기르는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-03",
+  "word": "갈다",
+  "ja": "取《と》りかえる",
+  "meaning": "쓰던 것을 새것으로 바꾸다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-04",
+  "word": "인형극",
+  "ja": "人形劇《にんぎょうげき》",
+  "meaning": "인형을 움직여 이야기를 보여 주는 연극",
+  "extra": "人形劇"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-04",
+  "word": "대본",
+  "ja": "台本《だいほん》",
+  "meaning": "연극에서 할 말과 움직임을 적은 글",
+  "extra": "臺本"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-04",
+  "word": "꿀단지",
+  "ja": "はちみつのつぼ",
+  "meaning": "꿀을 담아 두는 작고 둥근 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-04",
+  "word": "느낌표",
+  "ja": "びっくりマーク",
+  "meaning": "놀람이나 큰 느낌을 나타내는 부호(!)",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-05",
+  "word": "차림표",
+  "ja": "メニュー",
+  "meaning": "가게에서 파는 음식의 이름과 값을 적은 표",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-05",
+  "word": "분식집",
+  "ja": "軽食《けいしょく》のお店《みせ》",
+  "meaning": "떡볶이나 김밥처럼 가볍게 먹는 음식을 파는 가게",
+  "extra": "粉食집"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-05",
+  "word": "따끈하다",
+  "ja": "ほかほかだ",
+  "meaning": "꽤 따뜻하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-05",
+  "word": "매콤하다",
+  "ja": "ぴりっとからい",
+  "meaning": "조금 맵다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-06",
+  "word": "멈추다",
+  "ja": "止《と》まる",
+  "meaning": "움직이던 것이 움직이지 않게 되다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-06",
+  "word": "계단",
+  "ja": "階段《かいだん》",
+  "meaning": "오르내리려고 한 칸씩 높게 만든 길",
+  "extra": "階段"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-06",
+  "word": "층",
+  "ja": "階《かい》",
+  "meaning": "건물을 위아래로 나눈 것을 세는 말",
+  "extra": "層"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-06",
+  "word": "펴다",
+  "ja": "のばす・広《ひろ》げる",
+  "meaning": "접히거나 굽은 것을 곧게 만들다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-07",
+  "word": "강가",
+  "ja": "川《かわ》べ",
+  "meaning": "강의 가장자리에 닿은 땅",
+  "extra": "江가"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-07",
+  "word": "등불",
+  "ja": "明《あ》かり・ランプ",
+  "meaning": "어두운 곳을 밝히려고 켠 불",
+  "extra": "燈불"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-07",
+  "word": "비치다",
+  "ja": "うつる",
+  "meaning": "물이나 거울에 모습이 나타나 보이다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-07",
+  "word": "보름달",
+  "ja": "満月《まんげつ》",
+  "meaning": "쟁반처럼 둥근 달",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-08",
+  "word": "앞니",
+  "ja": "前歯《まえば》",
+  "meaning": "앞쪽에 난 이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-08",
+  "word": "지붕",
+  "ja": "屋根《やね》",
+  "meaning": "비나 눈을 막으려고 집의 맨 위에 덮은 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-08",
+  "word": "영상 전화",
+  "ja": "ビデオ通話《つうわ》",
+  "meaning": "화면으로 얼굴을 보며 하는 전화",
+  "extra": "映像電話"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-08",
+  "word": "뚜껑",
+  "ja": "ふた",
+  "meaning": "그릇이나 상자의 위를 덮는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-09",
+  "word": "일기",
+  "ja": "日記《にっき》",
+  "meaning": "그날 있었던 일과 마음을 적는 글",
+  "extra": "日記"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-09",
+  "word": "개다",
+  "ja": "晴《は》れる",
+  "meaning": "흐리던 날씨가 맑아지다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-09",
+  "word": "가라앉다",
+  "ja": "しずむ",
+  "meaning": "물속으로 내려가다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-09",
+  "word": "어느새",
+  "ja": "いつのまにか",
+  "meaning": "알아차리지 못한 사이에 벌써",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-10",
+  "word": "쳐다보다",
+  "ja": "見上《みあ》げる・じっと見《み》る",
+  "meaning": "얼굴을 들어 바라보다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-10",
+  "word": "소매",
+  "ja": "そで",
+  "meaning": "윗옷에서 팔을 넣는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-10",
+  "word": "질끈",
+  "ja": "ぎゅっと",
+  "meaning": "눈을 힘주어 감는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-10",
+  "word": "반창고",
+  "ja": "ばんそうこう",
+  "meaning": "다친 곳에 붙이는, 끈끈한 것이 묻은 천",
+  "extra": "絆瘡膏"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-11",
+  "word": "시계",
+  "ja": "時計《とけい》",
+  "meaning": "시각을 알려 주는 물건",
+  "extra": "時計"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-11",
+  "word": "가리키다",
+  "ja": "指《さ》す",
+  "meaning": "손가락이나 바늘 끝을 어떤 쪽으로 향하게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-11",
+  "word": "고장",
+  "ja": "故障《こしょう》",
+  "meaning": "기계가 제대로 움직이지 않게 되는 일",
+  "extra": "故障"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-11",
+  "word": "일부러",
+  "ja": "わざと",
+  "meaning": "그렇게 하려고 마음먹고",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-12",
+  "word": "도서실",
+  "ja": "図書室《としょしつ》",
+  "meaning": "책을 모아 두고 읽거나 빌리게 한 방",
+  "extra": "圖書室"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-12",
+  "word": "앞치마",
+  "ja": "エプロン",
+  "meaning": "옷이 더러워지지 않게 앞에 두르는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-12",
+  "word": "남다르다",
+  "ja": "ほかの人《ひと》とちがう",
+  "meaning": "보통 사람과 많이 다르다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-12",
+  "word": "화산",
+  "ja": "火山《かざん》",
+  "meaning": "땅속의 뜨거운 것이 뿜어져 나오는 산",
+  "extra": "火山"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-13",
+  "word": "맑음 인형",
+  "ja": "てるてるぼうず",
+  "meaning": "날씨가 맑기를 바라며 종이나 천으로 만들어 매다는 일본의 인형",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-13",
+  "word": "솜",
+  "ja": "わた",
+  "meaning": "이불이나 인형 속에 넣는 하얗고 폭신한 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-13",
+  "word": "뭉치다",
+  "ja": "丸《まる》める",
+  "meaning": "한데 모아 한 덩어리로 만들다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-13",
+  "word": "감싸다",
+  "ja": "つつむ",
+  "meaning": "천이나 종이로 겉을 둘러 싸다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-14",
+  "word": "초대",
+  "ja": "招待《しょうたい》",
+  "meaning": "손님으로 와 달라고 부르는 일",
+  "extra": "招待"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-14",
+  "word": "첫돌",
+  "ja": "一歳《いっさい》の誕生日《たんじょうび》",
+  "meaning": "아기가 태어난 지 한 해가 되는 날",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-14",
+  "word": "잔치",
+  "ja": "お祝《いわ》いの会《かい》",
+  "meaning": "기쁜 일이 있을 때 여럿이 모여 먹고 즐기는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-14",
+  "word": "돌잡이",
+  "ja": "一歳《いっさい》の赤《あか》ちゃんが物《もの》を選《えら》ぶ行事《ぎょうじ》",
+  "meaning": "첫돌에 아기가 상 위의 물건을 골라 잡는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-15",
+  "word": "선풍기",
+  "ja": "扇風機《せんぷうき》",
+  "meaning": "날개를 돌려 바람을 일으키는 기계",
+  "extra": "扇風機"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-15",
+  "word": "썰다",
+  "ja": "切《き》る・きざむ",
+  "meaning": "칼로 여러 조각이 되게 자르다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-15",
+  "word": "밀려오다",
+  "ja": "おしよせる",
+  "meaning": "물이나 사람이 한꺼번에 몰려오다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-15",
+  "word": "매미",
+  "ja": "セミ",
+  "meaning": "여름에 나무에 붙어 크게 우는 벌레",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-16",
+  "word": "축제",
+  "ja": "お祭《まつ》り",
+  "meaning": "여럿이 모여 즐기는 큰 행사",
+  "extra": "祝祭"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-16",
+  "word": "금붕어 뜨기",
+  "ja": "金魚《きんぎょ》すくい",
+  "meaning": "얇은 종이를 붙인 뜰채로 금붕어를 건지는 놀이",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-16",
+  "word": "밑줄",
+  "ja": "下線《かせん》",
+  "meaning": "글자 아래에 긋는 줄",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-16",
+  "word": "출렁이다",
+  "ja": "ゆれる",
+  "meaning": "물이 물결을 이루며 흔들리다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-17",
+  "word": "심부름",
+  "ja": "おつかい",
+  "meaning": "남이 시킨 일을 하러 다녀오는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-17",
+  "word": "식구",
+  "ja": "家族《かぞく》",
+  "meaning": "한집에서 함께 밥을 먹고 사는 사람",
+  "extra": "食口"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-17",
+  "word": "대화",
+  "ja": "会話《かいわ》",
+  "meaning": "마주 보고 주고받는 말",
+  "extra": "對話"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-17",
+  "word": "꼽다",
+  "ja": "指《ゆび》を折《お》って数《かぞ》える",
+  "meaning": "수를 세려고 손가락을 하나씩 구부리다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-18",
+  "word": "캐다",
+  "ja": "ほり出《だ》す",
+  "meaning": "땅속에 묻힌 것을 파서 꺼내다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-18",
+  "word": "자줏빛",
+  "ja": "赤紫色《あかむらさきいろ》",
+  "meaning": "짙은 남빛이 도는 붉은빛",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-18",
+  "word": "팔뚝",
+  "ja": "前腕《ぜんわん》・うで",
+  "meaning": "팔꿈치에서 손목까지의 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-18",
+  "word": "엉덩방아",
+  "ja": "しりもち",
+  "meaning": "넘어지면서 엉덩이로 바닥을 쿵 찧는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-19",
+  "word": "횡단보도",
+  "ja": "横断歩道《おうだんほどう》",
+  "meaning": "사람이 찻길을 건너는 곳",
+  "extra": "橫斷步道"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-19",
+  "word": "초록불",
+  "ja": "青信号《あおしんごう》",
+  "meaning": "건너도 된다는 신호. 일본에서는 '파란 신호'라고 해요",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-19",
+  "word": "기지개",
+  "ja": "のび",
+  "meaning": "몸을 쭉 펴고 팔다리를 뻗는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-19",
+  "word": "번갈아",
+  "ja": "かわるがわる",
+  "meaning": "하나씩 차례를 바꾸어 가며",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-20",
+  "word": "까닭",
+  "ja": "理由《りゆう》・わけ",
+  "meaning": "어떤 일이 왜 생겼는지 알려 주는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-20",
+  "word": "공유기",
+  "ja": "ルーター",
+  "meaning": "집 안의 여러 기계를 인터넷에 이어 주는 기계",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-20",
+  "word": "방석",
+  "ja": "ざぶとん",
+  "meaning": "앉을 때 바닥에 까는 작은 깔개",
+  "extra": "方席"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-20",
+  "word": "물주머니",
+  "ja": "湯《ゆ》たんぽ",
+  "meaning": "물을 담는 주머니. 이 글에서는 더운물을 담아 따뜻하게 써요",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-21",
+  "word": "도무지",
+  "ja": "どうしても",
+  "meaning": "아무리 애써 보아도",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-21",
+  "word": "문틈",
+  "ja": "ドアのすきま",
+  "meaning": "닫힌 문의 가장자리에 벌어진 좁은 자리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-21",
+  "word": "마술",
+  "ja": "手品《てじな》",
+  "meaning": "빠른 손놀림으로 신기한 일을 보여 주는 재주",
+  "extra": "魔術"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-21",
+  "word": "관객",
+  "ja": "お客《きゃく》さん",
+  "meaning": "공연이나 경기를 보러 온 사람",
+  "extra": "觀客"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-22",
+  "word": "잎",
+  "ja": "葉《は》・葉《は》っぱ",
+  "meaning": "나무나 풀의 줄기와 가지에 달린 납작한 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-22",
+  "word": "단풍",
+  "ja": "紅葉《こうよう》・もみじ",
+  "meaning": "가을에 나뭇잎이 붉거나 누렇게 바뀌는 것. 또는 그 잎",
+  "extra": "丹楓"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-22",
+  "word": "복도",
+  "ja": "廊下《ろうか》",
+  "meaning": "건물 안에서 방과 방을 잇는 긴 길",
+  "extra": "複道"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-22",
+  "word": "어리둥절하다",
+  "ja": "きょとんとする",
+  "meaning": "무슨 일인지 몰라 얼떨떨하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-23",
+  "word": "높임말",
+  "ja": "敬語《けいご》",
+  "meaning": "웃어른을 높여서 하는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-23",
+  "word": "진지",
+  "ja": "お食事《しょくじ》",
+  "meaning": "'밥'을 높여 이르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-23",
+  "word": "댁",
+  "ja": "お宅《たく》",
+  "meaning": "'집'을 높여 이르는 말",
+  "extra": "宅"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-23",
+  "word": "웃어른",
+  "ja": "目上《めうえ》の人《ひと》",
+  "meaning": "나이나 자리가 자기보다 높은 어른",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-24",
+  "word": "책꽂이",
+  "ja": "本棚《ほんだな》",
+  "meaning": "책을 꽂아 두는 가구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-24",
+  "word": "등대",
+  "ja": "灯台《とうだい》",
+  "meaning": "밤에 배가 길을 찾도록 불을 비추는 바닷가의 높은 탑",
+  "extra": "燈臺"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-24",
+  "word": "장면",
+  "ja": "場面《ばめん》",
+  "meaning": "이야기 속의 한곳에서 일이 벌어지는 모습",
+  "extra": "場面"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-24",
+  "word": "뒷이야기",
+  "ja": "話《はなし》のつづき",
+  "meaning": "이야기에서 뒤에 이어지는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-25",
+  "word": "걸음마",
+  "ja": "よちよち歩《ある》き",
+  "meaning": "아기가 걷기를 배우며 걷는 걸음",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-25",
+  "word": "올림",
+  "ja": "拝《はい》",
+  "meaning": "웃어른께 쓴 편지에서 자기 이름 뒤에 붙이는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-25",
+  "word": "답장",
+  "ja": "返事《へんじ》の手紙《てがみ》",
+  "meaning": "받은 편지에 답하여 보내는 편지",
+  "extra": "答狀"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-25",
+  "word": "우편함",
+  "ja": "郵便受《ゆうびんう》け",
+  "meaning": "집으로 온 편지를 넣어 두는 상자",
+  "extra": "郵便函"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-26",
+  "word": "두더지",
+  "ja": "モグラ",
+  "meaning": "땅속에 굴을 파고 사는 작은 동물",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-26",
+  "word": "넓적하다",
+  "ja": "平《ひら》たくて広《ひろ》い",
+  "meaning": "얇고 판판하면서 꽤 넓다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-26",
+  "word": "흙더미",
+  "ja": "土《つち》の山《やま》",
+  "meaning": "흙이 한곳에 모여 쌓인 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-26",
+  "word": "애벌레",
+  "ja": "幼虫《ようちゅう》",
+  "meaning": "알에서 나와 아직 다 자라지 않은 벌레",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-27",
+  "word": "견주다",
+  "ja": "くらべる",
+  "meaning": "둘을 나란히 놓고 같은지 다른지 살펴보다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-27",
+  "word": "붕어",
+  "ja": "フナ",
+  "meaning": "강이나 연못에 사는 물고기",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-27",
+  "word": "도미",
+  "ja": "タイ",
+  "meaning": "몸이 납작하고 바다에 사는 물고기",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-27",
+  "word": "팥",
+  "ja": "あずき",
+  "meaning": "떡이나 빵 속에 넣는 작고 붉은 곡식",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-28",
+  "word": "큰집",
+  "ja": "本家《ほんけ》",
+  "meaning": "집안의 맏이가 사는 집",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-28",
+  "word": "방법",
+  "ja": "方法《ほうほう》・やり方《かた》",
+  "meaning": "어떤 일을 해 나가는 길",
+  "extra": "方法"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-28",
+  "word": "운전",
+  "ja": "運転《うんてん》",
+  "meaning": "자동차나 기계를 움직여 다루는 것",
+  "extra": "運轉"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-28",
+  "word": "도로",
+  "ja": "もとのところへ・また",
+  "meaning": "먼저 있던 곳이나 모습으로 다시",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-29",
+  "word": "관찰",
+  "ja": "観察《かんさつ》",
+  "meaning": "무엇을 주의 깊게 자세히 살펴보는 것",
+  "extra": "觀察"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-29",
+  "word": "윗동",
+  "ja": "上《うえ》の部分《ぶぶん》",
+  "meaning": "긴 물건의 위쪽 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-29",
+  "word": "연두색",
+  "ja": "黄緑色《きみどりいろ》",
+  "meaning": "완두콩처럼 연한 초록색",
+  "extra": "軟豆色"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-29",
+  "word": "깃털",
+  "ja": "鳥《とり》の羽《はね》",
+  "meaning": "새의 몸을 덮고 있는 가벼운 털",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-30",
+  "word": "첫차",
+  "ja": "始発《しはつ》",
+  "meaning": "그날 맨 처음 떠나는 차",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-30",
+  "word": "몰다",
+  "ja": "運転《うんてん》する",
+  "meaning": "차나 자전거를 움직여 가게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-30",
+  "word": "출근",
+  "ja": "出勤《しゅっきん》",
+  "meaning": "일터로 일하러 나가는 것",
+  "extra": "出勤"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-30",
+  "word": "새벽",
+  "ja": "夜明《よあ》け前《まえ》",
+  "meaning": "날이 밝기 전의 이른 때",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-31",
+  "word": "문단",
+  "ja": "段落《だんらく》",
+  "meaning": "한 가지 이야기를 하는 문장을 모은 덩어리",
+  "extra": "文段"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-31",
+  "word": "목욕탕",
+  "ja": "銭湯《せんとう》・おふろ屋《や》さん",
+  "meaning": "여러 사람이 목욕할 수 있게 만든 곳",
+  "extra": "沐浴湯"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-31",
+  "word": "시원하다",
+  "ja": "すずしい・すっきりする",
+  "meaning": "알맞게 서늘하다. 또는 답답하던 몸이 풀려 개운하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-31",
+  "word": "숙제",
+  "ja": "宿題《しゅくだい》",
+  "meaning": "집에서 해 오도록 내 주는 공부",
+  "extra": "宿題"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-32",
+  "word": "이사",
+  "ja": "引《ひ》っ越《こ》し",
+  "meaning": "살던 곳을 떠나 다른 집으로 옮기는 것",
+  "extra": "移徙"
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-32",
+  "word": "묶다",
+  "ja": "まとめる・しばる",
+  "meaning": "여럿을 한데 모으다. 또는 끈으로 매다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-32",
+  "word": "나란히",
+  "ja": "ならんで",
+  "meaning": "여럿이 가지런히 늘어선 모양으로",
+  "extra": ""
+ },
+ {
+  "subject": "g2-writing",
+  "unit": "g2-writing-32",
+  "word": "제목",
+  "ja": "題名《だいめい》",
+  "meaning": "글이나 책, 그림에 붙이는 이름",
+  "extra": "題目"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-01",
+  "word": "표",
+  "ja": "表《ひょう》",
+  "meaning": "조사한 수를 칸에 나누어 적은 것",
+  "extra": "表"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-01",
+  "word": "그래프",
+  "ja": "グラフ",
+  "meaning": "수의 많고 적음을 그림으로 나타낸 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-01",
+  "word": "급식",
+  "ja": "給食《きゅうしょく》",
+  "meaning": "학교 같은 곳에서 여럿에게 마련해 주는 식사",
+  "extra": "給食"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-01",
+  "word": "조사하다",
+  "ja": "調《しら》べる",
+  "meaning": "알고 싶은 것을 묻거나 찾아보다",
+  "extra": "調査"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-02",
+  "word": "세로셈",
+  "ja": "筆算《ひっさん》",
+  "meaning": "수를 위아래로 맞추어 쓰고 하는 셈",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-02",
+  "word": "일의 자리",
+  "ja": "一《いち》の位《くらい》",
+  "meaning": "낱개가 몇 개인지 나타내는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-02",
+  "word": "값",
+  "ja": "値段《ねだん》",
+  "meaning": "물건을 살 때 내야 하는 돈",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-02",
+  "word": "모자라다",
+  "ja": "足《た》りない",
+  "meaning": "있어야 할 만큼보다 적다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-03",
+  "word": "쪽",
+  "ja": "ページ",
+  "meaning": "책의 한 면을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-03",
+  "word": "남다",
+  "ja": "残《のこ》る",
+  "meaning": "쓰거나 덜어 낸 뒤에도 아직 있다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-03",
+  "word": "확인",
+  "ja": "確《たし》かめ",
+  "meaning": "틀린 데가 없는지 알아봄",
+  "extra": "確認"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-03",
+  "word": "지우다",
+  "ja": "消《け》す",
+  "meaning": "쓴 글자나 그림을 없애다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-04",
+  "word": "길이",
+  "ja": "長《なが》さ",
+  "meaning": "한쪽 끝에서 다른 쪽 끝까지의 거리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-04",
+  "word": "눈금",
+  "ja": "目盛《めも》り",
+  "meaning": "자나 저울에 일정하게 그어 놓은 금",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-04",
+  "word": "자",
+  "ja": "ものさし",
+  "meaning": "길이를 재는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-04",
+  "word": "직선",
+  "ja": "直線《ちょくせん》",
+  "meaning": "굽은 데가 없는 곧은 선",
+  "extra": "直線"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-05",
+  "word": "저금통",
+  "ja": "貯金箱《ちょきんばこ》",
+  "meaning": "돈을 넣어 모으는 통",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-05",
+  "word": "천",
+  "ja": "千《せん》",
+  "meaning": "백이 열 개 모인 수",
+  "extra": "千"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-05",
+  "word": "만",
+  "ja": "一万《いちまん》",
+  "meaning": "천이 열 개 모인 수",
+  "extra": "萬"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-05",
+  "word": "백의 자리",
+  "ja": "百《ひゃく》の位《くらい》",
+  "meaning": "100이 몇 개인지 나타내는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-06",
+  "word": "들이",
+  "ja": "かさ",
+  "meaning": "그릇 안에 담을 수 있는 양",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-06",
+  "word": "물통",
+  "ja": "水筒《すいとう》",
+  "meaning": "마실 물을 담아 다니는 통",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-06",
+  "word": "단위",
+  "ja": "単位《たんい》",
+  "meaning": "cm나 L처럼 재는 기준이 되는 것",
+  "extra": "單位"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-06",
+  "word": "데시리터",
+  "ja": "デシリットル",
+  "meaning": "1L를 똑같이 열로 나눈 하나",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-07",
+  "word": "시각",
+  "ja": "時刻《じこく》",
+  "meaning": "몇 시 몇 분처럼 딱 한 순간",
+  "extra": "時刻"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-07",
+  "word": "시간",
+  "ja": "時間《じかん》",
+  "meaning": "시각과 시각 사이의 길이",
+  "extra": "時間"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-07",
+  "word": "오전",
+  "ja": "午前《ごぜん》",
+  "meaning": "밤 12시부터 낮 12시까지",
+  "extra": "午前"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-07",
+  "word": "오후",
+  "ja": "午後《ごご》",
+  "meaning": "낮 12시부터 밤 12시까지",
+  "extra": "午後"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-08",
+  "word": "직각",
+  "ja": "直角《ちょっかく》",
+  "meaning": "색종이 귀퉁이처럼 반듯한 각",
+  "extra": "直角"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-08",
+  "word": "꼭짓점",
+  "ja": "頂点《ちょうてん》",
+  "meaning": "변과 변이 만나는 점",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-08",
+  "word": "직사각형",
+  "ja": "長方形《ちょうほうけい》",
+  "meaning": "네 각이 모두 직각인 사각형",
+  "extra": "直四角形"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-08",
+  "word": "정사각형",
+  "ja": "正方形《せいほうけい》",
+  "meaning": "네 각이 직각이고 네 변의 길이가 같은 사각형",
+  "extra": "正四角形"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-09",
+  "word": "곱셈",
+  "ja": "かけ算《ざん》",
+  "meaning": "같은 수를 여러 번 더한 값을 구하는 셈",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-09",
+  "word": "씩",
+  "ja": "ずつ",
+  "meaning": "수 뒤에 붙어 저마다 그만큼임을 나타내는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-09",
+  "word": "식",
+  "ja": "式《しき》",
+  "meaning": "수와 기호로 셈을 나타낸 것",
+  "extra": "式"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-09",
+  "word": "배",
+  "ja": "倍《ばい》",
+  "meaning": "같은 수를 몇 번 합한 만큼",
+  "extra": "倍"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-10",
+  "word": "구구단",
+  "ja": "九九《くく》",
+  "meaning": "1부터 9까지의 곱셈을 외우기 좋게 만든 것",
+  "extra": "九九段"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-10",
+  "word": "단",
+  "ja": "段《だん》",
+  "meaning": "구구단에서 앞의 수가 같은 줄",
+  "extra": "段"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-10",
+  "word": "외우다",
+  "ja": "覚《おぼ》える",
+  "meaning": "보지 않고도 말할 수 있게 기억하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-10",
+  "word": "늘다",
+  "ja": "増《ふ》える",
+  "meaning": "수나 양이 처음보다 많아지다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-11",
+  "word": "분수",
+  "ja": "分数《ぶんすう》",
+  "meaning": "똑같이 나눈 것 가운데 얼마인지 나타낸 수",
+  "extra": "分數"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-11",
+  "word": "2분의 1",
+  "ja": "二分《にぶん》の一《いち》",
+  "meaning": "똑같이 둘로 나눈 것의 하나",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-11",
+  "word": "한 조각",
+  "ja": "一切《ひとき》れ",
+  "meaning": "잘라서 나눈 것 하나",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-11",
+  "word": "겹치다",
+  "ja": "重《かさ》なる",
+  "meaning": "둘이 서로 포개지다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-12",
+  "word": "면",
+  "ja": "面《めん》",
+  "meaning": "상자를 둘러싼 판판한 곳",
+  "extra": "面"
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-12",
+  "word": "모서리",
+  "ja": "辺《へん》",
+  "meaning": "면과 면이 만나는 선",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-12",
+  "word": "마주 보다",
+  "ja": "向《む》かい合《あ》う",
+  "meaning": "서로 반대쪽에서 바라보다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-math",
+  "unit": "g2-math-12",
+  "word": "뼈대",
+  "ja": "骨組《ほねぐ》み",
+  "meaning": "모양을 받쳐 주는 틀",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-01",
+  "word": "공공시설",
+  "ja": "公共施設《こうきょうしせつ》",
+  "meaning": "도서관이나 공원처럼 여러 사람이 함께 쓰는 곳",
+  "extra": "公共施設"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-01",
+  "word": "도서관",
+  "ja": "図書館《としょかん》",
+  "meaning": "책을 모아 두고 읽거나 빌리는 곳",
+  "extra": "圖書館"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-01",
+  "word": "사서",
+  "ja": "司書《ししょ》",
+  "meaning": "도서관에서 책을 정리하고 안내하는 사람",
+  "extra": "司書"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-01",
+  "word": "모둠",
+  "ja": "班《はん》",
+  "meaning": "함께 활동하는 작은 무리",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-02",
+  "word": "방울토마토",
+  "ja": "ミニトマト",
+  "meaning": "방울처럼 작은 토마토",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-02",
+  "word": "송사리",
+  "ja": "メダカ",
+  "meaning": "연못이나 논에 사는 작은 물고기",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-02",
+  "word": "먹이",
+  "ja": "えさ",
+  "meaning": "동물이 먹고 사는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-02",
+  "word": "관찰",
+  "ja": "観察《かんさつ》",
+  "meaning": "달라진 점을 찾으며 자세히 보는 것",
+  "extra": "觀察"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-03",
+  "word": "소식",
+  "ja": "知《し》らせ",
+  "meaning": "새로 생긴 일을 알리는 말이나 글",
+  "extra": "消息"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-03",
+  "word": "고구마",
+  "ja": "さつまいも",
+  "meaning": "땅속에서 자라는 달콤한 뿌리채소",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-03",
+  "word": "밭",
+  "ja": "畑《はたけ》",
+  "meaning": "채소나 곡식을 심어 기르는 땅",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-03",
+  "word": "영상 통화",
+  "ja": "ビデオ通話《つうわ》",
+  "meaning": "얼굴을 보면서 하는 통화",
+  "extra": "映像通話"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-04",
+  "word": "실내화",
+  "ja": "うわばき",
+  "meaning": "건물 안에서 신는 신발",
+  "extra": "室內靴"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-04",
+  "word": "입학식",
+  "ja": "入学式《にゅうがくしき》",
+  "meaning": "학교에 새로 들어갈 때 하는 식",
+  "extra": "入學式"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-04",
+  "word": "신발장",
+  "ja": "げた箱《ばこ》",
+  "meaning": "신발을 넣어 두는 가구",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-04",
+  "word": "뒤꿈치",
+  "ja": "かかと",
+  "meaning": "발의 뒤쪽 끝부분",
+  "extra": ""
+ },
+ {
   "subject": "korean",
   "unit": "korean-01",
   "word": "하루",
   "ja": "一日《いちにち》",
-  "meaning": "아침부터 밤까지",
+  "meaning": "아침부터 저녁까지",
   "extra": ""
  },
  {
@@ -308,7 +4692,7 @@
   "unit": "korean-10",
   "word": "잡수시다",
   "ja": "召《め》し上《あ》がる",
-  "meaning": "'먹다'의 높임말",
+  "meaning": "'먹다'를 높여서 하는 말",
   "extra": ""
  },
  {
@@ -403,7 +4787,7 @@
   "subject": "korean",
   "unit": "korean-13",
   "word": "굳이",
-  "ja": "わざわざ",
+  "ja": "あえて・わざわざ",
   "meaning": "애써 일부러",
   "extra": ""
  },
@@ -460,7 +4844,7 @@
   "unit": "korean-15",
   "word": "까닭",
   "ja": "理由《りゆう》",
-  "meaning": "그렇게 생각하는 이유",
+  "meaning": "어떤 일이 생기거나 그렇게 생각하게 된 이유",
   "extra": ""
  },
  {
@@ -748,7 +5132,7 @@
   "unit": "korean-24",
   "word": "손이 크다",
   "ja": "気前《きまえ》がいい",
-  "meaning": "무엇이든 넉넉하게 마련하다",
+  "meaning": "돈이나 물건을 아끼지 않고 넉넉하게 쓰다",
   "extra": ""
  },
  {
@@ -1022,6 +5406,1030 @@
   "ja": "作品《さくひん》を数《かぞ》える言葉《ことば》",
   "meaning": "글이나 영화를 세는 말",
   "extra": "篇"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-01",
+  "word": "토끼장",
+  "ja": "うさぎ小屋《ごや》",
+  "meaning": "토끼를 기르는 작은 집",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-01",
+  "word": "당번",
+  "ja": "当番《とうばん》",
+  "meaning": "차례가 되어 어떤 일을 맡은 사람",
+  "extra": "當番"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-01",
+  "word": "쪼그리다",
+  "ja": "しゃがむ",
+  "meaning": "다리를 접고 몸을 작게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-01",
+  "word": "가만히",
+  "ja": "じっと",
+  "meaning": "움직이지 않고 조용히",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-02",
+  "word": "수족관",
+  "ja": "水族館《すいぞくかん》",
+  "meaning": "물에 사는 동물을 보여 주는 곳",
+  "extra": "水族館"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-02",
+  "word": "전철",
+  "ja": "電車《でんしゃ》",
+  "meaning": "전기의 힘으로 철길을 달리는 차",
+  "extra": "電鐵"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-02",
+  "word": "가오리",
+  "ja": "エイ",
+  "meaning": "몸이 납작하고 꼬리가 긴 물고기",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-02",
+  "word": "한참",
+  "ja": "しばらく",
+  "meaning": "시간이 꽤 지나는 동안",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-03",
+  "word": "조각",
+  "ja": "ピース",
+  "meaning": "퍼즐처럼 전체를 이루는 작은 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-03",
+  "word": "가장자리",
+  "ja": "はし",
+  "meaning": "물건의 둘레나 끝부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-03",
+  "word": "가리키다",
+  "ja": "指《ゆび》さす",
+  "meaning": "손가락 따위로 어느 쪽인지 알려 주다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-03",
+  "word": "모자라다",
+  "ja": "足《た》りない",
+  "meaning": "있어야 할 수나 양보다 적다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-04",
+  "word": "두발자전거",
+  "ja": "自転車《じてんしゃ》",
+  "meaning": "바퀴가 두 개 달린 자전거",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-04",
+  "word": "연습하다",
+  "ja": "練習《れんしゅう》する",
+  "meaning": "잘하려고 되풀이해서 해 보다",
+  "extra": "練習"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-04",
+  "word": "안전모",
+  "ja": "ヘルメット",
+  "meaning": "머리를 지키려고 쓰는 모자",
+  "extra": "安全帽"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-04",
+  "word": "무릎",
+  "ja": "ひざ",
+  "meaning": "다리 가운데의 굽히는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-05",
+  "word": "급식실",
+  "ja": "給食室《きゅうしょくしつ》",
+  "meaning": "학교에서 급식을 만들어 내주는 곳",
+  "extra": "給食室"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-05",
+  "word": "국자",
+  "ja": "おたま",
+  "meaning": "국을 뜰 때 쓰는, 자루가 긴 도구",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-05",
+  "word": "들여다보다",
+  "ja": "のぞきこむ",
+  "meaning": "속이나 안을 가까이에서 자세히 보다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-05",
+  "word": "돌려주다",
+  "ja": "返《かえ》す",
+  "meaning": "가져온 것을 주인에게 도로 주다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-06",
+  "word": "앞머리",
+  "ja": "前《まえ》がみ",
+  "meaning": "이마 위로 내려오는 머리털",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-06",
+  "word": "이마",
+  "ja": "おでこ",
+  "meaning": "눈썹 위쪽의 얼굴 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-06",
+  "word": "서성거리다",
+  "ja": "うろうろする",
+  "meaning": "한곳에 있지 못하고 왔다 갔다 하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-06",
+  "word": "부끄럽다",
+  "ja": "はずかしい",
+  "meaning": "남에게 보이기가 쑥스럽다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-07",
+  "word": "울타리",
+  "ja": "さく",
+  "meaning": "집이나 밭의 둘레를 막아 세운 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-07",
+  "word": "두리번거리다",
+  "ja": "きょろきょろする",
+  "meaning": "여기저기를 자꾸 둘러보다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-07",
+  "word": "쪽지",
+  "ja": "メモ",
+  "meaning": "짧은 글을 적은 작은 종이",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-07",
+  "word": "큰따옴표",
+  "ja": "かぎかっこ「」",
+  "meaning": "사람이 한 말의 앞과 뒤에 쓰는 문장 부호",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-08",
+  "word": "강변",
+  "ja": "川《かわ》べ",
+  "meaning": "강 바로 옆에 이어진 땅",
+  "extra": "江邊"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-08",
+  "word": "그늘",
+  "ja": "日《ひ》かげ",
+  "meaning": "햇볕이 가려져 어두운 곳",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-08",
+  "word": "정자",
+  "ja": "あずまや",
+  "meaning": "벽 없이 기둥과 지붕만 있는 쉼터",
+  "extra": "亭子"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-08",
+  "word": "신문",
+  "ja": "新聞《しんぶん》",
+  "meaning": "새로운 소식을 적어 여러 사람에게 알리는 종이",
+  "extra": "新聞"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-09",
+  "word": "뒷받침하다",
+  "ja": "ささえる",
+  "meaning": "뒤에서 받쳐 도와주다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-09",
+  "word": "지켜보다",
+  "ja": "見守《みまも》る",
+  "meaning": "눈을 떼지 않고 계속 보다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-09",
+  "word": "겁",
+  "ja": "こわがる気持《きも》ち",
+  "meaning": "무서워하는 마음",
+  "extra": "怯"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-09",
+  "word": "살금살금",
+  "ja": "しのび足《あし》で",
+  "meaning": "남이 모르게 조용히 움직이는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-10",
+  "word": "문단",
+  "ja": "段落《だんらく》",
+  "meaning": "한 가지 생각으로 묶인 문장들의 덩어리",
+  "extra": "文段"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-10",
+  "word": "식구",
+  "ja": "家族《かぞく》",
+  "meaning": "한집에서 함께 사는 사람",
+  "extra": "食口"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-10",
+  "word": "마른 멸치",
+  "ja": "にぼし",
+  "meaning": "말려서 반찬이나 국물에 쓰는 작은 바닷물고기",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-10",
+  "word": "들여쓰기",
+  "ja": "一字《いちじ》下《さ》げ",
+  "meaning": "문단의 첫 줄을 한 칸 안쪽에서 시작하는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-11",
+  "word": "겐다마",
+  "ja": "けん玉《だま》",
+  "meaning": "실에 달린 구슬을 접시에 받는 장난감",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-11",
+  "word": "손잡이",
+  "ja": "持《も》つところ",
+  "meaning": "손으로 쥐기 쉽게 만든 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-11",
+  "word": "뾰족하다",
+  "ja": "とがっている",
+  "meaning": "끝이 점점 가늘어져 날카롭다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-11",
+  "word": "설명하다",
+  "ja": "説明《せつめい》する",
+  "meaning": "남이 잘 알 수 있게 풀어서 말하다",
+  "extra": "說明"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-12",
+  "word": "컴퍼스",
+  "ja": "コンパス",
+  "meaning": "원을 그릴 때 쓰는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-12",
+  "word": "반지름",
+  "ja": "半径《はんけい》",
+  "meaning": "원의 한가운데 점에서 원의 둘레까지의 길이",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-12",
+  "word": "한 바퀴",
+  "ja": "一回《ひとまわ》り",
+  "meaning": "둥글게 한 번 빙 도는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-12",
+  "word": "너비",
+  "ja": "はば",
+  "meaning": "한쪽 끝에서 다른 쪽 끝까지 가로로 잰 길이",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-13",
+  "word": "마침",
+  "ja": "ちょうど",
+  "meaning": "어떤 때나 일에 딱 맞게",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-13",
+  "word": "양보하다",
+  "ja": "ゆずる",
+  "meaning": "자리나 차례를 남에게 먼저 내주다",
+  "extra": "讓步"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-13",
+  "word": "목발",
+  "ja": "まつばづえ",
+  "meaning": "다리를 다친 사람이 짚고 걷는 지팡이",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-13",
+  "word": "우물쭈물하다",
+  "ja": "もじもじする",
+  "meaning": "어떻게 할지 몰라 머뭇거리다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-14",
+  "word": "열쇠",
+  "ja": "かぎ",
+  "meaning": "잠긴 문을 여는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-14",
+  "word": "하마터면",
+  "ja": "もう少《すこ》しで",
+  "meaning": "조금만 잘못했더라면",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-14",
+  "word": "사물함",
+  "ja": "ロッカー",
+  "meaning": "자기 물건을 넣어 두는 칸",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-14",
+  "word": "안심하다",
+  "ja": "安心《あんしん》する",
+  "meaning": "걱정이 없어져 마음을 놓다",
+  "extra": "安心"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-15",
+  "word": "시",
+  "ja": "詩《し》",
+  "meaning": "느낌이나 생각을 짧은 말로 나타낸 글",
+  "extra": "詩"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-15",
+  "word": "덜컹덜컹",
+  "ja": "がたがた",
+  "meaning": "큰 물건이 흔들리며 자꾸 부딪치는 소리",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-15",
+  "word": "소매",
+  "ja": "そで",
+  "meaning": "옷에서 팔이 들어가는 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-15",
+  "word": "나란히",
+  "ja": "ならんで",
+  "meaning": "서로 옆으로 줄을 맞춘 모양",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-16",
+  "word": "마중",
+  "ja": "出《で》むかえ",
+  "meaning": "오는 사람을 나가서 맞이하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-16",
+  "word": "공항",
+  "ja": "空港《くうこう》",
+  "meaning": "비행기가 뜨고 내리는 곳",
+  "extra": "空港"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-16",
+  "word": "전광판",
+  "ja": "電光《でんこう》けいじ板《ばん》",
+  "meaning": "불빛으로 글자나 그림을 보여 주는 판",
+  "extra": "電光板"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-16",
+  "word": "까치발",
+  "ja": "つま先立《さきだ》ち",
+  "meaning": "뒤꿈치를 들고 발끝으로 선 발",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-17",
+  "word": "관찰",
+  "ja": "観察《かんさつ》",
+  "meaning": "무엇을 찬찬히 자세히 살펴보는 일",
+  "extra": "觀察"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-17",
+  "word": "돋보기",
+  "ja": "虫《むし》めがね",
+  "meaning": "작은 것을 크게 보여 주는 볼록한 유리",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-17",
+  "word": "더듬이",
+  "ja": "触角《しょっかく》",
+  "meaning": "벌레의 머리에 달려 냄새나 길을 알아내는 가늘고 긴 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-17",
+  "word": "화단",
+  "ja": "花《か》だん",
+  "meaning": "꽃을 심으려고 흙을 쌓아 만든 곳",
+  "extra": "花壇"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-18",
+  "word": "게시판",
+  "ja": "掲示板《けいじばん》",
+  "meaning": "알릴 글이나 그림을 붙여 두는 판",
+  "extra": "揭示板"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-18",
+  "word": "조사",
+  "ja": "調査《ちょうさ》",
+  "meaning": "궁금한 것을 묻거나 찾아서 알아보는 일",
+  "extra": "調査"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-18",
+  "word": "철봉",
+  "ja": "鉄《てつ》ぼう",
+  "meaning": "두 기둥 사이에 쇠막대를 걸어 매달리거나 도는 운동 기구",
+  "extra": "鐵棒"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-18",
+  "word": "결과",
+  "ja": "結果《けっか》",
+  "meaning": "어떤 일을 하고 나서 얻은 답",
+  "extra": "結果"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-19",
+  "word": "급식",
+  "ja": "給食《きゅうしょく》",
+  "meaning": "학교에서 점심으로 나누어 주는 음식",
+  "extra": "給食"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-19",
+  "word": "건더기",
+  "ja": "具《ぐ》",
+  "meaning": "국이나 카레에 든 감자나 고기 같은 덩어리",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-19",
+  "word": "닮다",
+  "ja": "似《に》る",
+  "meaning": "모습이나 성질이 서로 비슷하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-19",
+  "word": "견주다",
+  "ja": "比《くら》べる",
+  "meaning": "둘 이상을 나란히 놓고 무엇이 같고 다른지 살피다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-20",
+  "word": "까닭",
+  "ja": "理由《りゆう》",
+  "meaning": "어떤 일이 왜 그렇게 되었는지 알려 주는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-20",
+  "word": "번개",
+  "ja": "いなずま",
+  "meaning": "비구름에서 번쩍하고 빛나는 빛줄기",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-20",
+  "word": "현관",
+  "ja": "玄関《げんかん》",
+  "meaning": "집이나 건물에 드나드는 문이 있는 곳",
+  "extra": "玄關"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-20",
+  "word": "평소",
+  "ja": "ふだん",
+  "meaning": "특별한 일이 없는 보통 때",
+  "extra": "平素"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-21",
+  "word": "의견",
+  "ja": "意見《いけん》",
+  "meaning": "어떤 일에 대해 내가 가진 생각",
+  "extra": "意見"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-21",
+  "word": "횟수",
+  "ja": "回数《かいすう》",
+  "meaning": "몇 번인지를 나타내는 수",
+  "extra": "回數"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-21",
+  "word": "차례",
+  "ja": "順番《じゅんばん》",
+  "meaning": "여럿이 하나씩 돌아가며 맞는 순서",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-21",
+  "word": "지루하다",
+  "ja": "たいくつだ",
+  "meaning": "재미가 없어 시간이 길게 느껴지다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-22",
+  "word": "부탁",
+  "ja": "お願《ねが》い",
+  "meaning": "어떤 일을 해 달라고 청하는 것",
+  "extra": "付託"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-22",
+  "word": "참관 수업",
+  "ja": "授業参観《じゅぎょうさんかん》",
+  "meaning": "가족이 교실에 와서 수업하는 모습을 보는 일",
+  "extra": "參觀授業"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-22",
+  "word": "대신",
+  "ja": "代《か》わり",
+  "meaning": "어떤 사람이 할 일을 다른 사람이 하는 것",
+  "extra": "代身"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-22",
+  "word": "발표",
+  "ja": "発表《はっぴょう》",
+  "meaning": "알게 된 것을 여러 사람 앞에서 말하는 일",
+  "extra": "發表"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-23",
+  "word": "준비물",
+  "ja": "持《も》ち物《もの》",
+  "meaning": "어떤 일을 하려고 미리 챙겨 가는 물건",
+  "extra": "準備物"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-23",
+  "word": "어린이회",
+  "ja": "子《こ》ども会《かい》",
+  "meaning": "한 동네 어린이들이 함께 놀고 일하는 모임",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-23",
+  "word": "농장",
+  "ja": "農園《のうえん》",
+  "meaning": "채소나 과일을 기르는 넓은 땅",
+  "extra": "農場"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-23",
+  "word": "목장갑",
+  "ja": "軍手《ぐんて》",
+  "meaning": "일할 때 손을 지키려고 끼는, 실로 짠 장갑",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-24",
+  "word": "소개",
+  "ja": "紹介《しょうかい》",
+  "meaning": "잘 모르는 사람이나 물건을 알려 주는 일",
+  "extra": "紹介"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-24",
+  "word": "주인공",
+  "ja": "主人公《しゅじんこう》",
+  "meaning": "이야기를 이끌어 가는 가장 중요한 인물",
+  "extra": "主人公"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-24",
+  "word": "장면",
+  "ja": "場面《ばめん》",
+  "meaning": "이야기에서 어떤 일이 벌어지는 한 부분",
+  "extra": "場面"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-24",
+  "word": "권하다",
+  "ja": "すすめる",
+  "meaning": "좋으니까 해 보라고 말하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-25",
+  "word": "안내견",
+  "ja": "盲導犬《もうどうけん》",
+  "meaning": "앞을 보지 못하는 사람의 길을 도와주는 개",
+  "extra": "案內犬"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-25",
+  "word": "가정",
+  "ja": "家庭《かてい》",
+  "meaning": "가족이 함께 살아가는 집",
+  "extra": "家庭"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-25",
+  "word": "훈련",
+  "ja": "訓練《くんれん》",
+  "meaning": "어떤 일을 잘하게 되도록 되풀이해 익히는 일",
+  "extra": "訓練"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-25",
+  "word": "전학",
+  "ja": "転校《てんこう》",
+  "meaning": "다니던 학교를 떠나 다른 학교로 옮기는 일",
+  "extra": "轉學"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-26",
+  "word": "단추",
+  "ja": "ボタン",
+  "meaning": "기계를 움직이려고 손가락으로 누르는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-26",
+  "word": "복도",
+  "ja": "ろう下《か》",
+  "meaning": "건물 안에서 방과 방을 이어 주는 길",
+  "extra": "複道"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-26",
+  "word": "손님",
+  "ja": "お客《きゃく》さん",
+  "meaning": "가게에 물건을 사러 온 사람",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-26",
+  "word": "중얼거리다",
+  "ja": "つぶやく",
+  "meaning": "작은 소리로 혼잣말을 하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-27",
+  "word": "가로등",
+  "ja": "街灯《がいとう》",
+  "meaning": "밤에 길을 밝히려고 길가에 세운 등",
+  "extra": "街路燈"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-27",
+  "word": "골목",
+  "ja": "路地《ろじ》",
+  "meaning": "집과 집 사이에 난 좁은 길",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-27",
+  "word": "밀짚모자",
+  "ja": "麦《むぎ》わらぼうし",
+  "meaning": "밀의 줄기를 엮어 만든 챙 넓은 모자",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-27",
+  "word": "챙",
+  "ja": "つば",
+  "meaning": "햇빛을 가리려고 모자 끝에 댄 넓은 부분",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-28",
+  "word": "횡단보도",
+  "ja": "横断歩道《おうだんほどう》",
+  "meaning": "사람이 찻길을 건너도록 하얀 줄을 그어 놓은 곳",
+  "extra": "橫斷步道"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-28",
+  "word": "깃발",
+  "ja": "旗《はた》",
+  "meaning": "막대 끝에 천을 달아 신호를 보낼 때 드는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-28",
+  "word": "조끼",
+  "ja": "ベスト",
+  "meaning": "윗옷 위에 덧입는, 소매 없는 옷",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-28",
+  "word": "빳빳하다",
+  "ja": "ぴんとしている",
+  "meaning": "구김 없이 곧게 펴져 있다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-29",
+  "word": "며칠",
+  "ja": "何日《なんにち》",
+  "meaning": "몇 날. 또는 그달의 몇째 되는 날",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-29",
+  "word": "죽",
+  "ja": "おかゆ",
+  "meaning": "쌀에 물을 많이 넣고 오래 끓인 부드러운 음식",
+  "extra": "粥"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-29",
+  "word": "설거지",
+  "ja": "皿洗《さらあら》い",
+  "meaning": "밥을 먹은 뒤에 그릇을 씻는 일",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-29",
+  "word": "낫다",
+  "ja": "治《なお》る",
+  "meaning": "병이나 상처가 없어지다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-30",
+  "word": "상점가",
+  "ja": "商店街《しょうてんがい》",
+  "meaning": "여러 가게가 길을 따라 늘어선 거리",
+  "extra": "商店街"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-30",
+  "word": "김",
+  "ja": "湯気《ゆげ》",
+  "meaning": "뜨거운 물이나 음식에서 하얗게 피어오르는 것",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-30",
+  "word": "크로켓",
+  "ja": "コロッケ",
+  "meaning": "으깬 감자에 빵가루를 묻혀 튀긴 음식",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-30",
+  "word": "북적이다",
+  "ja": "にぎわう",
+  "meaning": "사람이 많이 모여 떠들썩하다",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-31",
+  "word": "벼룩시장",
+  "ja": "フリーマーケット",
+  "meaning": "쓰던 물건을 가지고 나와 싸게 파는 시장",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-31",
+  "word": "돗자리",
+  "ja": "レジャーシート",
+  "meaning": "땅바닥에 깔고 앉는 넓은 자리",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-31",
+  "word": "가격표",
+  "ja": "値札《ねふだ》",
+  "meaning": "물건값을 적어 붙인 작은 종이",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-31",
+  "word": "고민",
+  "ja": "なやみ",
+  "meaning": "어떻게 할지 몰라 마음속으로 애쓰는 일",
+  "extra": "苦悶"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-32",
+  "word": "머리말",
+  "ja": "前書《まえが》き",
+  "meaning": "책의 맨 앞에서 책을 만든 까닭을 알리는 글",
+  "extra": ""
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-32",
+  "word": "문집",
+  "ja": "文集《ぶんしゅう》",
+  "meaning": "쓴 글을 모아 묶은 책",
+  "extra": "文集"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-32",
+  "word": "제목",
+  "ja": "題名《だいめい》",
+  "meaning": "글이나 책에 붙인 이름",
+  "extra": "題目"
+ },
+ {
+  "subject": "writing",
+  "unit": "writing-32",
+  "word": "밑줄",
+  "ja": "下線《かせん》",
+  "meaning": "글자 아래에 그은 줄",
+  "extra": ""
  },
  {
   "subject": "english",
@@ -2428,7 +7836,7 @@
   "unit": "math-12",
   "word": "오후",
   "ja": "午後《ごご》",
-  "meaning": "낮 12시 뒤",
+  "meaning": "낮 12시부터 밤 12시까지",
   "extra": "午後"
  },
  {
@@ -2948,7 +8356,7 @@
   "unit": "math-29",
   "word": "네모",
   "ja": "しかく",
-  "meaning": "식에서 모르는 수를 대신하는 □를 읽는 말",
+  "meaning": "식에서 모르는 수를 대신해 쓰는 네모난 모양(□)",
   "extra": ""
  },
  {
@@ -3181,7 +8589,7 @@
   "word": "받침점",
   "ja": "支点《してん》",
   "meaning": "지레를 받치는 곳",
-  "extra": "支點"
+  "extra": "지점(支點)"
  },
  {
   "subject": "science",
@@ -3197,7 +8605,7 @@
   "word": "빗면",
   "ja": "斜面《しゃめん》",
   "meaning": "비스듬히 기운 면",
-  "extra": "斜面"
+  "extra": "사면(斜面)"
  },
  {
   "subject": "science",
@@ -3341,7 +8749,7 @@
   "word": "잎맥",
   "ja": "葉脈《ようみゃく》",
   "meaning": "잎 속에 뻗은 물과 양분의 길",
-  "extra": "葉脈"
+  "extra": "엽맥(葉脈)"
  },
  {
   "subject": "science",
@@ -3851,8 +9259,8 @@
   "subject": "science",
   "unit": "science-25",
   "word": "전지",
-  "ja": "かん電池《でんち》",
-  "meaning": "회로에 전기를 흐르게 하는 작은 통",
+  "ja": "電池《でんち》",
+  "meaning": "회로에 전기를 흐르게 하는 물건. 손전등에 넣는 건전지는 かん電池(かんでんち)",
   "extra": "電池"
  },
  {
@@ -4492,7 +9900,7 @@
   "unit": "social-13",
   "word": "신고",
   "ja": "通報《つうほう》",
-  "meaning": "급한 일을 알림",
+  "meaning": "경찰서나 소방서 같은 곳에 일을 알림",
   "extra": "申告"
  },
  {
@@ -4532,7 +9940,7 @@
   "unit": "social-14",
   "word": "지진 해일",
   "ja": "津波《つなみ》",
-  "meaning": "지진 때문에 밀려오는 큰 파도",
+  "meaning": "지진 때문에 바닷물이 크게 밀려오는 일",
   "extra": "地震海溢"
  },
  {
@@ -5069,7 +10477,7 @@
   "word": "자매도시",
   "ja": "姉妹都市《しまいとし》",
   "meaning": "서로 가깝게 지내기로 약속한 도시",
-  "extra": "姉妹都市"
+  "extra": "姊妹都市"
  },
  {
   "subject": "social",
@@ -6142,5 +11550,3589 @@
   "ja": "出典《しゅってん》",
   "meaning": "말이나 글의 내용을 얻은 곳",
   "extra": "出處"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-01",
+  "word": "하필이면",
+  "ja": "よりによって",
+  "meaning": "다른 때나 다른 것도 많은데 왜 꼭",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-01",
+  "word": "번쩍",
+  "ja": "ひょいと",
+  "meaning": "무거운 것을 가볍게 들어 올리는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-01",
+  "word": "숨이 차다",
+  "ja": "息《いき》が切《き》れる",
+  "meaning": "힘이 들어 숨을 빠르게 쉬다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-01",
+  "word": "마주 보다",
+  "ja": "向《む》かい合《あ》って見《み》る",
+  "meaning": "서로 얼굴을 똑바로 보다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-02",
+  "word": "골판지",
+  "ja": "段《だん》ボール",
+  "meaning": "물결 모양 종이를 납작한 종이에 붙여 만든 두꺼운 종이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-02",
+  "word": "납작하다",
+  "ja": "平《ひら》たい",
+  "meaning": "판판하고 얇으면서 좀 넓다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-02",
+  "word": "충격",
+  "ja": "衝撃《しょうげき》",
+  "meaning": "물건이 세게 부딪칠 때 받는 힘",
+  "extra": "衝擊"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-02",
+  "word": "대피소",
+  "ja": "避難所《ひなんじょ》",
+  "meaning": "위험을 피해 잠시 머무는 곳",
+  "extra": "待避所"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-03",
+  "word": "원고",
+  "ja": "原稿《げんこう》",
+  "meaning": "방송하거나 책을 내려고 쓴 글",
+  "extra": "原稿"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-03",
+  "word": "앵무새",
+  "ja": "オウム・インコ",
+  "meaning": "사람의 말을 흉내 내기도 하는 새",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-03",
+  "word": "창틀",
+  "ja": "窓《まど》わく",
+  "meaning": "창문을 끼우거나 받치는 틀",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-03",
+  "word": "교무실",
+  "ja": "職員室《しょくいんしつ》",
+  "meaning": "선생님들이 일하시는 방",
+  "extra": "敎務室"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-04",
+  "word": "사실",
+  "ja": "事実《じじつ》",
+  "meaning": "실제로 있거나 있었던 일",
+  "extra": "事實"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-04",
+  "word": "후기",
+  "ja": "レビュー・感想《かんそう》",
+  "meaning": "다녀오거나 써 본 뒤에 적은 글",
+  "extra": "後記"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-04",
+  "word": "입장료",
+  "ja": "入場料《にゅうじょうりょう》",
+  "meaning": "어떤 곳에 들어가려고 내는 돈",
+  "extra": "入場料"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-04",
+  "word": "경치",
+  "ja": "景色《けしき》",
+  "meaning": "산이나 바다처럼 눈에 보이는 자연의 모습",
+  "extra": "景致"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-05",
+  "word": "꼬투리",
+  "ja": "さや",
+  "meaning": "콩과 식물의 씨앗을 싸고 있는 껍질",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-05",
+  "word": "파고들다",
+  "ja": "もぐりこむ",
+  "meaning": "깊숙이 안으로 뚫고 들어가다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-05",
+  "word": "낙화생",
+  "ja": "落花生《らっかせい》",
+  "meaning": "'땅콩'을 달리 이르는 말",
+  "extra": "落花生"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-05",
+  "word": "붙임쪽지",
+  "ja": "ふせん",
+  "meaning": "붙였다 떼었다 할 수 있는 작은 종이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-06",
+  "word": "옷걸이",
+  "ja": "ハンガー",
+  "meaning": "옷을 걸어 두는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-06",
+  "word": "단서",
+  "ja": "手《て》がかり",
+  "meaning": "어떤 일을 풀어 갈 수 있게 하는 실마리",
+  "extra": "端緖"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-06",
+  "word": "난간",
+  "ja": "手《て》すり",
+  "meaning": "떨어지지 않게 계단이나 베란다 가장자리에 막아 세운 것",
+  "extra": "欄干"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-06",
+  "word": "젖히다",
+  "ja": "めくる・開《ひら》く",
+  "meaning": "커튼 따위를 걷어 안쪽이 겉으로 나오게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-07",
+  "word": "탈의실",
+  "ja": "更衣室《こういしつ》",
+  "meaning": "옷을 갈아입는 방",
+  "extra": "脫衣室"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-07",
+  "word": "반대말",
+  "ja": "対義語《たいぎご》・反対語《はんたいご》",
+  "meaning": "뜻이 서로 반대되는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-07",
+  "word": "비슷한말",
+  "ja": "類義語《るいぎご》",
+  "meaning": "뜻이 서로 비슷한 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-07",
+  "word": "끼어들다",
+  "ja": "わりこむ",
+  "meaning": "남의 말이나 자리 사이에 불쑥 들어가다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-08",
+  "word": "알뜰 시장",
+  "ja": "バザー・フリーマーケット",
+  "meaning": "쓰던 물건을 싸게 사고파는 장터",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-08",
+  "word": "돗자리",
+  "ja": "ござ・しきもの",
+  "meaning": "바닥에 까는 넓은 자리",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-08",
+  "word": "간판",
+  "ja": "看板《かんばん》",
+  "meaning": "가게 이름이나 파는 것을 적어 눈에 띄게 내건 판",
+  "extra": "看板"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-08",
+  "word": "금세",
+  "ja": "あっという間《ま》に",
+  "meaning": "얼마 지나지 않아 바로",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-09",
+  "word": "기본형",
+  "ja": "基本形《きほんけい》・言《い》い切《き》りの形《かたち》",
+  "meaning": "모양이 바뀌는 낱말의 원래 모양. 사전에 실린 모양",
+  "extra": "基本形"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-09",
+  "word": "미끼",
+  "ja": "えさ",
+  "meaning": "물고기를 꾀려고 낚싯바늘에 꿰는 먹이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-09",
+  "word": "찌",
+  "ja": "うき",
+  "meaning": "물고기가 물었는지 알려고 물에 띄우는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-09",
+  "word": "이튿날",
+  "ja": "次《つぎ》の日《ひ》・翌日《よくじつ》",
+  "meaning": "어떤 일이 있은 다음 날",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-10",
+  "word": "야영장",
+  "ja": "キャンプ場《じょう》",
+  "meaning": "텐트를 치고 지낼 수 있게 만든 곳",
+  "extra": "野營場"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-10",
+  "word": "말뚝",
+  "ja": "くい・ペグ",
+  "meaning": "땅에 박아 줄이나 천을 붙들어 매는 막대",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-10",
+  "word": "설명서",
+  "ja": "説明書《せつめいしょ》",
+  "meaning": "쓰는 방법을 알려 주는 글",
+  "extra": "說明書"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-10",
+  "word": "골짜기",
+  "ja": "谷《たに》",
+  "meaning": "산과 산 사이의 움푹 들어간 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-11",
+  "word": "막",
+  "ja": "幕《まく》",
+  "meaning": "무대 앞을 가리는 넓은 천",
+  "extra": "幕"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-11",
+  "word": "객석",
+  "ja": "客席《きゃくせき》",
+  "meaning": "구경하는 사람이 앉는 자리",
+  "extra": "客席"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-11",
+  "word": "소품",
+  "ja": "小道具《こどうぐ》",
+  "meaning": "연극 무대에서 쓰는 작은 물건",
+  "extra": "小品"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-11",
+  "word": "잦아들다",
+  "ja": "静《しず》まる・おさまる",
+  "meaning": "소리나 기운이 차츰 약해지다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-12",
+  "word": "비",
+  "ja": "ほうき",
+  "meaning": "먼지나 쓰레기를 쓸어 내는 도구. 빗자루",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-12",
+  "word": "낙엽",
+  "ja": "落《お》ち葉《ば》",
+  "meaning": "나무에서 떨어진 잎",
+  "extra": "落葉"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-12",
+  "word": "무심코",
+  "ja": "なにげなく",
+  "meaning": "아무 생각이나 뜻 없이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-12",
+  "word": "꿈쩍하다",
+  "ja": "ぴくりと動《うご》く",
+  "meaning": "느리고 둔하게 움직이다. 주로 '꿈쩍하지 않다'로 쓴다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-13",
+  "word": "감각",
+  "ja": "感覚《かんかく》",
+  "meaning": "눈, 귀, 코, 혀, 살갗으로 느끼는 것",
+  "extra": "感覺"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-13",
+  "word": "김이 서리다",
+  "ja": "くもる",
+  "meaning": "더운 김이 차가운 유리에 닿아 작은 물방울로 맺히다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-13",
+  "word": "두유",
+  "ja": "豆乳《とうにゅう》",
+  "meaning": "불린 콩을 갈아 끓인 뒤 걸러 낸 하얀 물",
+  "extra": "豆乳"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-13",
+  "word": "들이켜다",
+  "ja": "飲《の》みほす",
+  "meaning": "물이나 국물을 단숨에 마시다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-14",
+  "word": "건널목",
+  "ja": "踏切《ふみきり》",
+  "meaning": "기찻길과 사람이 다니는 길이 만나는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-14",
+  "word": "차단기",
+  "ja": "遮断機《しゃだんき》",
+  "meaning": "전철이 올 때 길을 막으려고 내려오는 긴 막대",
+  "extra": "遮斷機"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-14",
+  "word": "장면",
+  "ja": "場面《ばめん》",
+  "meaning": "어떤 때, 어떤 곳에서 벌어지는 한 모습",
+  "extra": "場面"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-14",
+  "word": "동시에",
+  "ja": "同時《どうじ》に",
+  "meaning": "같은 때에 함께",
+  "extra": "同時"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-15",
+  "word": "전기문",
+  "ja": "伝記《でんき》",
+  "meaning": "실제로 살았던 사람의 삶을 사실대로 적은 글",
+  "extra": "傳記文"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-15",
+  "word": "천문학",
+  "ja": "天文学《てんもんがく》",
+  "meaning": "해와 달과 별, 우주를 연구하는 학문",
+  "extra": "天文學"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-15",
+  "word": "측량",
+  "ja": "測量《そくりょう》",
+  "meaning": "땅의 길이, 높이, 넓이를 재는 일",
+  "extra": "測量"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-15",
+  "word": "제자",
+  "ja": "弟子《でし》",
+  "meaning": "스승에게 배우는 사람",
+  "extra": "弟子"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-16",
+  "word": "시각표",
+  "ja": "時刻表《じこくひょう》",
+  "meaning": "열차나 버스가 떠나고 닿는 시각을 적은 표",
+  "extra": "時刻表"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-16",
+  "word": "도감",
+  "ja": "図鑑《ずかん》",
+  "meaning": "그림이나 사진을 모아 이름과 특징을 풀이한 책",
+  "extra": "圖鑑"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-16",
+  "word": "갈아타다",
+  "ja": "乗《の》りかえる",
+  "meaning": "타고 가던 것에서 내려 다른 것에 타다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-16",
+  "word": "책갈피",
+  "ja": "しおり",
+  "meaning": "읽던 곳을 표시하려고 책 사이에 끼우는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-17",
+  "word": "공통점",
+  "ja": "共通点《きょうつうてん》",
+  "meaning": "둘 이상이 서로 같은 점",
+  "extra": "共通點"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-17",
+  "word": "차이점",
+  "ja": "ちがう点《てん》",
+  "meaning": "서로 같지 않고 다른 점",
+  "extra": "差異點"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-17",
+  "word": "활",
+  "ja": "弓《ゆみ》",
+  "meaning": "바이올린이나 해금의 줄을 문질러 소리를 내는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-17",
+  "word": "연주자",
+  "ja": "演奏者《えんそうしゃ》",
+  "meaning": "악기로 음악을 들려주는 사람",
+  "extra": "演奏者"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-18",
+  "word": "알갱이",
+  "ja": "つぶ",
+  "meaning": "열매나 곡식의 낱알 하나하나",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-18",
+  "word": "수증기",
+  "ja": "水蒸気《すいじょうき》",
+  "meaning": "물이 눈에 보이지 않는 기체로 바뀐 것",
+  "extra": "水蒸氣"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-18",
+  "word": "녹말",
+  "ja": "でんぷん",
+  "meaning": "옥수수나 감자에 많이 들어 있는 하얀 가루 성분",
+  "extra": "綠末"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-18",
+  "word": "버티다",
+  "ja": "たえる",
+  "meaning": "힘을 받으면서도 무너지지 않고 견디다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-19",
+  "word": "주장",
+  "ja": "主張《しゅちょう》",
+  "meaning": "자기의 생각을 굳게 내세움, 또는 그 생각",
+  "extra": "主張"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-19",
+  "word": "알림판",
+  "ja": "掲示板《けいじばん》",
+  "meaning": "여러 사람에게 알리는 글을 붙이는 판",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-19",
+  "word": "겨울나기",
+  "ja": "冬越《ふゆご》し",
+  "meaning": "추운 겨울을 견디며 지내는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-19",
+  "word": "구석",
+  "ja": "すみ",
+  "meaning": "모퉁이의 안쪽, 잘 보이지 않는 한쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-20",
+  "word": "출처",
+  "ja": "出典《しゅってん》",
+  "meaning": "말이나 글, 자료가 나온 곳",
+  "extra": "出處"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-20",
+  "word": "실험",
+  "ja": "実験《じっけん》",
+  "meaning": "정말 그런지 알아보려고 실제로 해 봄",
+  "extra": "實驗"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-20",
+  "word": "지은이",
+  "ja": "作者《さくしゃ》・著者《ちょしゃ》",
+  "meaning": "글이나 책을 쓴 사람",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-20",
+  "word": "어항",
+  "ja": "金魚《きんぎょ》ばち",
+  "meaning": "물고기를 넣어 기르는 유리그릇",
+  "extra": "魚缸"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-21",
+  "word": "가리키는 말",
+  "ja": "こそあど言葉《ことば》",
+  "meaning": "'이것, 그것, 저것, 여기'처럼 어떤 것을 콕 집어 나타내는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-21",
+  "word": "놋그릇",
+  "ja": "真《しん》ちゅうの器《うつわ》",
+  "meaning": "누런빛이 나는 쇠붙이인 놋쇠로 만든 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-21",
+  "word": "온기",
+  "ja": "ぬくもり",
+  "meaning": "따뜻한 기운",
+  "extra": "溫氣"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-21",
+  "word": "요강",
+  "ja": "おまる",
+  "meaning": "방에 두고 오줌을 누는 그릇",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-22",
+  "word": "이어 주는 말",
+  "ja": "つなぎ言葉《ことば》",
+  "meaning": "문장과 문장을 이어 앞뒤 사이를 알려 주는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-22",
+  "word": "줄무늬",
+  "ja": "しま模様《もよう》",
+  "meaning": "줄이 여러 개 나란히 있는 무늬",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-22",
+  "word": "수수께끼",
+  "ja": "なぞ",
+  "meaning": "아직 풀리지 않아 속을 알 수 없는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-22",
+  "word": "등에",
+  "ja": "アブ",
+  "meaning": "파리와 닮은 곤충으로, 소나 말의 피를 빠는 것이 많다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-23",
+  "word": "높임 표현",
+  "ja": "敬語《けいご》",
+  "meaning": "다른 사람을 높여 말하는 방법",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-23",
+  "word": "공손하다",
+  "ja": "礼儀《れいぎ》正《ただ》しい",
+  "meaning": "말이나 행동이 예의 바르고 겸손하다",
+  "extra": "恭遜하다"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-23",
+  "word": "귀띔",
+  "ja": "こっそり教《おし》えること",
+  "meaning": "눈치챌 수 있도록 슬그머니 일깨워 줌",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-23",
+  "word": "드리다",
+  "ja": "さしあげる",
+  "meaning": "'주다'의 높임말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-24",
+  "word": "짜임",
+  "ja": "組《く》み立《た》て",
+  "meaning": "여러 부분이 모여 이루어진 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-24",
+  "word": "무전기",
+  "ja": "トランシーバー",
+  "meaning": "전선 없이 멀리 있는 사람과 말을 주고받는 기계",
+  "extra": "無電機"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-24",
+  "word": "본부",
+  "ja": "本部《ほんぶ》",
+  "meaning": "여러 사람이 하는 일을 이끄는 중심이 되는 곳",
+  "extra": "本部"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-24",
+  "word": "천막",
+  "ja": "テント",
+  "meaning": "비바람이나 햇볕을 막으려고 천으로 친 것",
+  "extra": "天幕"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-25",
+  "word": "토의",
+  "ja": "話《はな》し合《あ》い",
+  "meaning": "여러 사람이 의견을 나누며 좋은 방법을 찾는 일",
+  "extra": "討議"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-25",
+  "word": "사회자",
+  "ja": "司会者《しかいしゃ》",
+  "meaning": "모임에서 말할 차례를 정하고 의견을 정리하는 사람",
+  "extra": "司會者"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-25",
+  "word": "출석 번호",
+  "ja": "出席番号《しゅっせきばんごう》",
+  "meaning": "반에서 학생마다 정해 놓은 번호",
+  "extra": "出席番號"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-25",
+  "word": "투명하다",
+  "ja": "透明《とうめい》だ",
+  "meaning": "속이 환히 비쳐 보이다",
+  "extra": "透明"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-26",
+  "word": "말투",
+  "ja": "口調《くちょう》",
+  "meaning": "말하는 느낌. 목소리의 높낮이, 빠르기, 세기에 따라 달라진다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-26",
+  "word": "몸짓",
+  "ja": "身《み》ぶり",
+  "meaning": "마음이나 뜻을 나타내는 몸의 움직임",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-26",
+  "word": "대사",
+  "ja": "台詞《せりふ》",
+  "meaning": "연극이나 영화에서 인물이 하는 말",
+  "extra": "臺詞"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-26",
+  "word": "대본",
+  "ja": "台本《だいほん》",
+  "meaning": "연극의 대사와 움직임을 적어 놓은 글",
+  "extra": "臺本"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-27",
+  "word": "보고서",
+  "ja": "報告書《ほうこくしょ》",
+  "meaning": "조사한 일을 남에게 알리려고 정리한 글",
+  "extra": "報告書"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-27",
+  "word": "조사",
+  "ja": "調査《ちょうさ》",
+  "meaning": "알고 싶은 것을 자세히 살펴보고 찾아봄",
+  "extra": "調査"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-27",
+  "word": "꼭지",
+  "ja": "へた",
+  "meaning": "열매가 가지에 달려 있게 하는 짧은 줄기",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-27",
+  "word": "양분",
+  "ja": "養分《ようぶん》",
+  "meaning": "생물이 살고 자라는 데 필요한 성분",
+  "extra": "養分"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-28",
+  "word": "막대그래프",
+  "ja": "棒《ぼう》グラフ",
+  "meaning": "막대의 길이로 수나 양을 나타낸 그래프",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-28",
+  "word": "전교생",
+  "ja": "全校児童《ぜんこうじどう》",
+  "meaning": "한 학교에 다니는 모든 학생",
+  "extra": "全校生"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-28",
+  "word": "일지",
+  "ja": "日誌《にっし》",
+  "meaning": "그날그날 있었던 일을 적은 기록",
+  "extra": "日誌"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-28",
+  "word": "인기",
+  "ja": "人気《にんき》",
+  "meaning": "많은 사람이 좋아하는 마음",
+  "extra": "人氣"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-29",
+  "word": "검색",
+  "ja": "検索《けんさく》",
+  "meaning": "책이나 인터넷에서 필요한 것을 찾아냄",
+  "extra": "檢索"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-29",
+  "word": "광고",
+  "ja": "広告《こうこく》",
+  "meaning": "물건이나 가게를 널리 알려 손님을 모으려는 글이나 그림",
+  "extra": "廣告"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-29",
+  "word": "플라네타륨",
+  "ja": "プラネタリウム",
+  "meaning": "둥근 천장에 별의 모습을 비추어 보여 주는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-29",
+  "word": "시립",
+  "ja": "市立《しりつ》",
+  "meaning": "시에서 세워 돌보는 것",
+  "extra": "市立"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-30",
+  "word": "하산",
+  "ja": "下山《げざん》",
+  "meaning": "산에서 내려옴",
+  "extra": "下山"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-30",
+  "word": "강풍",
+  "ja": "強風《きょうふう》",
+  "meaning": "세게 부는 바람",
+  "extra": "強風"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-30",
+  "word": "조기",
+  "ja": "早期《そうき》",
+  "meaning": "이른 때. 생선 이름 '조기'와는 소리만 같다",
+  "extra": "早期"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-30",
+  "word": "정상",
+  "ja": "頂上《ちょうじょう》",
+  "meaning": "산의 맨 꼭대기",
+  "extra": "頂上"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-31",
+  "word": "점자 블록",
+  "ja": "点字《てんじ》ブロック",
+  "meaning": "눈이 불편한 사람이 발바닥이나 지팡이로 길을 알 수 있게 바닥에 까는 블록",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-31",
+  "word": "승강장",
+  "ja": "駅《えき》のホーム",
+  "meaning": "역에서 열차를 타고 내리는 곳",
+  "extra": "乘降場"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-31",
+  "word": "시력",
+  "ja": "視力《しりょく》",
+  "meaning": "물체를 알아보는 눈의 능력",
+  "extra": "視力"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-31",
+  "word": "요약",
+  "ja": "要約《ようやく》",
+  "meaning": "글에서 중요한 내용만 골라 짧게 정리함",
+  "extra": "要約"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-32",
+  "word": "독서 기록",
+  "ja": "読書記録《どくしょきろく》",
+  "meaning": "읽은 책과 그때의 생각을 적어 둔 것",
+  "extra": "讀書記錄"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-32",
+  "word": "지루하다",
+  "ja": "退屈《たいくつ》だ",
+  "meaning": "재미없는 일이 오래 이어져 따분하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-32",
+  "word": "일부러",
+  "ja": "わざわざ",
+  "meaning": "마음을 먹고 굳이. 알면서 나쁘게 하는 '일부러'는 わざと라고 한다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-32",
+  "word": "전학",
+  "ja": "転校《てんこう》",
+  "meaning": "다니던 학교를 떠나 다른 학교로 옮김",
+  "extra": "轉學"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-01",
+  "word": "분실물",
+  "ja": "落《お》とし物《もの》・わすれ物《もの》",
+  "meaning": "주인이 잃어버린 물건",
+  "extra": "紛失物"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-01",
+  "word": "갸웃하다",
+  "ja": "首《くび》をかしげる",
+  "meaning": "궁금하거나 이상해서 고개를 한쪽으로 조금 기울이다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-01",
+  "word": "사정",
+  "ja": "事情《じじょう》",
+  "meaning": "일이 그렇게 된 까닭이나 형편",
+  "extra": "事情"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-01",
+  "word": "귀퉁이",
+  "ja": "すみ・角《かど》",
+  "meaning": "네모난 물건의 모서리나 끝 쪽",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-02",
+  "word": "항구",
+  "ja": "港《みなと》",
+  "meaning": "배가 드나들고 머무는 곳",
+  "extra": "港口"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-02",
+  "word": "뭍",
+  "ja": "陸《りく》・本土《ほんど》",
+  "meaning": "섬에 사는 사람이 섬이 아닌 큰 땅을 이르는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-02",
+  "word": "썰물",
+  "ja": "引《ひ》き潮《しお》",
+  "meaning": "바닷물이 빠져나가 물 높이가 낮아지는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-02",
+  "word": "갯벌",
+  "ja": "干潟《ひがた》",
+  "meaning": "바닷물이 빠졌을 때 드러나는 넓은 땅",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-03",
+  "word": "원고",
+  "ja": "原《げん》こう",
+  "meaning": "방송하거나 책으로 내려고 미리 쓴 글",
+  "extra": "原稿"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-03",
+  "word": "초시계",
+  "ja": "ストップウォッチ",
+  "meaning": "아주 짧은 시간까지 정확하게 재는 시계",
+  "extra": "秒時計"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-03",
+  "word": "다듬다",
+  "ja": "整《ととの》える",
+  "meaning": "글이나 물건을 매끄럽게 손질하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-03",
+  "word": "고이다",
+  "ja": "たまる",
+  "meaning": "물이 흐르지 않고 한곳에 모이다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-04",
+  "word": "이사",
+  "ja": "ひっこし",
+  "meaning": "사는 곳을 다른 데로 옮기는 일",
+  "extra": "移徙"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-04",
+  "word": "현관",
+  "ja": "玄関《げんかん》",
+  "meaning": "신을 벗고 집 안으로 드나드는 곳",
+  "extra": "玄關"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-04",
+  "word": "빗금",
+  "ja": "ななめの線《せん》",
+  "meaning": "비스듬하게 그은 줄",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-04",
+  "word": "켤레",
+  "ja": "〜足《そく》",
+  "meaning": "신발이나 양말처럼 둘이 한 벌인 것을 세는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-05",
+  "word": "겪은 일",
+  "ja": "出来事《できごと》",
+  "meaning": "내가 직접 해 보거나 만난 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-05",
+  "word": "급식 당번",
+  "ja": "給食《きゅうしょく》当番《とうばん》",
+  "meaning": "점심을 나누어 주는 일을 맡은 사람",
+  "extra": "給食當番"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-05",
+  "word": "번갈아",
+  "ja": "かわるがわる",
+  "meaning": "둘을 한 번씩 차례로 바꾸어",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-05",
+  "word": "자세히",
+  "ja": "くわしく",
+  "meaning": "작은 것까지 빠짐없이 또렷하게",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-06",
+  "word": "장면",
+  "ja": "場面《ばめん》",
+  "meaning": "어느 때 어느 곳에서 벌어지는 한 모습",
+  "extra": "場面"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-06",
+  "word": "등불",
+  "ja": "明《あ》かり",
+  "meaning": "어두운 곳을 밝히려고 켠 불",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-06",
+  "word": "뜰채",
+  "ja": "すくいあみ",
+  "meaning": "물속에 있는 것을 떠 올리는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-06",
+  "word": "비스듬히",
+  "ja": "ななめに",
+  "meaning": "한쪽으로 조금 기울게",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-07",
+  "word": "첫인사",
+  "ja": "初《はじ》めのあいさつ",
+  "meaning": "편지를 열며 안부를 묻는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-07",
+  "word": "소식",
+  "ja": "便《たよ》り",
+  "meaning": "멀리 있는 사람에게 전하는 일이나 말",
+  "extra": "消息"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-07",
+  "word": "뱉다",
+  "ja": "はき出《だ》す",
+  "meaning": "입 안에 든 것을 밖으로 내보내다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-07",
+  "word": "올림",
+  "ja": "〜より",
+  "meaning": "윗사람에게 쓴 편지에서 보낸 사람 이름 뒤에 붙이는 말",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-08",
+  "word": "부탁",
+  "ja": "お願《ねが》い",
+  "meaning": "어떤 일을 해 달라고 청하는 것",
+  "extra": "付託"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-08",
+  "word": "사과",
+  "ja": "おわび",
+  "meaning": "잘못을 인정하고 용서를 비는 것",
+  "extra": "謝過"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-08",
+  "word": "모둠",
+  "ja": "班《はん》",
+  "meaning": "교실에서 함께 공부하는 작은 모임",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-08",
+  "word": "죄송하다",
+  "ja": "申《もう》しわけない",
+  "meaning": "잘못해서 몹시 미안하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-09",
+  "word": "의견",
+  "ja": "意見《いけん》",
+  "meaning": "어떤 일에 대한 자기 생각",
+  "extra": "意見"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-09",
+  "word": "까닭",
+  "ja": "理由《りゆう》",
+  "meaning": "그렇게 하거나 생각하는 바탕",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-09",
+  "word": "학급 회의",
+  "ja": "学級会《がっきゅうかい》",
+  "meaning": "반 아이들이 모여 반의 일을 의논하는 모임",
+  "extra": "學級會議"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-09",
+  "word": "도로",
+  "ja": "元《もと》どおりに",
+  "meaning": "본디 있던 곳이나 상태로 다시",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-10",
+  "word": "제안",
+  "ja": "提案《ていあん》",
+  "meaning": "더 나아지게 하려고 의견을 내놓는 것",
+  "extra": "提案"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-10",
+  "word": "반납함",
+  "ja": "返却《へんきゃく》ポスト",
+  "meaning": "빌린 책을 돌려줄 때 넣는 상자",
+  "extra": "返納函"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-10",
+  "word": "발판",
+  "ja": "ふみ台《だい》",
+  "meaning": "높은 곳에 손이 닿게 밟고 서는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-10",
+  "word": "도서 위원",
+  "ja": "図書委員《としょいいん》",
+  "meaning": "도서실 일을 맡은 학생",
+  "extra": "圖書委員"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-11",
+  "word": "보고서",
+  "ja": "報告書《ほうこくしょ》",
+  "meaning": "조사하거나 한 일을 알리려고 차례대로 적은 글",
+  "extra": "報告書"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-11",
+  "word": "조사",
+  "ja": "調査《ちょうさ》",
+  "meaning": "알고 싶은 것을 자세히 살펴보거나 찾아보는 일",
+  "extra": "調査"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-11",
+  "word": "횡단보도",
+  "ja": "横断歩道《おうだんほどう》",
+  "meaning": "사람이 찻길을 건너도록 줄을 그어 놓은 곳",
+  "extra": "橫斷步道"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-11",
+  "word": "평소",
+  "ja": "ふだん",
+  "meaning": "특별한 일이 없는 보통 때",
+  "extra": "平素"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-12",
+  "word": "관찰",
+  "ja": "観察《かんさつ》",
+  "meaning": "어떤 것을 주의 깊게 살펴보는 일",
+  "extra": "觀察"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-12",
+  "word": "결과",
+  "ja": "結果《けっか》",
+  "meaning": "어떤 일을 하고 나서 나타난 것",
+  "extra": "結果"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-12",
+  "word": "횟수",
+  "ja": "回数《かいすう》",
+  "meaning": "몇 번인지 나타내는 수",
+  "extra": "回數"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-12",
+  "word": "절반",
+  "ja": "半分《はんぶん》",
+  "meaning": "똑같이 둘로 나눈 것 가운데 하나",
+  "extra": "折半"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-13",
+  "word": "설명",
+  "ja": "説明《せつめい》",
+  "meaning": "모르는 사람이 알 수 있게 풀어서 알려 주는 것",
+  "extra": "說明"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-13",
+  "word": "생김새",
+  "ja": "見《み》た目《め》",
+  "meaning": "겉으로 보이는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-13",
+  "word": "쓰임",
+  "ja": "使《つか》い道《みち》",
+  "meaning": "쓰이는 일이나 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-13",
+  "word": "흠집",
+  "ja": "きず",
+  "meaning": "긁히거나 눌려서 생긴 자국",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-14",
+  "word": "견주다",
+  "ja": "くらべる",
+  "meaning": "둘을 나란히 놓고 같은 점과 다른 점을 살피다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-14",
+  "word": "공통점",
+  "ja": "共通点《きょうつうてん》",
+  "meaning": "둘 이상에서 서로 같은 점",
+  "extra": "共通點"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-14",
+  "word": "차이점",
+  "ja": "相違点《そういてん》",
+  "meaning": "둘 이상에서 서로 다른 점",
+  "extra": "差異點"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-14",
+  "word": "수북이",
+  "ja": "山《やま》もりに",
+  "meaning": "쌓인 것이 불룩하게 많이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-15",
+  "word": "글감",
+  "ja": "題材《だいざい》",
+  "meaning": "글로 쓸 만한 거리",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-15",
+  "word": "행",
+  "ja": "行《ぎょう》",
+  "meaning": "시의 한 줄",
+  "extra": "行"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-15",
+  "word": "연",
+  "ja": "連《れん》",
+  "meaning": "시에서 몇 행을 한 덩어리로 묶은 것",
+  "extra": "聯"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-15",
+  "word": "빗대다",
+  "ja": "たとえる",
+  "meaning": "비슷한 다른 것에 대어 나타내다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-16",
+  "word": "고쳐쓰기",
+  "ja": "推敲《すいこう》",
+  "meaning": "쓴 글을 다시 읽고 더 낫게 바꾸는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-16",
+  "word": "라디오 체조",
+  "ja": "ラジオ体操《たいそう》",
+  "meaning": "라디오에서 나오는 음악에 맞추어 하는 체조",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-16",
+  "word": "상관없다",
+  "ja": "関係《かんけい》ない",
+  "meaning": "서로 이어지는 데가 없다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-16",
+  "word": "얹다",
+  "ja": "のせる",
+  "meaning": "위에 올려놓다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-17",
+  "word": "해녀",
+  "ja": "海女《あま》",
+  "meaning": "바닷속에 들어가 해산물을 얻는 일을 하는 여자",
+  "extra": "海女"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-17",
+  "word": "해산물",
+  "ja": "海産物《かいさんぶつ》",
+  "meaning": "바다에서 나는 동물과 식물",
+  "extra": "海産物"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-17",
+  "word": "산소통",
+  "ja": "酸素《さんそ》ボンベ",
+  "meaning": "숨을 쉴 때 쓰는 산소를 담은 통",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-17",
+  "word": "묶다",
+  "ja": "まとめる",
+  "meaning": "여럿을 한데 모아 하나로 만들다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-18",
+  "word": "시계탑",
+  "ja": "時計台《とけいだい》",
+  "meaning": "시계를 높이 달아 놓은 탑",
+  "extra": "時計塔"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-18",
+  "word": "수리공",
+  "ja": "修理《しゅうり》する人《ひと》",
+  "meaning": "고장 난 것을 고치는 일을 하는 사람",
+  "extra": "修理工"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-18",
+  "word": "고집쟁이",
+  "ja": "がんこな人《ひと》",
+  "meaning": "자기 생각을 좀처럼 바꾸지 않는 사람",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-18",
+  "word": "연장",
+  "ja": "道具《どうぐ》",
+  "meaning": "물건을 만들거나 고칠 때 쓰는 도구",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-19",
+  "word": "겨울잠",
+  "ja": "冬眠《とうみん》",
+  "meaning": "동물이 겨울 동안 활동을 멈추고 자는 잠",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-19",
+  "word": "나무껍질",
+  "ja": "木《き》の皮《かわ》",
+  "meaning": "나무의 겉을 싸고 있는 단단한 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-19",
+  "word": "후회하다",
+  "ja": "後悔《こうかい》する",
+  "meaning": "지난 일을 잘못했다고 깨닫고 뉘우치다",
+  "extra": "後悔"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-19",
+  "word": "고깃배",
+  "ja": "漁船《ぎょせん》",
+  "meaning": "물고기를 잡는 배",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-20",
+  "word": "종점",
+  "ja": "終点《しゅうてん》",
+  "meaning": "기차나 버스가 마지막으로 서는 곳",
+  "extra": "終點"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-20",
+  "word": "보관소",
+  "ja": "物《もの》をあずかる所《ところ》",
+  "meaning": "물건을 맡아 두는 곳",
+  "extra": "保管所"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-20",
+  "word": "눅눅하다",
+  "ja": "しめっぽい",
+  "meaning": "물기가 조금 배어 축축하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-20",
+  "word": "장부",
+  "ja": "帳簿《ちょうぼ》",
+  "meaning": "물건이나 돈이 들어오고 나간 것을 적는 책",
+  "extra": "帳簿"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-21",
+  "word": "보자기",
+  "ja": "ふろしき",
+  "meaning": "물건을 싸는 네모난 천",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-21",
+  "word": "매듭",
+  "ja": "むすび目《め》",
+  "meaning": "끈이나 천을 묶어서 맺은 자리",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-21",
+  "word": "움켜쥐다",
+  "ja": "ぎゅっとつかむ",
+  "meaning": "손가락을 오므려 힘 있게 꽉 잡다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-21",
+  "word": "엎친 데 덮친 격",
+  "ja": "悪《わる》いことが重《かさ》なること",
+  "meaning": "어려운 일에 또 어려운 일이 겹침",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-22",
+  "word": "이삿짐",
+  "ja": "引《ひ》っこしの荷物《にもつ》",
+  "meaning": "이사할 때 옮기는 짐",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-22",
+  "word": "섭섭하다",
+  "ja": "さびしい・残念《ざんねん》だ",
+  "meaning": "헤어지거나 마음에 차지 않아 서운하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-22",
+  "word": "쪼그리다",
+  "ja": "しゃがむ",
+  "meaning": "팔다리를 오므려 몸을 작게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-22",
+  "word": "정거장",
+  "ja": "停車場《ていしゃじょう》・駅《えき》",
+  "meaning": "버스나 기차가 서는 곳",
+  "extra": "停車場"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-23",
+  "word": "목욕탕",
+  "ja": "おふろ屋《や》・銭湯《せんとう》",
+  "meaning": "돈을 내고 들어가 목욕하는 곳",
+  "extra": "沐浴湯"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-23",
+  "word": "수첩",
+  "ja": "手帳《てちょう》",
+  "meaning": "가지고 다니며 적는 작은 공책",
+  "extra": "手帖"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-23",
+  "word": "여쭈다",
+  "ja": "おたずねする・うかがう",
+  "meaning": "웃어른께 묻다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-23",
+  "word": "데우다",
+  "ja": "温《あたた》める",
+  "meaning": "찬 것을 따뜻하게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-24",
+  "word": "기사",
+  "ja": "記事《きじ》",
+  "meaning": "신문이나 잡지에서 어떤 사실을 알리는 글",
+  "extra": "記事"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-24",
+  "word": "국악",
+  "ja": "韓国《かんこく》の伝統音楽《でんとうおんがく》",
+  "meaning": "한국에서 옛날부터 이어 온 음악",
+  "extra": "國樂"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-24",
+  "word": "박자",
+  "ja": "拍子《ひょうし》・リズム",
+  "meaning": "음악에서 센 소리와 여린 소리가 되풀이되는 것",
+  "extra": "拍子"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-24",
+  "word": "편집",
+  "ja": "編集《へんしゅう》",
+  "meaning": "글과 사진을 모아 신문이나 책으로 꾸미는 일",
+  "extra": "編輯"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-25",
+  "word": "공평",
+  "ja": "公平《こうへい》",
+  "meaning": "어느 쪽으로도 기울지 않고 고른 것",
+  "extra": "公平"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-25",
+  "word": "찬성",
+  "ja": "賛成《さんせい》",
+  "meaning": "남의 의견에 뜻을 같이하는 것",
+  "extra": "贊成"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-25",
+  "word": "게시판",
+  "ja": "掲示板《けいじばん》",
+  "meaning": "알리는 글을 붙이는 판",
+  "extra": "揭示板"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-25",
+  "word": "캐다",
+  "ja": "ほり出《だ》す",
+  "meaning": "땅속에 묻힌 것을 파내다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-26",
+  "word": "발표",
+  "ja": "発表《はっぴょう》",
+  "meaning": "여러 사람 앞에서 생각이나 알아낸 것을 알리는 일",
+  "extra": "發表"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-26",
+  "word": "무늬",
+  "ja": "もよう",
+  "meaning": "겉에 나타난 여러 가지 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-26",
+  "word": "울퉁불퉁하다",
+  "ja": "でこぼこしている",
+  "meaning": "겉이 고르지 않고 여기저기 튀어나와 있다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-26",
+  "word": "인도",
+  "ja": "歩道《ほどう》",
+  "meaning": "찻길 옆에 사람이 다니게 만든 길",
+  "extra": "人道"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-27",
+  "word": "낫다",
+  "ja": "治《なお》る",
+  "meaning": "병이나 상처가 없어져 몸이 편해지다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-27",
+  "word": "낳다",
+  "ja": "産《う》む",
+  "meaning": "알이나 새끼를 몸 밖으로 내놓다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-27",
+  "word": "금세",
+  "ja": "すぐに",
+  "meaning": "얼마 지나지 않아 바로",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-27",
+  "word": "맞히다",
+  "ja": "当《あ》てる",
+  "meaning": "문제에 옳은 답을 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-28",
+  "word": "감기에 걸리다",
+  "ja": "かぜを引《ひ》く",
+  "meaning": "콧물이나 기침이 나는 병이 들다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-28",
+  "word": "약을 먹다",
+  "ja": "薬《くすり》を飲《の》む",
+  "meaning": "약을 입에 넣어 삼키다. 물약에도 '먹다'를 쓴다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-28",
+  "word": "사진을 찍다",
+  "ja": "写真《しゃしん》をとる",
+  "meaning": "사진기로 모습을 남기다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-28",
+  "word": "꿈을 꾸다",
+  "ja": "ゆめを見《み》る",
+  "meaning": "자는 동안 꿈속에서 어떤 일을 겪다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-29",
+  "word": "소개",
+  "ja": "紹介《しょうかい》",
+  "meaning": "모르는 사람이나 물건을 알게 해 주는 것",
+  "extra": "紹介"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-29",
+  "word": "전시회",
+  "ja": "展示会《てんじかい》",
+  "meaning": "여러 가지를 벌여 놓고 보여 주는 모임",
+  "extra": "展示會"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-29",
+  "word": "멥쌀",
+  "ja": "うるち米《まい》",
+  "meaning": "밥을 지어 먹는 보통 쌀",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-29",
+  "word": "찹쌀",
+  "ja": "もち米《ごめ》",
+  "meaning": "끈기가 많아서 떡을 만들면 길게 늘어나는 쌀",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-30",
+  "word": "자료",
+  "ja": "資料《しりょう》",
+  "meaning": "글을 쓰거나 조사할 때 바탕으로 삼는 것",
+  "extra": "資料"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-30",
+  "word": "도감",
+  "ja": "図鑑《ずかん》",
+  "meaning": "그림이나 사진을 넣어 여러 가지를 풀이한 책",
+  "extra": "圖鑑"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-30",
+  "word": "출처",
+  "ja": "出典《しゅってん》",
+  "meaning": "말이나 글이 나온 곳",
+  "extra": "出處"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-30",
+  "word": "흩어지다",
+  "ja": "ちらばる",
+  "meaning": "모여 있던 것이 여기저기로 떨어지다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-31",
+  "word": "짜임",
+  "ja": "組《く》み立《た》て",
+  "meaning": "글의 처음, 가운데, 끝이 이어진 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-31",
+  "word": "등교반",
+  "ja": "登校班《とうこうはん》",
+  "meaning": "가까이 사는 아이들이 모여 함께 학교에 가는 모둠",
+  "extra": "登校班"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-31",
+  "word": "맡기다",
+  "ja": "まかせる",
+  "meaning": "어떤 일을 책임지고 하게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-31",
+  "word": "모퉁이",
+  "ja": "曲《ま》がり角《かど》",
+  "meaning": "길이 꺾여 돌아가는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-32",
+  "word": "문집",
+  "ja": "文集《ぶんしゅう》",
+  "meaning": "여러 글을 모아 엮은 책",
+  "extra": "文集"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-32",
+  "word": "머리말",
+  "ja": "前書《まえが》き",
+  "meaning": "책 첫머리에서 책을 소개하는 글",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-32",
+  "word": "싣다",
+  "ja": "のせる",
+  "meaning": "글이나 그림을 책이나 신문에 넣다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-32",
+  "word": "차단기",
+  "ja": "遮断機《しゃだんき》",
+  "meaning": "건널목에서 길을 막았다가 여는 장치",
+  "extra": "遮斷機"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-01",
+  "word": "억",
+  "ja": "億《おく》",
+  "meaning": "천만을 열 개 모은 수. 1 뒤에 0이 여덟 개 와요.",
+  "extra": "億"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-01",
+  "word": "조",
+  "ja": "兆《ちょう》",
+  "meaning": "천억을 열 개 모은 수. 1억의 10000배예요.",
+  "extra": "兆"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-01",
+  "word": "자리",
+  "ja": "位《くらい》",
+  "meaning": "숫자가 놓인 곳. 어디에 놓였는지에 따라 크기가 달라져요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-01",
+  "word": "숫자",
+  "ja": "数字《すうじ》",
+  "meaning": "수를 적는 데 쓰는 0부터 9까지의 기호.",
+  "extra": "數字"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-02",
+  "word": "꺾은선그래프",
+  "ja": "折《お》れ線《せん》グラフ",
+  "meaning": "점을 찍고 곧은 선으로 이어서 변화를 보여 주는 그래프.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-02",
+  "word": "가로축",
+  "ja": "横《よこ》のじく",
+  "meaning": "그래프 아래쪽에 옆으로 그은 선. 시간이나 날짜를 적어요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-02",
+  "word": "변화",
+  "ja": "変《か》わり方《かた》",
+  "meaning": "모습이나 크기가 달라지는 것.",
+  "extra": "變化"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-02",
+  "word": "기울기",
+  "ja": "かたむき",
+  "meaning": "선이 비스듬한 정도.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-03",
+  "word": "몫",
+  "ja": "商《しょう》",
+  "meaning": "나눗셈을 해서 나온 답.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-03",
+  "word": "나머지",
+  "ja": "あまり",
+  "meaning": "똑같이 나누고 남은 수. 나누는 수보다 작아야 해요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-03",
+  "word": "세로셈",
+  "ja": "筆算《ひっさん》",
+  "meaning": "자리를 맞추어 세로로 쓰고 하는 계산.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-03",
+  "word": "검산",
+  "ja": "けん算《ざん》",
+  "meaning": "계산이 맞는지 다시 확인하는 계산.",
+  "extra": "檢算"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-04",
+  "word": "각도기",
+  "ja": "分度器《ぶんどき》",
+  "meaning": "각의 크기를 재는 도구.",
+  "extra": "角度器"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-04",
+  "word": "도",
+  "ja": "度《ど》",
+  "meaning": "각의 크기를 나타내는 단위. °라고 써요.",
+  "extra": "度"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-04",
+  "word": "직각",
+  "ja": "直角《ちょっかく》",
+  "meaning": "90도인 각. 색종이의 모퉁이에서 볼 수 있어요.",
+  "extra": "直角"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-04",
+  "word": "반 바퀴",
+  "ja": "半回転《はんかいてん》",
+  "meaning": "돌아서 반대쪽을 보게 되는 크기. 180도예요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-05",
+  "word": "어림하다",
+  "ja": "見当《けんとう》をつける",
+  "meaning": "대강 얼마쯤일지 헤아리다.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-05",
+  "word": "임시 몫",
+  "ja": "かりの商《しょう》",
+  "meaning": "먼저 어림해서 세워 본 몫.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-05",
+  "word": "나누는 수",
+  "ja": "わる数《かず》",
+  "meaning": "140÷28에서 28처럼 뒤에 오는 수.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-05",
+  "word": "나누어지는 수",
+  "ja": "わられる数《かず》",
+  "meaning": "140÷28에서 140처럼 앞에 오는 수.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-06",
+  "word": "수직",
+  "ja": "垂直《すいちょく》",
+  "meaning": "두 직선이 직각으로 만나는 사이.",
+  "extra": "垂直"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-06",
+  "word": "평행",
+  "ja": "平行《へいこう》",
+  "meaning": "두 직선이 아무리 늘여도 만나지 않는 사이.",
+  "extra": "平行"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-06",
+  "word": "직선",
+  "ja": "直線《ちょくせん》",
+  "meaning": "양쪽으로 끝없이 곧게 뻗은 선.",
+  "extra": "直線"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-06",
+  "word": "삼각자",
+  "ja": "三角定規《さんかくじょうぎ》",
+  "meaning": "세모 모양의 자. 직각이 하나 있어요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-07",
+  "word": "마름모",
+  "ja": "ひし形《がた》",
+  "meaning": "네 변의 길이가 모두 같은 사각형.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-07",
+  "word": "평행사변형",
+  "ja": "平行四辺形《へいこうしへんけい》",
+  "meaning": "마주 보는 두 쌍의 변이 평행한 사각형.",
+  "extra": "平行四邊形"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-07",
+  "word": "사다리꼴",
+  "ja": "台形《だいけい》",
+  "meaning": "마주 보는 한 쌍의 변이 평행한 사각형.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-07",
+  "word": "대각선",
+  "ja": "対角線《たいかくせん》",
+  "meaning": "마주 보는 꼭짓점을 이은 선.",
+  "extra": "對角線"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-08",
+  "word": "소수",
+  "ja": "小数《しょうすう》",
+  "meaning": "0.1이나 1.26처럼 1보다 작은 부분까지 점을 찍어 나타낸 수.",
+  "extra": "小數"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-08",
+  "word": "소수점",
+  "ja": "小数点《しょうすうてん》",
+  "meaning": "일의 자리 바로 뒤에 찍는 점.",
+  "extra": "小數點"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-08",
+  "word": "소수 둘째 자리",
+  "ja": "小数第二位《しょうすうだいにい》",
+  "meaning": "0.01이 몇 개인지 나타내는 자리.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-08",
+  "word": "맞추다",
+  "ja": "そろえる",
+  "meaning": "끝이나 자리를 나란히 하다.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-09",
+  "word": "어림수",
+  "ja": "がい数《すう》",
+  "meaning": "정확한 수 대신 대강 얼마쯤인지 나타낸 수.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-09",
+  "word": "반올림",
+  "ja": "四捨五入《ししゃごにゅう》",
+  "meaning": "0부터 4까지는 버리고 5부터 9까지는 올리는 방법.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-09",
+  "word": "이상",
+  "ja": "以上《いじょう》",
+  "meaning": "그 수와 같거나 그보다 큰 것.",
+  "extra": "以上"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-09",
+  "word": "미만",
+  "ja": "未満《みまん》",
+  "meaning": "그 수보다 작은 것. 그 수는 들어가지 않아요.",
+  "extra": "未滿"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-10",
+  "word": "괄호",
+  "ja": "かっこ",
+  "meaning": "먼저 계산할 곳을 묶는 표시. ( )라고 써요.",
+  "extra": "括弧"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-10",
+  "word": "계산의 순서",
+  "ja": "計算《けいさん》の順序《じゅんじょ》",
+  "meaning": "무엇을 먼저 계산할지 정한 차례.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-10",
+  "word": "거스름돈",
+  "ja": "おつり",
+  "meaning": "낸 돈에서 물건값을 빼고 돌려받는 돈.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-10",
+  "word": "규칙",
+  "ja": "きまり",
+  "meaning": "언제나 똑같이 지켜지는 방법.",
+  "extra": "規則"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-11",
+  "word": "넓이",
+  "ja": "面積《めんせき》",
+  "meaning": "평평한 곳의 넓은 정도.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-11",
+  "word": "제곱미터",
+  "ja": "平方《へいほう》メートル",
+  "meaning": "한 변이 1m인 정사각형의 넓이. m²라고 써요.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-11",
+  "word": "공식",
+  "ja": "公式《こうしき》",
+  "meaning": "답을 구하는 방법을 짧게 나타낸 식.",
+  "extra": "公式"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-11",
+  "word": "세로",
+  "ja": "たて",
+  "meaning": "위에서 아래로 뻗은 방향이나 그 길이.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-12",
+  "word": "진분수",
+  "ja": "真分数《しんぶんすう》",
+  "meaning": "분자가 분모보다 작은 분수. 1보다 작아요.",
+  "extra": "眞分數"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-12",
+  "word": "가분수",
+  "ja": "仮分数《かぶんすう》",
+  "meaning": "분자가 분모와 같거나 더 큰 분수.",
+  "extra": "假分數"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-12",
+  "word": "대분수",
+  "ja": "帯分数《たいぶんすう》",
+  "meaning": "1과 1/4처럼 자연수와 진분수를 함께 쓴 분수.",
+  "extra": "帶分數"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-12",
+  "word": "분모",
+  "ja": "分母《ぶんぼ》",
+  "meaning": "전체를 똑같이 몇으로 나누었는지 알려 주는 아래쪽 수.",
+  "extra": "分母"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-13",
+  "word": "배",
+  "ja": "倍《ばい》",
+  "meaning": "같은 크기가 몇 번 들어가는지 나타내는 말.",
+  "extra": "倍"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-13",
+  "word": "날수",
+  "ja": "日数《にっすう》",
+  "meaning": "며칠인지 센 수.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-13",
+  "word": "관계",
+  "ja": "関係《かんけい》",
+  "meaning": "둘이 서로 이어져 있는 모습.",
+  "extra": "關係"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-13",
+  "word": "기준",
+  "ja": "もとにする大《おお》きさ",
+  "meaning": "견줄 때 1로 보는 크기.",
+  "extra": "基準"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-14",
+  "word": "한 사람 몫",
+  "ja": "一人分《ひとりぶん》",
+  "meaning": "똑같이 나눌 때 한 사람이 갖는 양.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-14",
+  "word": "정수",
+  "ja": "整数《せいすう》",
+  "meaning": "0, 1, 2, 3처럼 소수나 분수가 아닌 수.",
+  "extra": "整數"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-14",
+  "word": "나누어떨어지다",
+  "ja": "わり切《き》れる",
+  "meaning": "나머지 없이 딱 나누어지다.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-14",
+  "word": "이어 나누다",
+  "ja": "わり進《すす》む",
+  "meaning": "0을 붙여 가며 계속 나누다.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-15",
+  "word": "직육면체",
+  "ja": "直方体《ちょくほうたい》",
+  "meaning": "직사각형 여섯 개로 둘러싸인 모양. 정사각형이 섞여 있기도 해요.",
+  "extra": "直六面體"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-15",
+  "word": "정육면체",
+  "ja": "立方体《りっぽうたい》",
+  "meaning": "크기가 같은 정사각형 여섯 개로 둘러싸인 모양.",
+  "extra": "正六面體"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-15",
+  "word": "겨냥도",
+  "ja": "見取図《みとりず》",
+  "meaning": "상자 같은 모양의 전체 모습을 알아보기 쉽게 그린 그림.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-15",
+  "word": "전개도",
+  "ja": "展開図《てんかいず》",
+  "meaning": "모서리를 잘라 펼친 모양을 그린 그림.",
+  "extra": "展開圖"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-16",
+  "word": "조사하다",
+  "ja": "調《しら》べる",
+  "meaning": "알고 싶은 것을 묻거나 살펴보다.",
+  "extra": "調査"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-16",
+  "word": "정리하다",
+  "ja": "整理《せいり》する",
+  "meaning": "알아보기 쉽게 나누어 모으다.",
+  "extra": "整理"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-16",
+  "word": "합계",
+  "ja": "合計《ごうけい》",
+  "meaning": "모두 더한 수.",
+  "extra": "合計"
+ },
+ {
+  "subject": "g4-math",
+  "unit": "g4-math-16",
+  "word": "주판",
+  "ja": "そろばん",
+  "meaning": "알을 올리고 내려 계산하는 도구.",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-01",
+  "word": "기온",
+  "ja": "気温《きおん》",
+  "meaning": "공기의 온도",
+  "extra": "氣溫"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-01",
+  "word": "관찰",
+  "ja": "観察《かんさつ》",
+  "meaning": "모습이나 변화를 자세히 살펴보는 일",
+  "extra": "觀察"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-01",
+  "word": "싹",
+  "ja": "芽《め》",
+  "meaning": "씨나 줄기에서 새로 돋아나는 어린잎이나 줄기",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-01",
+  "word": "수세미외",
+  "ja": "ヘチマ",
+  "meaning": "덩굴로 자라며, 익은 열매의 속으로 수세미를 만드는 식물",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-02",
+  "word": "맑음",
+  "ja": "晴《は》れ",
+  "meaning": "구름이 적고 하늘이 갠 날씨",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-02",
+  "word": "흐림",
+  "ja": "くもり",
+  "meaning": "구름이 하늘을 많이 덮은 날씨",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-02",
+  "word": "변화",
+  "ja": "変化《へんか》",
+  "meaning": "모양이나 상태가 달라지는 것",
+  "extra": "變化"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-02",
+  "word": "백엽상",
+  "ja": "百葉箱《ひゃくようばこ》",
+  "meaning": "기온을 바르게 재려고 온도계를 넣어 두는 흰 나무 상자",
+  "extra": "百葉箱"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-03",
+  "word": "전류",
+  "ja": "電流《でんりゅう》",
+  "meaning": "전선을 따라 흐르는 전기",
+  "extra": "電流"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-03",
+  "word": "직렬연결",
+  "ja": "直列《ちょくれつ》つなぎ",
+  "meaning": "건전지의 서로 다른 극을 한 줄로 잇는 방법",
+  "extra": "直列連結"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-03",
+  "word": "병렬연결",
+  "ja": "並列《へいれつ》つなぎ",
+  "meaning": "건전지의 같은 극끼리 나란히 잇는 방법",
+  "extra": "竝列連結"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-03",
+  "word": "검류계",
+  "ja": "検流計《けんりゅうけい》",
+  "meaning": "전류의 방향과 크기를 알아보는 기구",
+  "extra": "檢流計"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-04",
+  "word": "빗물",
+  "ja": "雨水《あまみず》",
+  "meaning": "비가 와서 모이거나 흐르는 물",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-04",
+  "word": "기울기",
+  "ja": "かたむき",
+  "meaning": "한쪽이 높고 다른 쪽이 낮은 정도",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-04",
+  "word": "알갱이",
+  "ja": "つぶ",
+  "meaning": "모래나 흙을 이루는 작은 낱낱",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-04",
+  "word": "스며들다",
+  "ja": "しみこむ",
+  "meaning": "물이 틈으로 조금씩 들어가다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-05",
+  "word": "1등성",
+  "ja": "一等星《いっとうせい》",
+  "meaning": "맨눈으로 보는 별 가운데 가장 밝은 무리에 드는 별",
+  "extra": "一等星"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-05",
+  "word": "별자리",
+  "ja": "星座《せいざ》",
+  "meaning": "별을 이어 동물이나 물건의 모양으로 본 것",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-05",
+  "word": "별자리판",
+  "ja": "星座早見《せいざはやみ》",
+  "meaning": "날짜와 시각을 맞추어 그때 보이는 별을 찾는 판",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-05",
+  "word": "여름의 큰 삼각형",
+  "ja": "夏《なつ》の大三角《だいさんかく》",
+  "meaning": "베가, 데네브, 알타이르를 이은 삼각형",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-06",
+  "word": "뼈",
+  "ja": "骨《ほね》",
+  "meaning": "몸을 떠받치고 지키는 단단한 부분",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-06",
+  "word": "근육",
+  "ja": "筋肉《きんにく》",
+  "meaning": "오그라들고 늘어나며 몸을 움직이는 부드러운 부분",
+  "extra": "筋肉"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-06",
+  "word": "관절",
+  "ja": "関節《かんせつ》",
+  "meaning": "뼈와 뼈가 이어져 굽힐 수 있는 부분",
+  "extra": "關節"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-06",
+  "word": "오그라들다",
+  "ja": "ちぢむ",
+  "meaning": "길이나 크기가 줄어들다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-07",
+  "word": "가두다",
+  "ja": "とじこめる",
+  "meaning": "밖으로 나가지 못하게 막아 두다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-07",
+  "word": "부피",
+  "ja": "体積《たいせき》",
+  "meaning": "물건이 차지하는 자리의 크기",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-07",
+  "word": "주사기",
+  "ja": "注射器《ちゅうしゃき》",
+  "meaning": "통 속의 손잡이를 밀어 공기나 물을 내보내는 기구",
+  "extra": "注射器"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-07",
+  "word": "공기총 장난감",
+  "ja": "空気《くうき》でっぽう",
+  "meaning": "통 속의 공기를 눌러 마개를 날리는 장난감",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-08",
+  "word": "초승달",
+  "ja": "三日月《みかづき》",
+  "meaning": "가느다란 눈썹 모양의 달",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-08",
+  "word": "반달",
+  "ja": "半月《はんげつ》",
+  "meaning": "반쪽만 보이는 달",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-08",
+  "word": "보름달",
+  "ja": "満月《まんげつ》",
+  "meaning": "둥글게 다 보이는 달",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-08",
+  "word": "방위",
+  "ja": "方位《ほうい》",
+  "meaning": "동쪽, 서쪽, 남쪽, 북쪽 같은 방향",
+  "extra": "方位"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-09",
+  "word": "온도",
+  "ja": "温度《おんど》",
+  "meaning": "따뜻하고 차가운 정도를 숫자로 나타낸 것",
+  "extra": "溫度"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-09",
+  "word": "금속",
+  "ja": "金属《きんぞく》",
+  "meaning": "쇠나 구리처럼 반짝이고 전기가 잘 흐르는 것",
+  "extra": "金屬"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-09",
+  "word": "데우다",
+  "ja": "あたためる",
+  "meaning": "온도를 높여 따뜻하게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-09",
+  "word": "식히다",
+  "ja": "冷《ひ》やす",
+  "meaning": "온도를 낮추어 차게 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-10",
+  "word": "열",
+  "ja": "熱《ねつ》",
+  "meaning": "물건의 온도를 높이는 것",
+  "extra": "熱"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-10",
+  "word": "전해지다",
+  "ja": "伝《つた》わる",
+  "meaning": "한곳에서 다른 곳으로 옮아가다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-10",
+  "word": "차례로",
+  "ja": "順《じゅん》に",
+  "meaning": "하나씩 순서를 따라서",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-10",
+  "word": "전체",
+  "ja": "全体《ぜんたい》",
+  "meaning": "어느 것의 모든 부분",
+  "extra": "全體"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-11",
+  "word": "수증기",
+  "ja": "水蒸気《すいじょうき》",
+  "meaning": "물이 눈에 보이지 않는 기체로 바뀐 것",
+  "extra": "水蒸氣"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-11",
+  "word": "끓음",
+  "ja": "ふっとう",
+  "meaning": "물이 뜨거워져 속에서부터 거품이 올라오는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-11",
+  "word": "증발",
+  "ja": "蒸発《じょうはつ》",
+  "meaning": "물이 겉에서 수증기로 바뀌어 공기 속으로 들어가는 것",
+  "extra": "蒸發"
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-11",
+  "word": "김",
+  "ja": "湯気《ゆげ》",
+  "meaning": "수증기가 식어 작은 물방울이 되어 하얗게 보이는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-12",
+  "word": "겨울눈",
+  "ja": "冬芽《ふゆめ》",
+  "meaning": "나뭇가지에 붙어 겨울을 나고 봄에 잎이나 꽃이 되는 눈",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-12",
+  "word": "겨울나기",
+  "ja": "冬《ふゆ》ごし",
+  "meaning": "동물이나 식물이 추운 겨울을 지내는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-12",
+  "word": "겨울잠",
+  "ja": "冬眠《とうみん》",
+  "meaning": "동물이 추운 동안 땅속 같은 곳에서 움직이지 않고 지내는 것",
+  "extra": ""
+ },
+ {
+  "subject": "g4-science",
+  "unit": "g4-science-12",
+  "word": "말라 죽다",
+  "ja": "かれる",
+  "meaning": "풀이나 나무가 물기를 잃고 죽다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-01",
+  "word": "도도부현",
+  "ja": "都道府県《とどうふけん》",
+  "meaning": "일본을 47개로 나눈 큰 고장",
+  "extra": "都道府縣"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-01",
+  "word": "지방",
+  "ja": "地方《ちほう》",
+  "meaning": "가까운 현 여러 개를 묶은 넓은 땅",
+  "extra": "地方"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-01",
+  "word": "지도책",
+  "ja": "地図帳《ちずちょう》",
+  "meaning": "여러 지도를 모아 엮은 책",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-01",
+  "word": "현청 소재지",
+  "ja": "県庁所在地《けんちょうしょざいち》",
+  "meaning": "현의 일을 맡아보는 현청이 있는 도시",
+  "extra": "縣廳所在地"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-02",
+  "word": "지형",
+  "ja": "地形《ちけい》",
+  "meaning": "산, 평야, 강처럼 땅이 생긴 모양",
+  "extra": "地形"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-02",
+  "word": "평야",
+  "ja": "平野《へいや》",
+  "meaning": "넓고 평평한 땅",
+  "extra": "平野"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-02",
+  "word": "산업",
+  "ja": "産業《さんぎょう》",
+  "meaning": "농사, 고기잡이, 물건 만들기처럼 사람들이 먹고살려고 하는 일",
+  "extra": "産業"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-02",
+  "word": "토지 이용",
+  "ja": "土地利用《とちりよう》",
+  "meaning": "땅을 논, 밭, 집, 공장 따위로 쓰는 것",
+  "extra": "土地利用"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-03",
+  "word": "댐",
+  "ja": "ダム",
+  "meaning": "강을 막아 물을 모아 두고 흘려보내는 양을 맞추는 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-03",
+  "word": "정수장",
+  "ja": "浄水場《じょうすいじょう》",
+  "meaning": "강물을 마실 수 있는 물로 깨끗하게 만드는 곳",
+  "extra": "淨水場"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-03",
+  "word": "수도관",
+  "ja": "水道管《すいどうかん》",
+  "meaning": "깨끗한 물이 지나가는 관",
+  "extra": "水道管"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-03",
+  "word": "하수 처리장",
+  "ja": "下水処理場《げすいしょりじょう》",
+  "meaning": "쓰고 버린 물을 깨끗하게 하는 곳",
+  "extra": "下水處理場"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-04",
+  "word": "분리배출",
+  "ja": "分別《ぶんべつ》",
+  "meaning": "쓰레기를 종류대로 나누어 내놓는 것",
+  "extra": "分離排出"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-04",
+  "word": "청소 공장",
+  "ja": "清掃工場《せいそうこうじょう》",
+  "meaning": "모은 쓰레기를 태우는 곳",
+  "extra": "淸掃工場"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-04",
+  "word": "자원",
+  "ja": "資源《しげん》",
+  "meaning": "물건을 만드는 데 쓰이는 재료",
+  "extra": "資源"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-04",
+  "word": "매립지",
+  "ja": "うめ立《た》て地《ち》",
+  "meaning": "쓰레기나 재를 묻는 땅",
+  "extra": "埋立地"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-05",
+  "word": "발전소",
+  "ja": "発電所《はつでんしょ》",
+  "meaning": "전기를 만드는 곳",
+  "extra": "發電所"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-05",
+  "word": "송전선",
+  "ja": "送電線《そうでんせん》",
+  "meaning": "발전소의 전기를 멀리 보내는 굵은 전선",
+  "extra": "送電線"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-05",
+  "word": "변전소",
+  "ja": "変電所《へんでんしょ》",
+  "meaning": "송전선으로 온 전기의 세기를 바꾸는 곳",
+  "extra": "變電所"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-05",
+  "word": "천연가스",
+  "ja": "天然《てんねん》ガス",
+  "meaning": "땅속에서 나는, 불에 타는 기체",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-06",
+  "word": "자연재해",
+  "ja": "自然災害《しぜんさいがい》",
+  "meaning": "지진, 태풍, 큰비처럼 자연 때문에 생기는 피해",
+  "extra": "自然災害"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-06",
+  "word": "대피",
+  "ja": "避難《ひなん》",
+  "meaning": "위험을 피해 안전한 곳으로 가는 것",
+  "extra": "待避"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-06",
+  "word": "해저드맵",
+  "ja": "ハザードマップ",
+  "meaning": "재해 때 위험한 곳과 대피할 곳을 나타낸 지도",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-06",
+  "word": "협력",
+  "ja": "協力《きょうりょく》",
+  "meaning": "힘을 모아 서로 돕는 것",
+  "extra": "協力"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-07",
+  "word": "문화재",
+  "ja": "文化財《ぶんかざい》",
+  "meaning": "오래전부터 전해 와서 소중히 지키는 건물, 물건, 예술",
+  "extra": "文化財"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-07",
+  "word": "연중행사",
+  "ja": "年中行事《ねんちゅうぎょうじ》",
+  "meaning": "해마다 같은 때에 하는 행사",
+  "extra": "年中行事"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-07",
+  "word": "보존회",
+  "ja": "保存会《ほぞんかい》",
+  "meaning": "옛것이 사라지지 않게 지키고 이어 가는 모임",
+  "extra": "保存會"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-07",
+  "word": "풍작",
+  "ja": "豊作《ほうさく》",
+  "meaning": "곡식이 잘 자라 많이 거두는 일",
+  "extra": "豐作"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-08",
+  "word": "용수로",
+  "ja": "用水路《ようすいろ》",
+  "meaning": "논밭에 쓸 물을 끌어오는 물길",
+  "extra": "用水路"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-08",
+  "word": "대지",
+  "ja": "台地《だいち》",
+  "meaning": "둘레보다 높고 위가 평평한 땅",
+  "extra": "臺地"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-08",
+  "word": "돌다리",
+  "ja": "石橋《いしばし》",
+  "meaning": "돌을 쌓아 만든 다리",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-08",
+  "word": "노력",
+  "ja": "努力《どりょく》",
+  "meaning": "어떤 일을 이루려고 힘을 다하는 것",
+  "extra": "努力"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-09",
+  "word": "특색",
+  "ja": "特色《とくしょく》",
+  "meaning": "다른 곳과 달라서 눈에 띄는 점",
+  "extra": "特色"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-09",
+  "word": "도자기",
+  "ja": "焼《や》き物《もの》",
+  "meaning": "흙을 빚어 높은 열로 구운 그릇이나 물건",
+  "extra": "陶瓷器"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-09",
+  "word": "장인",
+  "ja": "職人《しょくにん》",
+  "meaning": "익힌 솜씨로 물건을 만드는 일을 하는 사람",
+  "extra": "匠人"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-09",
+  "word": "전통",
+  "ja": "伝統《でんとう》",
+  "meaning": "옛날부터 이어 내려온 솜씨나 생활 방식",
+  "extra": "傳統"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-10",
+  "word": "국제 교류",
+  "ja": "国際交流《こくさいこうりゅう》",
+  "meaning": "다른 나라 사람들과 서로 오가며 문화를 나누는 일",
+  "extra": "國際交流"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-10",
+  "word": "자매도시",
+  "ja": "姉妹都市《しまいとし》",
+  "meaning": "서로 친하게 지내기로 약속한 두 나라의 도시",
+  "extra": "姊妹都市"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-10",
+  "word": "쉬운 일본어",
+  "ja": "やさしい日本語《にほんご》",
+  "meaning": "짧고 쉬운 말로 고쳐 누구나 알아듣게 한 일본어",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-10",
+  "word": "국기",
+  "ja": "国旗《こっき》",
+  "meaning": "한 나라를 나타내는 깃발",
+  "extra": "國旗"
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-01",
+  "word": "good morning",
+  "ja": "おはよう",
+  "meaning": "아침에 하는 인사",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-01",
+  "word": "good afternoon",
+  "ja": "こんにちは",
+  "meaning": "오후에 하는 인사",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-01",
+  "word": "everyone",
+  "ja": "みなさん",
+  "meaning": "여러분, 모두",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-01",
+  "word": "see you",
+  "ja": "またね",
+  "meaning": "또 만나",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-02",
+  "word": "let's",
+  "ja": "いっしょにしよう",
+  "meaning": "우리 같이 하자",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-02",
+  "word": "cards",
+  "ja": "トランプ",
+  "meaning": "놀이에 쓰는 카드",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-02",
+  "word": "outside",
+  "ja": "外《そと》で",
+  "meaning": "밖에서, 밖으로",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-02",
+  "word": "now",
+  "ja": "今《いま》",
+  "meaning": "지금",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-03",
+  "word": "Monday",
+  "ja": "月曜日《げつようび》",
+  "meaning": "월요일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-03",
+  "word": "Wednesday",
+  "ja": "水曜日《すいようび》",
+  "meaning": "수요일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-03",
+  "word": "Saturday",
+  "ja": "土曜日《どようび》",
+  "meaning": "토요일",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-03",
+  "word": "today",
+  "ja": "今日《きょう》",
+  "meaning": "오늘",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-04",
+  "word": "time",
+  "ja": "時間《じかん》",
+  "meaning": "시각, 시간",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-04",
+  "word": "snack",
+  "ja": "おやつ",
+  "meaning": "간식",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-04",
+  "word": "dinner",
+  "ja": "夕食《ゆうしょく》",
+  "meaning": "저녁밥",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-04",
+  "word": "p.m.",
+  "ja": "午後《ごご》",
+  "meaning": "낮 12시부터 밤 12시까지",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-05",
+  "word": "have",
+  "ja": "持《も》っている",
+  "meaning": "가지고 있다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-05",
+  "word": "ruler",
+  "ja": "じょうぎ",
+  "meaning": "자",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-05",
+  "word": "magnet",
+  "ja": "じしゃく",
+  "meaning": "자석",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-05",
+  "word": "for you",
+  "ja": "あなたに",
+  "meaning": "너에게 주는",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-06",
+  "word": "letter",
+  "ja": "文字《もじ》",
+  "meaning": "글자",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-06",
+  "word": "open",
+  "ja": "開《あ》いている",
+  "meaning": "열려 있는",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-06",
+  "word": "bus stop",
+  "ja": "バス停《てい》",
+  "meaning": "버스 정류장",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-06",
+  "word": "bed",
+  "ja": "ベッド",
+  "meaning": "침대",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-07",
+  "word": "want",
+  "ja": "ほしい",
+  "meaning": "원하다, 갖고 싶다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-07",
+  "word": "carrot",
+  "ja": "にんじん",
+  "meaning": "당근",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-07",
+  "word": "how many",
+  "ja": "いくつ",
+  "meaning": "몇 개",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-07",
+  "word": "here you are",
+  "ja": "はい、どうぞ",
+  "meaning": "자, 여기 있어요",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-08",
+  "word": "favorite",
+  "ja": "お気《き》に入《い》りの",
+  "meaning": "가장 좋아하는",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-08",
+  "word": "place",
+  "ja": "場所《ばしょ》",
+  "meaning": "장소, 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-08",
+  "word": "library",
+  "ja": "図書室《としょしつ》",
+  "meaning": "도서실",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-08",
+  "word": "straight",
+  "ja": "まっすぐ",
+  "meaning": "똑바로",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-09",
+  "word": "wake up",
+  "ja": "起《お》きる",
+  "meaning": "잠에서 깨다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-09",
+  "word": "breakfast",
+  "ja": "朝食《ちょうしょく》",
+  "meaning": "아침밥",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-09",
+  "word": "go to bed",
+  "ja": "ねる",
+  "meaning": "잠자리에 들다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-09",
+  "word": "sleep",
+  "ja": "ねむる",
+  "meaning": "잠을 자다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-10",
+  "word": "snail",
+  "ja": "かたつむり",
+  "meaning": "달팽이",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-10",
+  "word": "bird",
+  "ja": "鳥《とり》",
+  "meaning": "새",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-10",
+  "word": "apple",
+  "ja": "りんご",
+  "meaning": "사과",
+  "extra": ""
+ },
+ {
+  "subject": "g4-english",
+  "unit": "g4-english-10",
+  "word": "star",
+  "ja": "星《ほし》",
+  "meaning": "별",
+  "extra": ""
  }
 ]
