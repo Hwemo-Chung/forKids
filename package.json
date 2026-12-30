@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "한·일 이중언어 6과목 학습지 (웹 + A4 PDF)",
+  "description": "한·일 이중언어 초등 학습지 (웹 + A4 PDF)",
   "scripts": {
     "data": "node scripts/build-data.mjs",
     "validate": "node scripts/build-data.mjs --check",

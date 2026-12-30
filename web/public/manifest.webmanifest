@@ -1,7 +1,7 @@
 {
   "name": "두 나라 배움터",
   "short_name": "배움터",
-  "description": "한국어와 일본어로 배우는 초등 3학년 여섯 과목 학습지",
+  "description": "한국어와 일본어로 배우는 초등 학습지",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

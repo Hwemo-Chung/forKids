@@ -25,6 +25,8 @@ export function ja(text) {
 export const reading = (text) => text.replace(RUBY, '$2');
 export const kanjiOf = (texts) => [...new Set(texts.join('').replace(/《[^》]*》/g, '').match(/\p{Script=Han}/gu) ?? [])];
 
+export const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+
 let hide = 0;
 export function notify(message) {
   const box = document.getElementById('notice');

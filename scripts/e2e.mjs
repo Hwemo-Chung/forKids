@@ -3,9 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, loadUnits, loadHangul, loadStrokes } from './lib.mjs';
+import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, strokesOf } from './lib.mjs';
 import { accepts, answerKey, dictationKey, align, hint, sentences, soundKey } from '../web/src/text.js';
-import { jamoParts, numberBox, numbersAt } from '../web/src/strokes.js';
+import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
+import { judge, lookalikes } from '../web/src/hand.js';
+import { misreadings } from '../web/src/kana.js';
+import { readQuestion, fillQuestion } from '../web/src/ask.js';
+import { books } from '../web/src/books.js';
+import { SUBJECTS } from './lib.mjs';
+import { untaught } from './letters.mjs';
 
 assert.notEqual(answerKey('27'), answerKey('2.7'), '소수점을 지우면 안 됨');
 assert.equal(answerKey(' 2.7. '), '2.7');
@@ -25,6 +31,9 @@ assert.deepEqual(hints('밥을 먹어요.', '바을 먹어요.'), ["'바' 자에
 assert.deepEqual(hints('밥을 먹어요.', '밥을먹어요.'), ['∨ 자리는 띄어 써요.']);
 assert.deepEqual(hints('개가 와요.', '게가 와요.'), ["'게' 자의 모음을 다시 보세요."]);
 assert.equal(soundKey('개'), soundKey('게'));
+assert.deepEqual(untaught('누나는 가요.', 1), ['는', '가', '요'], '1주에 배우지 않은 글자');
+assert.deepEqual([untaught('과자', 11), untaught('과자', 12)], [['과'], []], '겹모음은 12주부터');
+assert.deepEqual([untaught('앉아 읽어요', 13), untaught('앉아 읽어요', 14)], [['앉', '읽'], []], '겹받침은 14주부터');
 const STROKES = { ㄱ: 1, ㄴ: 1, ㄷ: 2, ㄹ: 3, ㅁ: 3, ㅂ: 4, ㅅ: 2, ㅇ: 1, ㅈ: 3, ㅊ: 4, ㅋ: 2, ㅌ: 3, ㅍ: 4, ㅎ: 3, ㄲ: 2, ㄸ: 4, ㅃ: 8, ㅆ: 4, ㅉ: 6,
   ㄳ: 3, ㄵ: 4, ㄶ: 4, ㄺ: 4, ㄻ: 6, ㄼ: 7, ㄽ: 5, ㄾ: 6, ㄿ: 7, ㅀ: 6, ㅄ: 6, ㅏ: 2, ㅑ: 3, ㅓ: 2, ㅕ: 3, ㅗ: 2, ㅛ: 3, ㅜ: 2, ㅠ: 3, ㅡ: 1, ㅣ: 1,
   ㅐ: 3, ㅔ: 3, ㅒ: 4, ㅖ: 4, ㅘ: 4, ㅝ: 4, ㅚ: 3, ㅟ: 3, ㅢ: 2, ㅙ: 5, ㅞ: 5 };
@@ -32,6 +41,37 @@ for (const [j, n] of Object.entries(STROKES)) {
   const paths = jamoParts(j);
   assert.equal(paths.length, n, `${j} 획수`);
 }
+for (const [word, wrong] of [['がっこう', ['がこう', 'がっこ', 'かっこう']], ['おばあさん', ['おばさん']], ['びょういん', ['びよういん']], ['せんせい', ['せんせ']], ['きて', ['きって']]]) {
+  for (const w of wrong) assert.ok(misreadings(word).includes(w), `${word}의 틀린 읽기 ${w}`);
+  assert.ok(!misreadings(word).includes(word));
+}
+const kanaStrokes = strokesOf(new Set(loadKana().flatMap((l) => l.letters)));
+const kanjiStrokes = strokesOf(new Set(loadKanji().flatMap((g) => g.steps.flatMap((s) => s.kanji.map((k) => k.c)))));
+const drawn = (paths) => paths.map(pointsOn);
+const look = (c, strokes, ink) => judge(c, ink, strokes?.[c] ?? syllablePaths(c), lookalikes(c, strokes));
+for (const [strokes, chars] of [[kanaStrokes, Object.keys(kanaStrokes)], [kanjiStrokes, Object.keys(kanjiStrokes)], [undefined, [...'가나다라마바사아자차카타파하강닭읽의왜귀뷁ㄱㅏㅎ']]]) {
+  const failed = chars.filter((c) => { const r = look(c, strokes, drawn(strokes?.[c] ?? syllablePaths(c))); return !r.ok || r.stars !== 3; });
+  assert.deepEqual(failed, [], '본보기대로 쓴 글자는 별 셋');
+}
+const small = syllablePaths('강').map((d) => pointsOn(d).map(([x, y]) => [30 + x / 2, 30 + y / 2]));
+assert.match(look('강', undefined, small).notes.join(), /작아요/);
+assert.match(look('나', undefined, drawn(syllablePaths('가'))).notes.join(), /'가'처럼 보여요/);
+assert.match(look('人', kanjiStrokes, drawn(kanjiStrokes['入'])).notes.join(), /'入'처럼 보여요/);
+for (const [want, got] of ['차자', '손송', '울굴', '말맡', '지시', '책잭', '꽃꽂', '중준']) assert.ok(!look(want, undefined, drawn(syllablePaths(got))).ok, `${want}를 ${got}로 쓰면 틀림`);
+for (const [want, got] of ['末未', '土士', '人入', '七十'].filter((p) => [...p].every((c) => kanjiStrokes[c]))) assert.ok(!look(want, kanjiStrokes, drawn(kanjiStrokes[got])).ok, `${want}를 ${got}로 쓰면 틀림`);
+const ja2 = drawn(syllablePaths('자'));
+assert.ok(look('자', undefined, [[...ja2[0], ja2[1].at(-1)], ...ja2.slice(2)]).ok, 'ㅈ의 가로획과 삐침은 이어 써도 됨');
+const ring = drawn(jamoParts('ㅇ'))[0].slice(0, -1);
+for (const part of [0.25, 0.5, 0.75]) { const k = Math.round(ring.length * part); assert.ok(look('ㅇ', undefined, [[...ring.slice(k), ...ring.slice(0, k), ring[k]]]).ok, 'ㅇ은 어디서 시작해도 모양으로 봄'); }
+assert.ok(look('や', kanaStrokes, drawn(kanaStrokes['や'])).ok && !look('ゃ', kanaStrokes, drawn(kanaStrokes['や'])).ok, '작은 ゃ를 크게 쓰면 틀림');
+for (const { steps } of loadKanji()) {
+  const pool = steps.flatMap((s) => s.kanji);
+  for (const k of pool) for (let i = 0; i < 4; i++) for (const q of [readQuestion(k, pool), fillQuestion(k, pool)]) assert.ok(new Set(q.options).size === 4 && q.options.includes(q.answer), `${k.c} 보기: ${q.options}`);
+  for (const k of pool.filter((p) => '三四六八'.includes(p.c))) for (let i = 0; i < 20; i++) assert.ok(!readQuestion(k, pool).options.some((o) => ['みつ', 'よつ', 'むつ', 'やつ'].includes(o)), '맞는 다른 읽기를 틀린 보기로 내지 않음');
+}
+assert.match(look('川', kanjiStrokes, drawn(kanjiStrokes['川']).map((s) => [...s].reverse())).notes.join(), /반대쪽/);
+assert.match(look('二', kanjiStrokes, drawn(kanjiStrokes['二']).reverse()).notes.join(), /차례/);
+assert.match(look('三', kanjiStrokes, drawn(kanjiStrokes['三']).slice(1)).notes.join(), /3획/);
 const covered = (paths, size) => numbersAt(paths, size).some(([x, y], i, all) => all.slice(0, i).some(([a, b], k) => {
   const [[w, tall], [w2, tall2]] = [numberBox(i, size), numberBox(k, size)];
   return Math.abs(x - a) < (w + w2) / 2 && Math.abs(y - b) < (tall + tall2) / 2;
@@ -44,44 +84,44 @@ const server = await preview({ configFile: false, root: `${ROOT}/web`, build: { 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 820, height: 1180 } });
 const page = await context.newPage();
-// 이 환경에는 음성이 없어서 말하기 요청을 기록하는 가짜 음성을 씁니다.
-await page.addInitScript(() => {
-  const voices = ['ko-KR', 'ja-JP', 'en-US'].map((lang) => ({ lang }));
-  window.said = [];
-  window.held = [];
-  const synth = {
-    getVoices: () => (sessionStorage.mute ? voices.slice(1) : voices),
-    speak: (u) => { window.said.push([u.lang, u.text]); if (sessionStorage.hold) window.held.push(u); else setTimeout(() => { u.onstart(); u.onend(); }, 5); },
-    cancel: () => window.held.splice(0).forEach((u) => u.onerror({ error: 'interrupted' })),
-  };
-  Object.defineProperty(window, 'speechSynthesis', { value: synth });
-});
 const problems = [];
-page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
-page.on('pageerror', (e) => problems.push(e.message));
-page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+async function prepare(tab) {
+  // 이 환경에는 음성이 없어서 말하기 요청을 기록하는 가짜 음성을 씁니다.
+  await tab.addInitScript(() => {
+    const voices = ['ko-KR', 'ja-JP', 'en-US'].map((lang) => ({ lang }));
+    window.said = [];
+    window.held = [];
+    const synth = {
+      getVoices: () => (sessionStorage.mute ? voices.slice(1) : voices),
+      speak: (u) => { window.said.push([u.lang, u.text]); if (sessionStorage.hold) window.held.push(u); else setTimeout(() => { u.onstart(); u.onend(); }, 5); },
+      cancel: () => window.held.splice(0).forEach((u) => u.onerror({ error: 'interrupted' })),
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: synth });
+  });
+  tab.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  tab.on('pageerror', (e) => problems.push(e.message));
+  tab.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+}
+await prepare(page);
 const base = 'http://localhost:4317/';
 const open = async (tab, hash) => { await tab.goto(`${base}#${hash}`); await tab.waitForSelector(`#app[data-route="#${hash}"]`); };
 const go = (hash) => open(page, hash);
-const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+const overflow = (tab = page) => tab.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 const units = loadUnits();
 try {
-  for (const width of [375, 820, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const u of units) {
-      await go(`/u/${u.id}/read`);
-      assert.ok((await overflow()) <= 0, `가로 넘침: ${u.id} ${width}px`);
+  await Promise.all([375, 820, 1280].map(async (width) => {
+    const wide = await browser.newContext({ viewport: { width, height: 900 } });
+    const tab = await wide.newPage();
+    await prepare(tab);
+    const screens = [...units.map((u) => `/u/${u.id}/read`), ...['words', 'ask', 'write', 'dict', 'quiz', 'kanji'].map((name) => `/u/math-01/${name}`),
+      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/today', '/review', '/parent'];
+    for (const hash of screens) {
+      await open(tab, hash);
+      assert.ok((await overflow(tab)) <= 0, `가로 넘침: ${hash} ${width}px`);
     }
-    for (const tab of ['words', 'ask', 'write', 'dict', 'quiz', 'kanji']) {
-      await go(`/u/math-01/${tab}`);
-      assert.ok((await overflow()) <= 0, `가로 넘침: ${tab} ${width}px`);
-    }
-    for (const hash of ['/', '/s/korean', '/hangul', '/hangul/h08', '/review', '/parent']) {
-      await go(hash);
-      assert.ok((await overflow()) <= 0, `가로 넘침: ${hash} ${width}px`);
-    }
-  }
+    await wide.close();
+  }));
 
   await page.setViewportSize({ width: 375, height: 800 });
   await go('/');
@@ -276,11 +316,141 @@ try {
   assert.match(await page.locator('#notice').textContent(), /저장하지 못했어요/, '저장 실패 알림');
   await page.reload();
 
+  const grades = [...new Set(SUBJECTS.filter((s) => units.some((u) => u.subject === s.id)).map((s) => s.grade))];
+  const draw = async (paths, back = false) => {
+    const pad = page.locator('.practice .pad');
+    await pad.scrollIntoViewIfNeeded();
+    const box = await pad.boundingBox();
+    const at = ([x, y]) => [box.x + (x / 109) * box.width, box.y + (y / 109) * box.height];
+    for (const d of paths) {
+      const line = back ? pointsOn(d).reverse() : pointsOn(d);
+      await page.mouse.move(...at(line[0]));
+      await page.mouse.down();
+      for (const p of line) await page.mouse.move(...at(p));
+      await page.mouse.up();
+    }
+    await page.getByRole('button', { name: '확인', exact: true }).click();
+    return page.locator('.practice .feedback').textContent();
+  };
+  const memo = () => page.evaluate(() => JSON.parse(localStorage['kids-bilingual-workbook']).memo);
+  await go('/kanji/g1-01');
+  await page.evaluate(() => { window.said.length = 0; });
+  await page.locator('.jp .say').first().click();
+  await page.waitForFunction(() => window.said.length > 0);
+  assert.ok(await page.evaluate(() => window.said.every(([lang, text]) => lang === 'ja-JP' && !text.includes(' '))), '띄어 쓴 일본어를 이어서 읽음');
+  assert.match(await draw(kanjiStrokes['一']), /★★★/, '따라 쓰기');
+  await page.getByRole('button', { name: '다음: 보고 쓰기' }).click();
+  assert.match(await draw(kanjiStrokes['一'], true), /반대쪽/, '거꾸로 그은 획');
+  await page.getByRole('button', { name: '3 가리고 쓰기' }).click();
+  assert.equal(await page.locator('.practice .strokes').count(), 0, '가리고 쓸 때는 본보기를 보여 주지 않음');
+  const answers = await page.locator('#app').evaluate((app) => [...app.querySelectorAll('*')].filter((el) => el.children.length === 0 && el.textContent.includes('一') && getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).color !== 'rgba(0, 0, 0, 0)').map((el) => el.outerHTML));
+  assert.deepEqual(answers, [], '가리고 쓸 때 화면에 답이 보이지 않음');
+  await draw(kanjiStrokes['一']);
+  assert.equal((await memo())['w:一'][0], 1, '가리고 쓴 결과를 기억함');
+  await page.getByRole('button', { name: '읽기 문제 10개 풀기' }).click();
+  for (let i = 0; i < 10; i++) {
+    const options = await page.locator('.drill .choice').allTextContents();
+    assert.equal(new Set(options).size, 4, `보기 4개가 서로 다름: ${options}`);
+    await page.locator('.drill .choice').first().click();
+    assert.equal(await page.locator('.drill .choice.right').count(), 1, '정답 표시');
+    await page.locator('.drill > .btn').click();
+  }
+  assert.match(await page.locator('.drill .score').textContent(), /10개 중/);
+  assert.equal(Object.keys(await memo()).filter((k) => k.startsWith('r:')).length, 10, '읽기 열 글자를 기록함');
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage['kids-bilingual-workbook']);
+    localStorage['kids-bilingual-workbook'] = JSON.stringify({ ...saved, memo: { 'r:一': [0, 0], 'w:あ': [2, 0], 'w:강': [0, 0], 'r:二': [1, 99999] } });
+  });
+  await page.reload();
+  await go('/today');
+  assert.match(await page.locator('.sub').textContent(), /읽기 1개, 쓰기 2개/, '볼 날이 된 글자만 나옴');
+  await page.locator('.drill .choice').first().click();
+  await page.locator('.drill > .btn').click();
+  await page.getByRole('button', { name: '이어서 쓰기' }).click();
+  assert.match(await draw(kanaStrokes['あ']), /잘 썼어요/, '가나 가리고 쓰기');
+  assert.equal((await memo())['w:あ'][0], 3, '맞힐수록 뒤로 미룸');
+  await page.getByRole('button', { name: '다음 글자' }).click();
+  assert.match(await draw(syllablePaths('가')), /처럼 보여요|획으로|달라요/, '한글 틀리게 쓰기');
+  await page.getByRole('button', { name: '다음 글자' }).click();
+  assert.match(await page.locator('.score').textContent(), /마쳤어요/);
+  assert.equal((await memo())['w:강'][0], 0, '틀린 글자는 오늘 다시');
+
+  const asked = units.find((u) => u.quiz.some((q) => q.type !== 'choice'));
+  const spot = asked.quiz.findIndex((q) => q.type !== 'choice');
+  await go(`/u/${asked.id}/quiz`);
+  const card = page.locator('#app section .card').nth(spot);
+  await card.locator('input').fill('다른 말');
+  await card.getByRole('button', { name: '확인', exact: true }).click();
+  assert.ok((await page.evaluate(() => Object.keys(JSON.parse(localStorage['kids-bilingual-workbook']).wrong))).includes(`${asked.id}:${spot}`));
+  await card.getByRole('button', { name: '보호자: 이 답도 맞아요' }).click();
+  assert.ok(!(await page.evaluate(() => Object.keys(JSON.parse(localStorage['kids-bilingual-workbook']).wrong))).includes(`${asked.id}:${spot}`), '보호자가 맞다고 바꾸면 오답에서 빠짐');
+
+  await go('/u/korean-01/dict');
+  await page.getByText('손으로 쓰고 글씨 확인하기').first().click();
+  await page.getByRole('button', { name: '글씨 확인' }).first().click();
+  const byHand = page.locator('details[open]').first();
+  assert.match(await byHand.textContent(), /먼저 칸에 써 보세요/, '빈칸을 칭찬하지 않음');
+  const sentence = units.find((u) => u.id === 'korean-01').dict[0];
+  const writeLine = async (text) => {
+    await byHand.getByRole('button', { name: '모두 지우기' }).click();
+    const canvas = byHand.locator('.pad');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    const across = await canvas.evaluate((el) => el.width / 120);
+    const cell = box.width / across;
+    for (const [i, c] of [...text].entries()) {
+      for (const d of syllablePaths(c) ?? []) {
+        const line = pointsOn(d).map(([x, y]) => [box.x + ((i % across) + x / 109) * cell, box.y + (Math.floor(i / across) + y / 109) * cell]);
+        await page.mouse.move(...line[0]);
+        await page.mouse.down();
+        for (const p of line) await page.mouse.move(...p);
+        await page.mouse.up();
+      }
+    }
+    await byHand.getByRole('button', { name: '글씨 확인' }).click();
+    return byHand.textContent();
+  };
+  const cells = [...sentence].filter((c) => /[가-힣 ]/.test(c)).length;
+  assert.ok((await writeLine(sentence)).includes(`${cells}칸 중 ${cells}칸을 바르게`), '문장을 바르게 씀');
+  const noSpace = await writeLine(sentence.replace(' ', ''));
+  assert.ok(noSpace.includes(`${cells}칸 중 ${cells - 1}칸을 바르게`) && noSpace.includes('앞에서 한 칸을 띄어 써요'), `띄어쓰기만 틀림: ${noSpace}`);
+  if (units.some((u) => u.subject === 'g1-korean')) {
+    await go('/check/g1-korean');
+    for (let i = 0; i < 10; i++) {
+      if (await page.locator('.choice').count()) await page.locator('.choice').first().click();
+      else { await page.locator('.answers input').fill('모름'); await page.getByRole('button', { name: '확인', exact: true }).click(); }
+      await page.getByRole('button', { name: i < 9 ? '다음' : '결과 보기', exact: true }).click();
+    }
+    assert.match(await page.locator('#app').textContent(), /지난 확인: 10문제 중/, '복습 시작 주 안내');
+    await page.getByRole('link', { name: '다시 확인하기' }).click();
+    await page.getByText('1 / 10').waitFor();
+  }
+
+  await go('/');
+  assert.equal(await page.locator('.subject').first().getAttribute('href'), '#/s/korean', '처음에는 지금까지 쓰던 3학년');
+  for (const grade of grades.length > 1 ? grades : []) {
+    await page.getByRole('button', { name: new RegExp(`^${grade}학년`) }).click();
+    await page.waitForSelector(`.grades button:has-text("${grade}학년")[aria-pressed=true]`);
+    const expected = SUBJECTS.filter((s) => s.grade === grade && units.some((u) => u.subject === s.id)).map((s) => `#/s/${s.id}`);
+    assert.deepEqual(await page.locator('.subject').evaluateAll((list) => list.map((a) => a.getAttribute('href'))), expected, `${grade}학년 과목`);
+  }
+  if (grades.includes(1)) {
+    await page.getByRole('button', { name: /^1학년/ }).click();
+    await page.waitForSelector('.subject[href="#/s/g1-korean"]');
+    await page.reload();
+    await page.waitForSelector('.subject');
+    assert.equal(await page.locator('.subject').first().getAttribute('href'), '#/s/g1-korean', '고른 학년을 기억함');
+    await go('/u/g1-korean-01/quiz');
+    const first = units.find((u) => u.id === 'g1-korean-01');
+    assert.equal(await page.locator('.choice').count(), first.quiz.filter((q) => q.type === 'choice').length * 3, '1학년은 보기 3개');
+  }
+
   await go('/parent');
   const links = await page.locator('a[href^="pdf/"]').evaluateAll((list) => list.map((a) => a.getAttribute('href')));
-  for (const week of new Set(units.map((u) => u.week))) {
-    for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/week-${String(week).padStart(2, '0')}-${kind}.pdf`), `${week}주 ${kind} PDF 링크`);
-  }
+  const printed = books(SUBJECTS, units);
+  assert.equal(new Set(printed.map((b) => b.file)).size, printed.length, 'PDF 이름이 서로 다름');
+  for (const { file } of printed) for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/${file}-${kind}.pdf`), `${file} ${kind} PDF 링크`);
+  assert.ok(printed.some((b) => b.file === 'week-32') && printed.some((b) => b.file === 'korean-2'), '3학년 PDF 이름은 그대로');
   const pdf = path.join(ROOT, 'dist/pdf');
   if (fs.existsSync(pdf)) assert.deepEqual(fs.readdirSync(pdf).filter((f) => f.endsWith('.pdf') && !links.includes(`pdf/${f}`)), [], '만든 PDF는 모두 보호자 화면에 있음');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '내보내기' }).click()]);
@@ -289,7 +459,8 @@ try {
   await page.getByRole('button', { name: '기록 지우기' }).click();
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage['kids-bilingual-workbook']).units).length === 0);
   await page.waitForSelector('input[type=file]');
-  await page.locator('input[type=file]').setInputFiles({ name: 'study-record.json', mimeType: 'application/json', buffer: fs.readFileSync(saved) });
+  // 기록을 가져오면 페이지가 스스로 새로 열립니다.
+  await Promise.all([page.waitForEvent('load'), page.locator('input[type=file]').setInputFiles({ name: 'study-record.json', mimeType: 'application/json', buffer: fs.readFileSync(saved) })]);
   await page.waitForFunction(() => JSON.parse(localStorage['kids-bilingual-workbook']).units['korean-01']?.best === 5);
 
   await go('/u/korean-02/kanji');
@@ -307,8 +478,9 @@ try {
   await visit.waitForLoadState('networkidle');
   const names = [...received.values()].map(([url]) => url);
   const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
+  if (process.env.SIZES) console.log(`첫 화면 ${Math.round(total)}KB`, [...received.values()].map(([url, size]) => `${url.split('/').pop()} ${Math.round(size / 1024)}`));
   assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
-  assert.ok(!names.some((n) => /units-|strokes-|gowun-all/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
+  assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
   await open(visit, '/u/korean-01/write');
   await visit.waitForLoadState('networkidle');
   assert.ok(![...received.values()].some(([url]) => url.includes('gowun-all')), '교재 글자는 추린 글꼴에 모두 있음');

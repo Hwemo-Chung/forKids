@@ -1,93 +1,98 @@
-import { h, ja } from './ui.js';
-import { state, stars, replace, reset, touchToday } from './store.js';
-import { speak } from './speech.js';
-import { pad, strokeView, jamoParts } from './strokes.js';
+import { h, ja, shuffled } from './ui.js';
+import { state, save, stars, replace, reset, touchToday, due, known } from './store.js';
+import { roleOf } from './shape.js';
 import { question, wrongItems, wrongKeys } from './quiz.js';
-import { soundKey } from './text.js';
 import { books } from './books.js';
-
-const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
 const meter = (value, max) => h('span', { class: 'meter', role: 'img', 'aria-label': `${max} 중 ${value}` }, h('i', { style: `width:${max ? (value / max) * 100 : 0}%` }));
 
+export const gradesIn = (data) => [...new Set(data.subjects.map((s) => s.grade))];
+function gradePicker(data) {
+  const grades = gradesIn(data);
+  if (grades.length < 2) return null;
+  return h('div', { class: 'row grades', role: 'group', 'aria-label': '학년 고르기' }, grades.map((g) => h('button', { class: 'btn small ghost', 'aria-pressed': String(g === state.settings.grade), onclick: () => {
+    state.settings.grade = g;
+    save();
+    window.dispatchEvent(new Event('hashchange'));
+  } }, `${g}학년 ${roleOf(g)}`)));
+}
+
 export function home(data) {
+  const subjects = data.subjects.filter((s) => s.grade === state.settings.grade);
   const total = data.units.reduce((n, u) => n + stars(u.id), 0);
-  const next = data.units.filter((u) => stars(u.id) < 5).sort((a, b) => a.week - b.week)[0];
+  const next = data.units.filter((u) => subjects.some((s) => s.id === u.subject) && stars(u.id) < 5).sort((a, b) => a.week - b.week)[0];
+  const again = due('r').length + due('w').length;
+  const kanji = data.kanji.flatMap((g) => g.steps.flatMap(([, chars]) => [...chars]));
   return h('div', null,
     h('h1', null, '오늘도 한 걸음'),
     h('p', { class: 'sub' }, `공부한 날 ${state.days.length}일 · 모은 별 ${total}개 · 다시 풀 문제 ${wrongKeys(data).length}개`),
+    gradePicker(data),
     next ? h('a', { class: 'hero', href: `#/u/${next.id}/read` }, h('small', null, '이어서 하기'), h('b', null, `${data.subjects.find((s) => s.id === next.subject).ko} ${next.week}주 · ${next.title}`)) : null,
-    h('a', { class: 'hero hangul', href: '#/hangul' }, h('small', null, '읽기가 어려우면 여기부터'), h('b', null, `한글 기초 다지기 · ${Object.keys(state.hangul).length}/${data.hangul.length}`)),
-    h('div', { class: 'subjects' }, data.subjects.map((s) => {
+    again ? h('a', { class: 'hero again', href: '#/today' }, h('small', null, '잊기 전에 다시'), h('b', null, `오늘의 연습 · ${again}개`)) : null,
+    h('div', { class: 'bases' }, [['hangul', '한글', data.hangul.length, Object.keys(state.hangul).length], ['kana', '가나', data.kana.length, Object.keys(state.kana).length], ['kanji', '한자', kanji.length, kanji.filter((c) => known(`r:${c}`)).length]]
+      .map(([page, name, all, done]) => h('a', { class: 'hero hangul', href: `#/${page}` }, h('small', null, '글씨 · 읽기 · 외우기'), h('b', null, `${name} ${done}/${all}`)))),
+    h('div', { class: 'subjects' }, subjects.map((s) => {
       const list = data.units.filter((u) => u.subject === s.id);
       return h('a', { class: 'subject tinted', href: `#/s/${s.id}`, style: `--c:${s.color};--tint:${s.soft}` },
         h('b', null, s.ko), ja(s.ja), meter(list.reduce((n, u) => n + stars(u.id), 0), list.length * 5));
     })));
 }
 
+// 복습 과정은 앞 단원을 되짚는 문항으로 먼저 확인하고 필요한 주부터 시작합니다.
+const CHECKS = 10;
+const hasCheck = (id) => /^g[12]-(?:korean|writing)$/.test(id);
+function checkCard(id) {
+  if (!hasCheck(id)) return null;
+  const last = state.checks[id];
+  return h('div', { class: 'card' }, h('p', null, last ? `지난 확인: ${last.total}문제 중 ${last.right}개. ${last.week ? `${last.week}주부터 복습하면 좋아요.` : '다 알고 있어요. 다음 과정으로 넘어가도 돼요.'}` : '이미 배운 내용이에요. 먼저 열 문제를 풀면 어디부터 복습할지 알려 줘요.'),
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: `#/check/${id}`, onclick: () => {
+      // 결과 화면에서는 주소가 같아서 화면이 저절로 바뀌지 않습니다.
+      if (location.hash === `#/check/${id}`) window.dispatchEvent(new Event('hashchange'));
+    } }, last ? '다시 확인하기' : '먼저 확인하기'), last?.week ? h('a', { class: 'btn ghost', href: `#/u/${id}-${String(last.week).padStart(2, '0')}/read` }, `${last.week}주로 가기`) : null));
+}
+export function checkPage(data, id) {
+  const pool = data.units.filter((u) => u.subject === id).flatMap((u) => u.quiz.map((q, i) => ({ u, q, key: `${u.id}:${i}` })).filter((x) => x.q.q.startsWith('되짚기: ')));
+  if (!hasCheck(id) || pool.length < CHECKS) return subjectPage(data, id);
+  const size = pool.length / CHECKS;
+  const list = Array.from({ length: CHECKS }, (_, i) => shuffled(pool.slice(Math.floor(i * size), Math.floor((i + 1) * size)))[0]);
+  const missed = [];
+  const box = h('div');
+  const show = (i) => {
+    if (i === CHECKS) {
+      // 되짚는 문항은 두 주에서 여섯 주 앞의 내용을 묻습니다.
+      const week = missed.length ? Math.max(1, Math.min(...missed) - 4) : null;
+      state.checks[id] = { right: CHECKS - missed.length, total: CHECKS, week };
+      touchToday();
+      box.replaceChildren(h('p', { class: 'score' }, `${CHECKS}문제 중 ${CHECKS - missed.length}개 맞혔어요.`), checkCard(id));
+      return;
+    }
+    const { u, q, key } = list[i];
+    box.replaceChildren(h('p', { class: 'hint' }, `${i + 1} / ${CHECKS}`), question({ ...q, q: q.q.replace('되짚기: ', '') }, key, (ok, changed) => {
+      if (changed) { missed.pop(); return; }
+      if (!ok) missed.push(u.week);
+      const next = h('button', { class: 'btn', onclick: () => show(i + 1) }, i + 1 < CHECKS ? '다음' : '결과 보기');
+      box.append(next);
+      next.focus({ preventScroll: true });
+    }));
+  };
+  show(0);
+  const s = data.subjects.find((x) => x.id === id);
+  return h('div', { class: 'tinted', style: `--c:${s.color};--tint:${s.soft}` }, h('nav', { class: 'crumb' }, h('a', { href: `#/s/${id}` }, `← ${s.grade}학년 ${s.ko}`)), h('h1', null, '어디부터 복습할까요?'), box);
+}
+
 export function subjectPage(data, id) {
   const s = data.subjects.find((x) => x.id === id);
-  if (!s) return home(data);
-  return h('div', { class: 'tinted', style: `--c:${s.color};--tint:${s.soft}` }, h('h1', null, `${s.ko} `, ja(s.ja)),
+  if (!s) return h('div', null, h('h1', null, '없는 과목입니다'), h('a', { href: '#/' }, '처음으로'));
+  return h('div', { class: 'tinted', style: `--c:${s.color};--tint:${s.soft}` }, h('h1', null, `${s.grade}학년 ${s.ko} `, ja(s.ja)), checkCard(id),
     h('ol', { class: 'units' }, data.units.filter((u) => u.subject === id).map((u) => h('li', null, h('a', { href: `#/u/${u.id}/read` },
       h('span', { class: 'week' }, `${u.week}주`), h('span', { class: 'name' }, h('b', null, u.title), h('small', null, ja(u.titleJa))),
       h('span', { class: 'star', role: 'img', 'aria-label': `별 ${stars(u.id)}개` }, '★'.repeat(stars(u.id)) + '☆'.repeat(5 - stars(u.id))))))));
 }
 
-export function hangulList(data) {
-  return h('div', null, h('h1', null, '한글 기초 다지기'), h('p', { class: 'sub' }, '획순을 보고, 낱말을 듣고, 따라 쓰고, 듣기 문제를 풉니다.'),
-    h('ol', { class: 'units' }, data.hangul.map((l, i) => h('li', null, h('a', { href: `#/hangul/${l.id}` },
-      h('span', { class: 'week' }, `${i + 1}`), h('span', { class: 'name' }, h('b', null, l.title), h('small', null, l.words.map((w) => w[0]).join(' · '))),
-      state.hangul[l.id] ? h('span', { class: 'star', role: 'img', 'aria-label': '마쳤어요' }, '✔') : null)))));
-}
-
-export function hangulLesson(data, id) {
-  const i = data.hangul.findIndex((l) => l.id === id);
-  const l = data.hangul[i];
-  if (!l) return hangulList(data);
-  const stage = h('div', { class: 'card stage' });
-  const picks = h('div', { class: 'row kanji-picks' }, l.letters.map((c) => h('button', { class: 'kanji', onclick: (e) => {
-    stage.replaceChildren(strokeView(jamoParts(c), c), pad(c.repeat(4), { cols: 4 }));
-    picks.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === e.currentTarget));
-    stage.querySelector('button').click();
-  } }, c)));
-  if (l.letters.length) queueMicrotask(() => picks.firstChild.click());
-
-  const game = h('div', { class: 'card' });
-  let score = 0;
-  let round = 0;
-  let order = shuffled(l.words.map((w) => w[0]));
-  const play = () => {
-    if (round === order.length) {
-      if (score >= order.length - 1) { state.hangul[l.id] = true; touchToday(); }
-      game.replaceChildren(h('p', { class: 'score' }, `${order.length}개 중 ${score}개 맞혔어요.`), h('button', { class: 'btn', onclick: () => { score = 0; round = 0; order = shuffled(order); play(); } }, '다시 하기'));
-      return;
-    }
-    const word = order[round];
-    const options = shuffled([word, ...shuffled(order.filter((w) => soundKey(w) !== soundKey(word))).slice(0, 3)]);
-    const note = h('p', { class: 'feedback', 'aria-live': 'polite' });
-    game.replaceChildren(h('p', { class: 'q' }, `듣고 고르기 ${round + 1}/${order.length}`), h('button', { class: 'btn', onclick: () => speak(word, 'ko-KR') }, '🔊 듣기'),
-      h('div', { class: 'answers' }, options.map((o) => h('button', { class: 'choice', onclick: (e) => {
-        const ok = o === word;
-        score += ok ? 1 : 0;
-        round++;
-        e.currentTarget.classList.add(ok ? 'right' : 'wrong');
-        game.querySelectorAll('.choice').forEach((b) => { b.disabled = true; });
-        note.textContent = ok ? '정답!' : `정답은 '${word}'`;
-        setTimeout(() => { play(); game.querySelector('button').focus({ preventScroll: true }); }, ok ? 1100 : 2500);
-      } }, o))), note);
-  };
-  play();
-  const next = data.hangul[i + 1];
-  return h('div', null, h('nav', { class: 'crumb' }, h('a', { href: '#/hangul' }, '← 한글 기초'), h('span', null, `${i + 1}/${data.hangul.length}`)),
-    h('h1', null, l.title), h('p', { class: 'goal' }, l.tip),
-    l.letters.length ? [h('h2', null, '획순'), picks, stage] : null,
-    h('h2', null, '낱말'), h('div', { class: 'cards' }, l.words.map(([ko, jp]) => h('div', { class: 'card word' },
-      h('button', { class: 'bigword', onclick: () => speak(ko, 'ko-KR') }, ko), h('span', null, ja(jp)), h('details', null, h('summary', null, '따라 쓰기'), pad(ko.repeat(2), { cols: [...ko].length }))))),
-    h('h2', null, '문장 읽기'), h('div', { class: 'card' }, l.sentences.map((s) => h('div', null, h('button', { class: 'sentence', onclick: () => speak(s, 'ko-KR') }, s), pad(s, { cols: 10 })))),
-    h('h2', null, '듣기 놀이'), game,
-    next ? h('p', null, h('a', { class: 'btn', href: `#/hangul/${next.id}` }, `다음: ${next.title} →`)) : null);
-}
+const placeOf = (data, u) => {
+  const s = data.subjects.find((x) => x.id === u.subject);
+  return `${s.grade}학년 ${s.ko} ${u.week}주 · ${u.title}`;
+};
 
 export function review(data) {
   const items = wrongItems(data);
@@ -105,7 +110,7 @@ export function review(data) {
       if (!ok) slot.firstChild.append(h('button', { class: 'btn small', onclick: ask }, '다시 풀기'));
     }));
     ask();
-    return h('div', null, h('p', { class: 'hint' }, `${data.subjects.find((s) => s.id === u.subject).ko} ${u.week}주 · ${u.title}`), slot);
+    return h('div', null, h('p', { class: 'hint' }, placeOf(data, u)), slot);
   }));
 }
 
@@ -118,16 +123,19 @@ export function parent(data) {
       location.reload();
     } catch (e) { alert(`불러오지 못했습니다: ${e.message}`); file.value = ''; }
   } });
-  const pdfs = [{ file: 'hangul', label: '한글 기초' }, ...books(data.subjects, data.units)];
+  const pdfs = books(data.subjects, data.units);
+  const pdf = (file, kind, label) => h('a', { href: `pdf/${file}-${kind}.pdf` }, label);
   return h('div', null, h('h1', null, '보호자 페이지'),
     h('div', { class: 'card' }, h('h2', null, '과목별 진도'), data.subjects.map((s) => {
       const list = data.units.filter((u) => u.subject === s.id);
       const done = list.filter((u) => stars(u.id) === 5).length;
-      return h('div', { class: 'row between' }, h('span', null, s.ko), meter(done, list.length), h('span', null, `${done}/${list.length} 단원 완료`));
+      return h('div', { class: 'row between' }, h('span', null, `${s.grade}학년 ${s.ko}`), meter(done, list.length), h('span', null, `${done}/${list.length} 단원 완료`));
     })),
     h('div', { class: 'card' }, h('h2', null, '아이가 쓴 글'), written.length ? written.slice(-40).reverse().map(([u, t]) => h('p', null, h('small', null, `${u.title} `), t)) : h('p', { class: 'hint' }, '아직 없습니다.')),
     h('div', { class: 'card' }, h('h2', null, '인쇄용 PDF'), h('p', { class: 'hint' }, 'A4, 배율 100%로 인쇄합니다. 인터넷에 연결되어 있어야 열립니다.'),
-      pdfs.map(({ file, label }) => h('p', null, h('a', { href: `pdf/${file}-workbook.pdf` }, `${label} 학습지`), file === 'hangul' ? null : [' · ', h('a', { href: `pdf/${file}-answers.pdf` }, '정답')]))),
+      h('p', null, pdf('hangul', 'workbook', '한글 기초 학습지'), ' · ', pdf('kana', 'workbook', '가나 기초 학습지')),
+      data.kanji.map(({ grade }) => h('p', null, pdf(`kanji-g${grade}`, 'workbook', `${grade}학년 한자 학습지`))),
+      gradesIn(data).map((g) => h('details', null, h('summary', null, `${g}학년`), pdfs.filter((b) => b.grade === g).map(({ file, label }) => h('p', null, pdf(file, 'workbook', `${label} 학습지`), ' · ', pdf(file, 'answers', '정답')))))),
     h('div', { class: 'card' }, h('h2', null, '기록 옮기기'), h('p', { class: 'hint' }, '기록은 이 기기의 이 브라우저에만 저장됩니다. 아이패드에서는 공유 버튼의 "홈 화면에 추가"로 설치해 쓰세요. 설치하지 않고 7일 넘게 쓰지 않으면 Safari가 기록을 지울 수 있습니다.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => {
         const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })), download: 'study-record.json' });

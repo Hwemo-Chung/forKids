@@ -2,7 +2,8 @@ import { h, ja, reading, kanjiOf } from './ui.js';
 import { state, save, unit as record, touchToday, stars, progress } from './store.js';
 import { speak, speakList, stop } from './speech.js';
 import { sentences, syllable, dictationKey, align, hint } from './text.js';
-import { pad, strokeView } from './strokes.js';
+import { pad, syllablePaths } from './strokes.js';
+import { practice, handLine, canHandWrite } from './practice.js';
 import { question } from './quiz.js';
 
 export const TABS = [['read', '읽기'], ['words', '낱말'], ['ask', '질문'], ['write', '쓰기'], ['dict', '받아쓰기'], ['quiz', '퀴즈'], ['kanji', '한자']];
@@ -50,6 +51,21 @@ function dictationResult(sentence, value) {
     h('p', { class: 'bad' }, letters.length ? '거의 다 왔어요. 표시한 곳을 고쳐 보세요.' : '글자는 다 맞았어요. 띄어쓰기만 고쳐 보세요.'),
     h('p', { class: 'letters' }, ops.map(MARK)), hints.map((t) => h('p', null, t)),
     reveal('정답 보기', h('p', { class: 'letters' }, sentence))] };
+}
+
+function byHand(sentence) {
+  const box = h('details', { ontoggle: () => { if (box.open && !box.querySelector('.pad')) box.append(h('p', { class: 'hint' }, '한 칸에 한 글자씩 쓰고, 띄어 쓰는 곳은 한 칸을 비워요.'), handLine(sentence, syllablePaths)); } }, h('summary', null, '손으로 쓰고 글씨 확인하기'));
+  return box;
+}
+
+// 그 한자가 처음 나온 말에서 한자를 가리고 읽기를 보여 줍니다.
+function kanjiCue(u, c) {
+  const from = [...u.terms.map((t) => [t.ja, t.word]), [u.titleJa, u.title], ...u.ja.map((l) => [l, ''])];
+  for (const [text, meaning] of from) {
+    const [, run, yomi] = [...text.matchAll(/([\p{Script=Han}々]+)《([^》]*)》/gu)].find((m) => m[1].includes(c)) ?? [];
+    if (run) return h('p', { class: 'q' }, h('span', { lang: 'ja' }, `「${run.replaceAll(c, '□')}」 ${yomi}`), meaning ? [h('br'), meaning] : null);
+  }
+  return null;
 }
 
 const views = {
@@ -144,7 +160,7 @@ const views = {
       return h('div', { class: 'card' }, label,
         h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speak(sentence) }, '🔊 듣기'), h('button', { class: 'btn ghost', onclick: () => speakList(sentence.split(' '), undefined, { rate: SLOW }) }, '🐢 낱말씩 천천히')),
         h('form', { class: 'row dictation', onsubmit: check }, input, h('button', { class: 'btn' }, '확인')),
-        result, reveal('소리가 안 나오면: 3초 보고 쓰기', peek));
+        result, reveal('소리가 안 나오면: 3초 보고 쓰기', peek), canHandWrite(sentence) ? byHand(sentence) : null);
     })];
   },
   quiz(u, r) {
@@ -153,7 +169,13 @@ const views = {
       let right = 0;
       let done = 0;
       const score = h('p', { class: 'score', 'aria-live': 'polite' }, `최고 점수 ${r.best} / ${u.quiz.length}`);
-      const onDone = (ok) => {
+      const onDone = (ok, changed) => {
+        if (changed) {
+          r.best = Math.max(r.best, ++right);
+          if (done === u.quiz.length) score.textContent = `이번 점수 ${right} / ${u.quiz.length}`;
+          touchToday();
+          return;
+        }
         right += ok ? 1 : 0;
         done++;
         if (done === u.quiz.length) {
@@ -171,11 +193,11 @@ const views = {
   kanji(u, r, data) {
     const list = kanjiOf([u.titleJa, ...u.ja, ...u.terms.map((t) => t.ja)]).filter((c) => data.strokes[c]);
     if (!list.length) return [h('p', null, '이 단원에는 한자가 없습니다.')];
-    const stage = h('div', { class: 'card stage' });
+    const stage = h('div', { class: 'card' });
     const show = (c, btn) => {
-      stage.replaceChildren(strokeView(data.strokes[c], c), pad(c.repeat(4), { cols: 4, lang: 'ja' }));
+      stage.replaceChildren(practice(c, { paths: data.strokes[c], strokes: data.strokes, lang: 'ja', cue: kanjiCue(u, c), remember: data.kanji.some((g) => g.steps.some(([, chars]) => chars.includes(c))) }));
       btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
-      stage.querySelector('button').click();
+      stage.querySelector('.stroke-box button').click();
     };
     const picks = h('div', { class: 'row kanji-picks' }, list.map((c) => h('button', { class: 'kanji', lang: 'ja', onclick: (e) => show(c, e.currentTarget) }, c)));
     queueMicrotask(() => picks.firstChild.click());
@@ -190,8 +212,8 @@ export function unitPage(data, id, tab = 'read') {
   const r = record(u.id);
   const next = data.units.find((x) => x.subject === u.subject && x.week === u.week + 1);
   return h('div', { class: 'tinted', style: `--c:${s.color};--tint:${s.soft}` },
-    h('nav', { class: 'crumb' }, h('a', { href: `#/s/${s.id}` }, `← ${s.ko}`), h('span', null, `${u.week}주 · `, h('span', { 'data-stars': u.id }, `★${stars(u.id)}/5`))),
-    h('h1', null, u.title), h('p', { class: 'sub' }, ja(u.titleJa)), h('p', { class: 'goal' }, u.goal),
+    h('nav', { class: 'crumb' }, h('a', { href: `#/s/${s.id}` }, `← ${s.grade}학년 ${s.ko}`), h('span', null, `${u.week}주 · `, h('span', { 'data-stars': u.id }, `★${stars(u.id)}/5`))),
+    h('h1', null, u.title), h('p', { class: 'sub answer' }, ja(u.titleJa)), h('p', { class: 'goal' }, u.goal),
     h('nav', { class: 'tabs', 'aria-label': '활동' }, TABS.map(([k, label]) => h('a', { href: `#/u/${u.id}/${k}`, class: progress(u.id)[k] ? 'done' : null, 'data-part': k, 'data-unit': u.id, 'aria-current': k === tab ? 'page' : null }, label))),
     h('section', null, views[tab](u, r, data)),
     h('div', { class: 'row between' }, h('span'), next ? h('a', { class: 'btn', href: `#/u/${next.id}/read` }, `다음 주: ${next.title} →`) : null),

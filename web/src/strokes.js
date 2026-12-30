@@ -1,4 +1,5 @@
 import { h } from './ui.js';
+import { syllable } from './text.js';
 
 // 한글 자모 획순 (109×109 칸)
 const J = {
@@ -53,8 +54,20 @@ export function jamoParts(j) {
   return PAIRS[j] && [...PAIRS[j]].flatMap((part, i) => J[part].map((d) => half(d, i ? 47 : 0)));
 }
 
+// 음절에서 ㅈ·ㅊ의 가로획이 몇 번째 획인지. 가로획과 삐침은 한 획으로 이어 써도 됩니다.
+export function joints(c) {
+  const s = syllable(c);
+  const basic = (s ? [s.cho, s.jung, s.jong] : [c]).flatMap((j) => [...(PAIRS[j] ?? j ?? '')]);
+  let at = 0;
+  return basic.flatMap((j) => {
+    const start = at;
+    at += J[j]?.length ?? 0;
+    return j === 'ㅈ' ? [start] : j === 'ㅊ' ? [start + 1] : [];
+  });
+}
+
 const SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, S: 4 };
-function pointsOn(d) {
+export function pointsOn(d) {
   const out = [];
   let [x, y] = [0, 0];
   let turn = null;
@@ -79,6 +92,40 @@ function pointsOn(d) {
     }
   }
   return out;
+}
+
+// 자모의 획을 음절 칸 안에 놓습니다. 칸은 [왼쪽, 위, 오른쪽, 아래]입니다.
+function place(paths, [x0, y0, x1, y1]) {
+  const points = paths.flatMap(pointsOn);
+  const axis = (a, from, to) => {
+    const [low, high] = [Math.min(...points.map((p) => p[a])), Math.max(...points.map((p) => p[a]))];
+    return high - low < 1 ? () => (from + to) / 2 : (n) => Math.round((from + ((n - low) * (to - from)) / (high - low)) * 10) / 10;
+  };
+  const [fx, fy] = [axis(0, x0, x1), axis(1, y0, y1)];
+  return paths.map((d) => d.replace(/([A-Z])([^A-Z]*)/g, (_, cmd, args) => cmd + args.match(/-?\d+\.?\d*/g).map(Number)
+    .map((n, i) => (cmd === 'H' ? fx(n) : cmd === 'V' || i % 2 ? fy(n) : fx(n))).join(',')));
+}
+const BOX = {
+  tall: { cho: [12, 24, 50, 84], ㅣ: [80, 8, 80, 102], ㅏ: [66, 8, 97, 102], ㅑ: [66, 8, 97, 102], ㅓ: [56, 8, 84, 102], ㅕ: [56, 8, 84, 102], wide: [58, 8, 99, 102] },
+  tallJong: { cho: [14, 10, 50, 52], ㅣ: [80, 6, 80, 60], ㅏ: [66, 6, 96, 60], ㅑ: [66, 6, 96, 60], ㅓ: [56, 6, 84, 60], ㅕ: [56, 6, 84, 60], wide: [58, 6, 98, 60], jong: [28, 68, 90, 102] },
+  flat: { cho: [30, 10, 79, 50], ㅡ: [8, 78, 101, 78], ㅗ: [8, 58, 101, 88], ㅛ: [8, 58, 101, 88], ㅜ: [8, 64, 101, 102], ㅠ: [8, 64, 101, 102] },
+  flatJong: { cho: [32, 6, 77, 34], ㅡ: [8, 52, 101, 52], ㅗ: [8, 40, 101, 57], ㅛ: [8, 40, 101, 57], ㅜ: [8, 45, 101, 66], ㅠ: [8, 45, 101, 66], jong: [28, 72, 82, 102] },
+};
+export function syllablePaths(c) {
+  const s = syllable(c);
+  if (!s) return jamoParts(c);
+  const [cho, jung, jong] = [s.cho, s.jung, s.jong].map((j) => (j ? jamoParts(j) : []));
+  if ('ㅘㅙㅚㅝㅞㅟㅢ'.includes(s.jung)) {
+    const top = 'ㅝㅞㅟ'.includes(s.jung) ? [14, 6, 54, 32] : s.jung === 'ㅢ' ? [14, 14, 62, 60] : [14, 10, 56, 38];
+    if (!jong.length) return [...place(cho, top), ...jung];
+    const low = (paths, [x0, y0, x1, y1]) => place(paths, [x0, y0 * 0.62, x1, y1 * 0.62]);
+    const points = jung.flatMap(pointsOn);
+    const own = [0, 1].map((a) => [Math.min(...points.map((p) => p[a])), Math.max(...points.map((p) => p[a]))]);
+    return [...low(cho, top), ...low(jung, [own[0][0], own[1][0], own[0][1], own[1][1]]), ...place(jong, [28, 70, 90, 102])];
+  }
+  const kind = 'ㅗㅛㅜㅠㅡ'.includes(s.jung) ? 'flat' : 'tall';
+  const box = BOX[jong.length ? `${kind}Jong` : kind];
+  return [...place(cho, box.cho), ...place(jung, box[s.jung] ?? box.wide), ...(jong.length ? place(jong, box.jong) : [])];
 }
 
 export const numberBox = (i, size) => [String(i + 1).length * size * 0.58, size * 0.74];
@@ -126,16 +173,19 @@ export function strokeView(paths, label) {
   return h('figure', { class: 'stroke-box' }, svg, h('button', { class: 'btn small', onclick: play }, `▶ ${label} 획순 (${paths.length}획)`));
 }
 
-const CELL = 120;
+export const CELL = 120;
 const MIN_CELL = 44;
+// 펜을 쓴 뒤 잠깐은 다른 칸에서도 손바닥이 닿은 것을 무시합니다.
+const PALM_WAIT = 60000;
+let penAt = -Infinity;
 
 // 손가락이나 펜으로 따라 쓰는 칸. guide는 흐리게 깔리는 글자입니다.
-export function pad(guide, { cols = [...guide].length, lang = 'ko' } = {}) {
+export function pad(guide, { cols = [...guide].length, lang = 'ko', size = 96 } = {}) {
   const chars = [...guide];
   const across = Math.min(cols, Math.floor((window.innerWidth - 72) / MIN_CELL));
   const rows = Math.ceil(chars.length / across);
   const font = lang === 'ja' ? 'Klee One' : 'Gowun Dodum';
-  const canvas = h('canvas', { width: across * CELL, height: rows * CELL, class: 'pad', role: 'img', 'aria-label': `따라 쓰는 칸: ${guide}`, style: `max-width:${across * 96}px` });
+  const canvas = h('canvas', { width: across * CELL, height: rows * CELL, class: 'pad', role: 'img', 'aria-label': `따라 쓰는 칸: ${guide}`, style: `max-width:${across * size}px` });
   const g = canvas.getContext('2d');
   const strokes = [];
 
@@ -186,17 +236,16 @@ export function pad(guide, { cols = [...guide].length, lang = 'ko' } = {}) {
   document.fonts.load(`80px '${font}'`, guide).then(paint);
 
   let active = null;
-  let penUsed = false;
   const at = (e) => {
     const r = canvas.getBoundingClientRect();
     return [(e.clientX - r.left) * (canvas.width / r.width), (e.clientY - r.top) * (canvas.height / r.height)];
   };
   canvas.addEventListener('pointerdown', (e) => {
     const pen = e.pointerType === 'pen';
-    if (e.button !== 0 || (!pen && (active || (penUsed && e.pointerType === 'touch')))) return;
+    if (e.button !== 0 || (!pen && (active || (e.pointerType === 'touch' && performance.now() - penAt < PALM_WAIT)))) return;
     // 펜보다 손바닥이 먼저 닿으면 브라우저가 손바닥도 별개의 터치로 보냅니다.
     if (active) { strokes.pop(); paint(); }
-    penUsed ||= pen;
+    if (pen) penAt = performance.now();
     active = { id: e.pointerId, points: [at(e)] };
     strokes.push(active.points);
     canvas.setPointerCapture(e.pointerId);
@@ -211,8 +260,28 @@ export function pad(guide, { cols = [...guide].length, lang = 'ko' } = {}) {
   });
   const lift = (e) => { if (e.pointerId === active?.id) active = null; };
   canvas.addEventListener('pointerup', lift);
-  canvas.addEventListener('pointercancel', lift);
-  return h('div', { class: 'pad-box' }, canvas, h('div', { class: 'row' },
+  // 기기가 손바닥으로 보고 취소한 터치는 획으로 남기지 않습니다.
+  canvas.addEventListener('pointercancel', (e) => {
+    if (e.pointerId !== active?.id) return;
+    strokes.splice(strokes.indexOf(active.points), 1);
+    active = null;
+    paint();
+  });
+  const tools = {
+    across,
+    ink: () => strokes,
+    erase: (wrong) => { strokes.splice(0, strokes.length, ...strokes.filter((s) => !wrong(s))); paint(); },
+    // 본보기 획을 겹쳐 보여 줍니다. [획들, 몇째 칸, 몇째 줄]
+    reveal: (models) => models.forEach(([paths, col, row]) => {
+      g.save();
+      g.translate(col * CELL, row * CELL);
+      g.scale(CELL / 109, CELL / 109);
+      Object.assign(g, { strokeStyle: 'rgba(194,65,12,.55)', lineWidth: 4, lineCap: 'round', lineJoin: 'round' });
+      paths.forEach((d) => g.stroke(new Path2D(d)));
+      g.restore();
+    }),
+  };
+  return Object.assign(h('div', { class: 'pad-box' }, canvas, h('div', { class: 'row' },
     h('button', { class: 'btn small ghost', onclick: () => { strokes.pop(); paint(); } }, '한 획 지우기'),
-    h('button', { class: 'btn small ghost', onclick: () => { strokes.length = 0; paint(); } }, '모두 지우기')));
+    h('button', { class: 'btn small ghost', onclick: () => { strokes.length = 0; paint(); } }, '모두 지우기'))), tools);
 }

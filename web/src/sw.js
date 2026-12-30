@@ -4,15 +4,19 @@ const PREFIX = 'forkids-';
 const CACHE = PREFIX + VERSION;
 const ON_DEMAND = `${PREFIX}on-demand`;
 const root = new URL('./', self.location).href;
+// 단원과 획순은 하나쯤 못 받아도 설치를 마치고, 그 파일은 처음 열 때 다시 받습니다.
+const LATER = /(?:units|strokes|kanji|titles)-/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.all(FILES.map(async (file) => {
+    const get = async (file) => {
       const kept = file.startsWith('assets/') && await caches.match(file);
       if (kept) return cache.put(file, kept);
       return cache.add(new Request(file, { cache: file.startsWith('assets/') ? 'default' : 'reload' }));
-    }));
+    };
+    await Promise.all(FILES.filter((f) => !LATER.test(f)).map(get));
+    await Promise.allSettled(FILES.filter((f) => LATER.test(f)).map(get));
   })());
 });
 
@@ -32,7 +36,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || !url.startsWith(root)) return;
   const file = url.slice(root.length) || 'index.html';
   if (FILES.includes(file)) {
-    event.respondWith(caches.open(CACHE).then((c) => c.match(file)).then((hit) => hit ?? fetch(request)));
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(file);
+      if (hit) return hit;
+      const response = await fetch(request);
+      if (response.ok) event.waitUntil(cache.put(file, response.clone()));
+      return response;
+    })());
   } else if (file.startsWith('assets/')) {
     event.respondWith((async () => {
       const cache = await caches.open(ON_DEMAND);

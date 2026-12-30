@@ -24,7 +24,8 @@ export function segments(text, lang) {
   const runs = lang ? [[text, lang]] : (readable(text).match(RUN) ?? [])
     .map((s) => [s, /^[A-Za-z]/.test(s) ? 'en-US' : IS_JA.test(s) ? 'ja-JP' : 'ko-KR']);
   // Chrome의 온라인 음성은 한 번에 15초쯤 읽으면 끊기므로 일본어 글은 문장마다 나눕니다.
-  return runs.flatMap(([s, l]) => (l === 'ja-JP' ? s.match(/[^。]+。?/g) ?? [] : [s]).map((part) => [part, l]))
+  // 낮은 학년의 일본어는 읽기 쉽게 띄어 썼지만, 그대로 읽히면 말이 끊깁니다.
+  return runs.flatMap(([s, l]) => (l === 'ja-JP' ? s.replace(/ +/g, '').match(/[^。]+。?/g) ?? [] : [s]).map((part) => [part, l]))
     .filter(([s]) => /[\p{L}\p{N}]/u.test(s));
 }
 

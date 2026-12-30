@@ -1,5 +1,6 @@
 import { RUBY, HAN, SUBJECTS } from '../scripts/lib.mjs';
 import { jamoParts, numbersAt } from '../web/src/strokes.js';
+import { newLetters } from '../scripts/letters.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ja = (s) => `<span lang="ja">${esc(s).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>')}</span>`;
@@ -20,22 +21,34 @@ const strokeSvg = (paths, size) => `<svg viewBox="0 0 109 109">${paths.map((d) =
 
 function sheet(u, page, body) {
   const s = subjectOf(u);
-  return `<section class="sheet" data-id="${u.id} p${page}" ${vars(s)}>
-<div class="head"><b>${s.ko} ${u.week}주</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
+  return `<section class="sheet grade${s.grade}" data-id="${u.id} p${page}" ${vars(s)}>
+<div class="head"><b>${s.grade}학년 ${s.ko} ${u.week}주</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
 ${body}
 <div class="foot"><span>${esc(u.title)}</span><span>${page}/3</span></div></section>`;
 }
 
+const jamo = (c) => {
+  const paths = jamoParts(c);
+  return `<figure>${strokeSvg(paths, 10)}<figcaption>${c} ${paths.length}획</figcaption></figure>`;
+};
+// 1학년은 이번 주에 배우는 글자의 획순을 보고(1쪽) 낱말을 따라 씁니다(3쪽).
+const letterBox = (list) => (list.length ? `<h2>이번 주 글자</h2><div class="letters${list.length > 6 ? ' many' : ''}">${list.map(jamo).join('')}</div>` : '');
+const tracing = (u) => `<h2>낱말 따라 쓰기</h2>${u.terms.map((t) => grid(`${t.word} ${t.word}`, 1)).join('')}`;
+
 export function unitSheets(u, strokes) {
-  const long = u.text.join('').length > 230;
-  const kanji = [...new Set(u.terms.map((t) => plain(t.ja)).concat(u.ja.map(plain)).join(''))].filter((c) => HAN.test(c) && strokes[c]).slice(0, 4);
+  const letters = u.text.join('').length;
+  const first = subjectOf(u).grade === 1;
+  const newOnes = /^g1-(korean|writing)$/.test(u.subject) ? newLetters(u.week) : [];
+  const size = first ? (newOnes.length || u.text.join('').length < 101 ? ' first' : ' second') : letters > 430 ? ' longest' : letters > 230 ? ' long' : '';
+  const kanji = [...new Set(u.terms.map((t) => plain(t.ja)).concat(u.ja.map(plain)).join(''))].filter((c) => HAN.test(c) && strokes[c]).slice(0, first ? 2 : 4);
   const p1 = `<h1>${esc(u.title)}</h1><p class="sub">${ja(u.titleJa)}</p><div class="goal">${esc(u.goal)}</div>
-<h2>읽기: 소리 내어 세 번 읽고 ○를 색칠해요 ○ ○ ○</h2><div class="passage${long ? ' long' : ''}">${u.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-<h2>낱말: 한국어와 일본어</h2><table>${u.terms.map((t) => `<tr><td>${esc(t.word)}</td><td style="font-size:13pt">${ja(t.ja)}</td><td>${esc(t.meaning)}</td></tr>`).join('')}</table>`;
+<h2>읽기: 소리 내어 세 번 읽고 ○를 색칠해요 ○ ○ ○</h2><div class="passage${size}">${u.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+<h2>낱말: 한국어와 일본어</h2><table>${u.terms.map((t) => `<tr><td>${esc(t.word)}</td><td style="font-size:13pt">${ja(t.ja)}</td><td>${esc(t.meaning)}</td></tr>`).join('')}</table>${letterBox(newOnes)}`;
   const p2 = `<h2>읽고 답하기</h2>${u.read.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q)}</p>${lines(2)}`).join('')}
 <h2>써 보기</h2>${u.write.map((w, i) => `<p class="q">${i + 1}. ${esc(w.prompt.replace(/___/g, '________'))}</p>${lines(rowsFor(w.model))}`).join('')}
 <h2>받아쓰기: 어른이 불러 주는 문장을 써요</h2>${u.dict.map(() => grid('', 2)).join('')}`;
   const p3 = `<h2>퀴즈</h2>${u.quiz.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　　　)'))}${q.type !== 'short' ? '' : '　답: ______________'}</p>${q.type === 'choice' ? `<div class="opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>` : ''}`).join('')}
+${first ? tracing(u) : ''}
 ${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</span></h2>${kanji.map((c) => `<div class="kanji-row">${strokeSvg(strokes[c], 7)}<div class="cells">${[c, c, c, '', '', '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}` : ''}
 <h2>일본어 읽고 옮겨 쓰기</h2><div class="jp">${u.ja.map((t) => `<p>${ja(t)}</p>`).join('')}</div>${lines(reading(u.ja.join('')).length > 45 ? 3 : 2)}`;
   return sheet(u, 1, p1) + sheet(u, 2, p2) + sheet(u, 3, p3);
@@ -43,7 +56,7 @@ ${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</s
 
 export function answerKey(u) {
   const s = subjectOf(u);
-  return `<div class="key" ${vars(s)}><h3>${s.ko} ${u.week}주 · ${esc(u.title)}</h3>
+  return `<div class="key" ${vars(s)}><h3>${s.grade}학년 ${s.ko} ${u.week}주 · ${esc(u.title)}</h3>
 ${u.read.map((q, i) => `<p><b>읽기 ${i + 1}.</b> ${esc(q.a)} <small>(${esc(q.why)})</small></p>`).join('')}
 ${u.write.map((w, i) => `<p><b>쓰기 ${i + 1} 예시.</b> ${esc(w.model)}</p>`).join('')}
 <p><b>받아쓰기로 불러 줄 문장.</b> ${u.dict.map((d, i) => `(${i + 1}) ${esc(d)}`).join('　')}</p>
@@ -54,17 +67,26 @@ export function cover(title, subtitle, color) {
   return `<section class="sheet cover" data-id="cover" style="--c:${color}"><h1>${esc(title)}</h1><p>${esc(subtitle)}</p><div class="name">이름:</div></section>`;
 }
 
-const jamo = (c) => {
-  const paths = jamoParts(c);
-  return `<figure>${strokeSvg(paths, 10)}<figcaption>${c} ${paths.length}획</figcaption></figure>`;
-};
+// 앞쪽은 획순과 읽기를 보며 쓰는 쪽, 뒤쪽은 가리고 푸는 쪽입니다.
+export function kanjiSheets(step, grade, strokes) {
+  const box = (label, body) => `<section class="sheet" data-id="${step.id} ${label}" style="--c:#7c2d12;--soft:#fdf0e6"><div class="head"><b>${grade}학년 한자 ${Number(step.id.split('-')[1])}</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
+<h1>${esc(step.title)}</h1>${body}<div class="foot"><span>${esc(step.title)}</span><span>${label}</span></div></section>`;
+  const lines2 = step.kanji.map((k) => `<div class="kanji-line">${strokeSvg(strokes[k.c], 7)}<div class="info"><b>${esc(k.ko)}</b><span lang="ja">${esc([k.on, k.kun].filter((x) => x !== '-').join('　'))}</span><span>${k.words.map(ja).join('　')}</span></div><div class="cells">${[k.c, k.c, '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('');
+  const words = step.kanji.flatMap((k, i) => [[i, k.words[0]], [i + 5, k.words[1]]]).sort((a, b) => (a[0] * 7) % 11 - (b[0] * 7) % 11).map(([, w]) => w);
+  return box('쓰기', lines2) + box('확인', `<h2>읽는 법을 히라가나로 쓰세요</h2><div class="recall">${words.map((w) => `<span lang="ja">${esc(plain(w))}</span><i></i>`).join('')}</div>
+<h2>□에 들어갈 한자를 쓰세요</h2><div class="recall fill">${step.kanji.map((k) => `<span><span lang="ja">${esc(plain(k.words[0]).replaceAll(k.c, '□'))}</span> <small lang="ja">${esc(reading(k.words[0]))}</small> <small>${esc(k.ko)}</small></span><b></b>`).join('')}</div>
+<h2>소리 내어 읽고 옮겨 쓰세요</h2>${step.ja.map(([line]) => `<div class="jp"><p>${ja(line)}</p></div>${lines(1)}`).join('')}`);
+}
 
-export function hangulSheet(l, i) {
-  const page = (body, label) => `<section class="sheet" data-id="${l.id} ${label}" style="--c:#155e75;--soft:#e6f4f8"><div class="head"><b>한글 기초 ${i + 1}</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
+const HANGUL = { name: '한글 기초', lang: 'ko', gloss: ja, paths: jamoParts };
+export const kanaBook = (strokes) => ({ name: '가나 기초', lang: 'ja', gloss: esc, paths: (c) => strokes[c] });
+export function hangulSheet(l, i, { name, lang, gloss, paths } = HANGUL) {
+  const figure = (c) => `<figure>${strokeSvg(paths(c), 10)}<figcaption>${c} ${paths(c).length}획</figcaption></figure>`;
+  const page = (body, label) => `<section class="sheet" data-id="${l.id} ${label}" style="--c:#155e75;--soft:#e6f4f8"><div class="head"><b>${name} ${i + 1}</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
 <h1>${esc(l.title)}</h1><div class="goal">${esc(l.tip)}</div>${body}
 <div class="foot"><span>${esc(l.title)}</span><span>${label}</span></div></section>`;
-  const letters = l.letters.length ? page(`<h2>획순 보기</h2><div class="letters">${l.letters.map(jamo).join('')}</div>
-<h2>글자 따라 쓰기</h2>${[0, 1, 2].map(() => grid(l.letters.join(''), 1)).join('')}<h2>혼자 써 보기</h2>${grid('', 4)}`, '글자') : '';
-  return letters + page(`<h2>낱말 따라 쓰기</h2>${l.words.map(([ko, jp]) => `<p class="q">${esc(ko)}　${ja(jp)}</p>${grid(`${ko} ${ko}`, 1)}`).join('')}
-<h2>문장 읽고 쓰기</h2>${l.sentences.map((t) => `<p class="q">${esc(t)}</p>${grid(t, 1)}`).join('')}`, '낱말');
+  const letters = l.letters.length ? page(`<h2>획순 보기</h2><div class="letters${l.letters.length > 12 ? ' many' : ''}">${l.letters.map(figure).join('')}</div>
+<h2>글자 따라 쓰기</h2>${(l.letters.length > 15 ? [l.letters.slice(0, 15), l.letters.slice(15)] : [l.letters, l.letters, l.letters]).map((row) => grid(row.join(''), 1)).join('')}<h2>가리고 써 보기</h2>${grid('', l.letters.length > 15 ? 3 : 4)}`, '글자') : '';
+  return letters + page(`<h2>낱말 따라 쓰기</h2><div class="${l.words.length > 6 ? 'tight' : ''}">${l.words.map(([ko, jp]) => `<p class="q"><span lang="${lang}">${esc(ko)}</span>　${gloss(jp)}</p>${grid(`${ko} ${ko}`, 1)}`).join('')}</div>
+<h2>문장 읽고 쓰기</h2>${l.sentences.map((t) => `<p class="q" lang="${lang}">${esc(t)}</p>${grid(t, 1)}`).join('')}`, '낱말');
 }

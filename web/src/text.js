@@ -8,6 +8,13 @@ export function syllable(c) {
   return { cho: CHO[Math.floor(n / 588)], jung: JUNG[Math.floor((n % 588) / 28)], jong: JONG[n % 28] };
 }
 
+const join = (cho, jung, jong) => String.fromCodePoint(0xac00 + (CHO.indexOf(cho) * 21 + JUNG.indexOf(jung)) * 28 + JONG.indexOf(jong));
+// 자모 하나만 다른 음절들
+export const neighbors = (c) => {
+  const s = syllable(c);
+  return s ? [...[...CHO].map((x) => join(x, s.jung, s.jong)), ...[...JUNG].map((x) => join(s.cho, x, s.jong)), ...JONG.map((x) => join(s.cho, s.jung, x))].filter((x) => x !== c) : [];
+};
+
 const SAME_SOUND = { ㅔ: 'ㅐ', ㅖ: 'ㅒ', ㅚ: 'ㅙ', ㅞ: 'ㅙ' };
 export const soundKey = (word) => [...word].map((c) => {
   const s = syllable(c);
