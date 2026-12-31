@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { ROOT, SUBJECTS, loadUnits, loadHangul, loadKana, loadKanji, loadStrokes, strokesOf } from '../scripts/lib.mjs';
+import { ROOT, SUBJECTS, loadUnits, loadHangul, loadKana, loadKanji, loadWords, loadSpelling, loadStrokes, strokesOf } from '../scripts/lib.mjs';
 import { books } from '../web/src/books.js';
-import { unitSheets, answerKey, cover, hangulSheet, kanaBook, kanjiSheets } from './templates.mjs';
+import { unitSheets, answerKey, cover, hangulSheet, kanaBook, kanjiSheets, wordSheets, wordAnswerKey, spellingSheet, spellingAnswerKey } from './templates.mjs';
 
 const only = process.argv[2];
 const units = loadUnits();
@@ -25,6 +25,15 @@ pages.push(['kana-workbook', cover('가나 기초 다지기', `${kana.length}단
 for (const { grade, steps } of loadKanji()) {
   const drawn = strokesOf(steps.flatMap((s) => s.kanji.map((k) => k.c)));
   pages.push([`kanji-g${grade}-workbook`, cover(`${grade}학년 한자`, `${steps.flatMap((s) => s.kanji).length}자 ${steps.length}단계`, '#7c2d12') + steps.map((s) => kanjiSheets(s, grade, drawn)).join('')]);
+}
+for (const { grade, steps } of loadWords()) {
+  const count = steps.flatMap((s) => s.words).length;
+  pages.push([`words-g${grade}-workbook`, cover(`${grade}학년 낱말 다지기`, `${count}개 ${steps.length}단계`, '#0f766e') + steps.map((s) => wordSheets(s, grade)).join('')]);
+  pages.push([`words-g${grade}-answers`, `<div class="flow"><h1>${grade}학년 낱말 다지기 정답 (보호자용)</h1>${steps.map((s) => wordAnswerKey(s, grade)).join('')}</div>`]);
+}
+for (const { grade, steps } of loadSpelling()) {
+  pages.push([`spelling-g${grade}-workbook`, cover(`${grade}학년 맞춤법 다지기`, `${steps.length}단계`, '#6d28d9') + steps.map((s) => spellingSheet(s, grade)).join('')]);
+  pages.push([`spelling-g${grade}-answers`, `<div class="flow"><h1>${grade}학년 맞춤법 다지기 정답과 해설 (보호자용)</h1>${steps.map((s) => spellingAnswerKey(s, grade)).join('')}</div>`]);
 }
 
 const LANES = 4;

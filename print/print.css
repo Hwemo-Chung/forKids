@@ -68,3 +68,15 @@ td:first-child { font-size: 13pt; white-space: nowrap; }
 .cover h1 { font-size: 34pt; }
 .cover p { font-size: 14pt; }
 .cover .name { margin-top: 30mm; border-bottom: 1pt solid #333; width: 90mm; text-align: left; font-size: 16pt; }
+.word-table { margin-top: 2mm; font-size: 10pt; line-height: 1.45; }
+.word-table th { background: var(--soft); text-align: left; }
+.word-table td { padding: 1.5mm 2mm; }
+.word-table td:first-child { font-size: 12pt; font-weight: 700; }
+.word-table .ja-cell { font-size: 11pt; white-space: nowrap; }
+.word-table small { font-size: 9pt; color: #444; }
+.word-recall { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 5mm; margin-bottom: 3mm; font-size: 10.5pt; }
+.word-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5mm; }
+.word-ask i { display: block; border-bottom: .6pt solid #777; height: 6mm; }
+.spelling-sheet .q { font-size: 11pt; margin: 1.4mm 0 0; line-height: 1.45; }
+.spelling-sheet .sp-opts { grid-template-columns: repeat(3, 1fr); font-size: 11pt; margin: .5mm 0 1mm 4mm; }
+.spelling-sheet .grid { margin-bottom: 2mm; }

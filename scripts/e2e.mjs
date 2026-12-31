@@ -3,12 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, strokesOf } from './lib.mjs';
+import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf } from './lib.mjs';
 import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
 import { misreadings } from '../web/src/kana.js';
-import { readQuestion, fillQuestion } from '../web/src/ask.js';
+import { readQuestion, fillQuestion, wordQuestion } from '../web/src/ask.js';
 import { books } from '../web/src/books.js';
 import { SUBJECTS } from './lib.mjs';
 import { untaught } from './letters.mjs';
@@ -93,6 +93,26 @@ const covered = (paths, size) => numbersAt(paths, size).some(([x, y], i, all) =>
 const drawings = [...Object.keys(STROKES).map((j) => [j, jamoParts(j)]), ...Object.entries(loadStrokes(loadUnits()))];
 assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size !== 10 || paths.length <= 8) && covered(paths, size))).map(([c]) => c), [], '획 번호가 서로 가려짐');
 
+const wordGradesData = loadWords();
+assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129]], '1·2학년 낱말 235개');
+for (const { steps } of wordGradesData) {
+  const pool = steps.flatMap((s) => s.words);
+  for (const w of pool) {
+    const q = wordQuestion(w, pool);
+    assert.equal(new Set(q.options).size, 4, `${w.w} 낱말 보기 4개`);
+    assert.ok(q.options.includes(w.w), `${w.w} 정답 포함`);
+    assert.ok(!q.options.some((o) => w.sim.includes(o)), `${w.w} 비슷한말을 오답 보기로 내지 않음`);
+    const samePosCount = pool.filter((x) => x.w !== w.w && x.pos === w.pos && !w.sim.includes(x.w) && x.meaning !== w.meaning).length;
+    if (samePosCount >= 3) {
+      assert.ok(q.options.every((o) => pool.find((x) => x.w === o)?.pos === w.pos), `${w.w} 같은 품사 보기`);
+    }
+  }
+}
+const spellingGradesData = loadSpelling();
+assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13]], '1~3학년 맞춤법 29단계');
+const extraBook = books(SUBJECTS, [{ id: 'g1-korean-33', subject: 'g1-korean', week: 33 }]).find((b) => b.file === 'g1-korean-3');
+assert.equal(extraBook?.label, '국어 보탬 단원', '33주부터는 보탬 단원으로 표시');
+
 
 const server = await preview({ configFile: false, root: `${ROOT}/web`, build: { outDir: '../dist' }, preview: { port: 4317, strictPort: true }, logLevel: 'error' });
 const browser = await chromium.launch();
@@ -129,7 +149,7 @@ try {
     const tab = await wide.newPage();
     await prepare(tab);
     const screens = [...units.map((u) => `/u/${u.id}/read`), ...['words', 'ask', 'write', 'dict', 'quiz', 'kanji'].map((name) => `/u/math-01/${name}`),
-      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/today', '/review', '/parent'];
+      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/words', '/words/g1-01', '/spelling', '/spelling/g1-01', '/spelling/g3-02', '/today', '/review', '/parent'];
     for (const hash of screens) {
       await open(tab, hash);
       assert.ok((await overflow(tab)) <= 0, `가로 넘침: ${hash} ${width}px`);
@@ -389,6 +409,53 @@ try {
   assert.match(await page.locator('.score').textContent(), /마쳤어요/);
   assert.equal((await memo())['w:강'][0], 0, '틀린 글자는 오늘 다시');
 
+  const firstWordStep = wordGradesData[0].steps[0];
+  await go(`/words/${firstWordStep.id}`);
+  await page.getByRole('button', { name: '뜻 보고 고르기' }).click();
+  for (let i = 0; i < firstWordStep.words.length; i++) {
+    const options = await page.locator('.drill .choice').allTextContents();
+    assert.equal(new Set(options).size, 4, `낱말 보기 4개가 서로 다름: ${options}`);
+    await page.locator('.drill .choice').first().click();
+    assert.equal(await page.locator('.drill .choice.right').count(), 1, '낱말 정답 표시');
+    await page.locator('.drill > .btn').click();
+  }
+  assert.equal(Object.keys(await memo()).filter((k) => k.startsWith('v:')).length, firstWordStep.words.length, '낱말 결과를 기록함');
+  await page.getByRole('button', { name: '듣고 쓰기' }).click();
+  await page.locator('.drill input').fill(firstWordStep.words[0].w);
+  await page.locator('.drill input').press('Enter');
+  assert.match(await page.locator('.drill .feedback').textContent(), /정답!|아쉬워요/, '낱말 듣고 쓰기 채점');
+
+  const spStep = spellingGradesData[2].steps[1];
+  await go(`/spelling/${spStep.id}`);
+  const spCards = page.locator('.spelling-items .card');
+  assert.equal(await spCards.count(), 6, '맞춤법 6문항');
+  for (let i = 0; i < spStep.items.length; i++) {
+    await spCards.nth(i).getByRole('button', { name: spStep.items[i].answer, exact: true }).click();
+    assert.match(await spCards.nth(i).locator('.feedback').textContent(), /^정답!/);
+  }
+  assert.equal((await memo())[`s:${spStep.id}`][0], 1, '맞춤법 단계 결과를 기록함');
+  const spDict = page.locator('.spelling-dict .card').first();
+  await spDict.locator('input').fill(spStep.dict[0]);
+  await spDict.locator('input').press('Enter');
+  assert.match(await spDict.textContent(), /정확해요/, '맞춤법 받아쓰기');
+
+  const dueWord = firstWordStep.words[0].w;
+  await page.evaluate(([w, sid]) => {
+    const saved = JSON.parse(localStorage['kids-bilingual-workbook']);
+    localStorage['kids-bilingual-workbook'] = JSON.stringify({ ...saved, memo: { [`v:${w}`]: [0, 0], [`s:${sid}`]: [0, 0] } });
+  }, [dueWord, spStep.id]);
+  await page.reload();
+  await go('/today');
+  assert.match(await page.locator('.sub').textContent(), /낱말 1개.*맞춤법 1개/, '오늘의 연습에 낱말·맞춤법이 나옴');
+  await page.locator('.drill .choice').first().click();
+  await page.locator('.drill > .btn').click();
+  await page.getByRole('button', { name: '이어서 맞춤법' }).click();
+  for (let i = 0; i < spStep.items.length; i++) {
+    await page.locator('.drill .choice').first().click();
+    await page.locator('.drill > .btn').click();
+  }
+  assert.match(await page.locator('.score').textContent(), /마쳤어요/, '낱말·맞춤법 복습 완료');
+
   const asked = units.find((u) => u.quiz.some((q) => q.type !== 'choice'));
   const spot = asked.quiz.findIndex((q) => q.type !== 'choice');
   await go(`/u/${asked.id}/quiz`);
@@ -486,6 +553,8 @@ try {
   const printed = books(SUBJECTS, units);
   assert.equal(new Set(printed.map((b) => b.file)).size, printed.length, 'PDF 이름이 서로 다름');
   for (const { file } of printed) for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/${file}-${kind}.pdf`), `${file} ${kind} PDF 링크`);
+  for (const { grade } of wordGradesData) for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/words-g${grade}-${kind}.pdf`), `words-g${grade} ${kind} PDF 링크`);
+  for (const { grade } of spellingGradesData) for (const kind of ['workbook', 'answers']) assert.ok(links.includes(`pdf/spelling-g${grade}-${kind}.pdf`), `spelling-g${grade} ${kind} PDF 링크`);
   assert.ok(printed.some((b) => b.file === 'week-32') && printed.some((b) => b.file === 'korean-2'), '3학년 PDF 이름은 그대로');
   const pdf = path.join(ROOT, 'dist/pdf');
   if (fs.existsSync(pdf)) assert.deepEqual(fs.readdirSync(pdf).filter((f) => f.endsWith('.pdf') && !links.includes(`pdf/${f}`)), [], '만든 PDF는 모두 보호자 화면에 있음');
@@ -516,7 +585,7 @@ try {
   const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
   if (process.env.SIZES) console.log(`첫 화면 ${Math.round(total)}KB`, [...received.values()].map(([url, size]) => `${url.split('/').pop()} ${Math.round(size / 1024)}`));
   assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
-  assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
+  assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
   await open(visit, '/u/korean-01/write');
   await visit.waitForLoadState('networkidle');
   assert.ok(![...received.values()].some(([url]) => url.includes('gowun-all')), '교재 글자는 추린 글꼴에 모두 있음');

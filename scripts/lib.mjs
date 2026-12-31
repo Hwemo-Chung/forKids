@@ -149,6 +149,122 @@ export function validateKanji(grades) {
   return errors;
 }
 
+const KOREAN_WORDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/korean-words.json'), 'utf8'));
+const WORDS_REQUIRED = [1, 2];
+export function loadWords() {
+  return Object.keys(KOREAN_WORDS).map(Number).flatMap((grade) => {
+    const file = path.join(ROOT, `content/words/g${grade}.md`);
+    return fs.existsSync(file) ? [{ grade, steps: parseWords(fs.readFileSync(file, 'utf8'), grade) }] : [];
+  });
+}
+export function parseWords(src, grade) {
+  const steps = [];
+  const posMap = KOREAN_WORDS[grade] ?? {};
+  src.split('\n').forEach((raw, n) => {
+    const line = raw.trim();
+    const where = `content/words/g${grade}.md:${n + 1}`;
+    if (!line) return;
+    if (line.startsWith('## ')) {
+      const f = line.slice(3).split('|').map((s) => s.trim());
+      steps.push({ id: `g${grade}-${f[0].padStart(2, '0')}`, title: f[1], words: [], where });
+      return;
+    }
+    const f = line.split('|').map((s) => s.trim());
+    const sim = (f[4] ?? '').split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+    steps.at(-1).words.push({ w: f[0], meaning: f[1], ja: f[2], ex: f[3], sim, pos: posMap[f[0]] ?? '', where });
+  });
+  return steps;
+}
+export function validateWords(grades) {
+  const errors = [];
+  for (const g of WORDS_REQUIRED) {
+    if (!grades.some((x) => x.grade === g)) errors.push(`${g}학년 낱말 파일이 없음: content/words/g${g}.md`);
+  }
+  for (const { grade, steps } of grades) {
+    const expected = Object.keys(KOREAN_WORDS[grade] ?? {});
+    const got = steps.flatMap((s) => s.words.map((w) => w.w));
+    const missing = expected.filter((w) => !got.includes(w));
+    const extra = got.filter((w, i) => !expected.includes(w) || got.indexOf(w) !== i);
+    if (missing.length) errors.push(`${grade}학년 낱말이 빠짐(${missing.length}): ${missing.slice(0, 10).join(', ')}`);
+    if (extra.length) errors.push(`${grade}학년에 겹치거나 없는 낱말(${extra.length}): ${extra.slice(0, 10).join(', ')}`);
+    steps.forEach((s, i) => {
+      const bad = (where, what) => errors.push(`${where} ${what}`);
+      if (Number(s.id.split('-')[1]) !== i + 1 || !s.title) bad(s.where, '단계 번호나 제목이 맞지 않음');
+      if (!s.words.length || s.words.length > 15) bad(s.where, `낱말 ${s.words.length}개 (1~15개)`);
+      for (const w of s.words) {
+        if (!w.w || !w.meaning || !w.ja || !w.ex) bad(w.where, `${w.w || '?'} 낱말 칸 부족`);
+        else if (rubyFault(w.ja)) bad(w.where, `${rubyFault(w.ja)}: ${w.ja}`);
+        if (w.sim.includes(w.w)) bad(w.where, `${w.w} 비슷한말에 자기 자신이 들어 있음`);
+      }
+    });
+  }
+  return errors;
+}
+
+const SPELLING_REQUIRED = { 1: 6, 2: 10, 3: 13 };
+export function loadSpelling() {
+  return [1, 2, 3, 4].flatMap((grade) => {
+    const file = path.join(ROOT, `content/spelling/g${grade}.md`);
+    return fs.existsSync(file) ? [{ grade, steps: parseSpelling(fs.readFileSync(file, 'utf8'), grade) }] : [];
+  });
+}
+export function parseSpelling(src, grade) {
+  const steps = [];
+  src.split('\n').forEach((raw, n) => {
+    const line = raw.trim();
+    const where = `content/spelling/g${grade}.md:${n + 1}`;
+    if (!line) return;
+    if (line.startsWith('## ')) {
+      const f = line.slice(3).split('|').map((s) => s.trim());
+      steps.push({ id: `g${grade}-${f[0].padStart(2, '0')}`, title: f[1], rule: null, items: [], dict: [], loose: {}, where });
+      return;
+    }
+    const m = line.match(/^(rule|item|dict):\s?(.*)$/);
+    if (!m || !steps.length) throw new Error(`${where} 해석할 수 없는 줄: ${line}`);
+    const [, key, rest] = m;
+    const step = steps.at(-1);
+    const f = rest.split('|').map((s) => s.trim());
+    if (key === 'rule') step.rule = { text: f[0], source: f[1] ?? '' };
+    else if (key === 'dict') {
+      if (rest.includes('^')) step.loose[step.dict.length] = rest;
+      step.dict.push(rest.replaceAll('^', ' '));
+    } else if (key === 'item') {
+      const answer = f[1];
+      const why = f.at(-1);
+      const options = f.slice(1, -1);
+      step.items.push({ type: 'choice', q: f[0], options: shuffle(options, step.id + f[0]), answer, why, where });
+    }
+  });
+  return steps;
+}
+export function validateSpelling(grades) {
+  const errors = [];
+  for (const [g, count] of Object.entries(SPELLING_REQUIRED)) {
+    const found = grades.find((x) => x.grade === Number(g));
+    if (!found) errors.push(`${g}학년 맞춤법 파일이 없음: content/spelling/g${g}.md`);
+    else if (found.steps.length !== count) errors.push(`${g}학년 맞춤법이 ${count}단계가 아님: ${found.steps.length}단계`);
+  }
+  for (const { grade, steps } of grades) {
+    const maxDict = grade === 1 ? 15 : 30;
+    steps.forEach((s, i) => {
+      const bad = (where, what) => errors.push(`${where} ${what}`);
+      if (Number(s.id.split('-')[1]) !== i + 1 || !s.title) bad(s.where, '단계 번호나 제목이 맞지 않음');
+      if (!s.rule?.text || !s.rule?.source) bad(s.where, '규칙 또는 근거가 없음');
+      if (s.items.length !== 6) bad(s.where, `문항이 6개가 아님: ${s.items.length}개`);
+      for (const q of s.items) {
+        if (!q.q || !q.answer || !q.why) bad(q.where, `문항 칸 부족: ${q.q}`);
+        if (q.options.length < 2 || new Set(q.options).size !== q.options.length) bad(q.where, `보기가 서로 다른 2개 이상이 아님: ${q.q}`);
+      }
+      if (s.dict.length !== 2) bad(s.where, `받아쓰기가 2문장이 아님: ${s.dict.length}문장`);
+      for (const d of s.dict) {
+        if ([...d].length > maxDict) bad(s.where, `받아쓰기가 ${maxDict}자를 넘음: ${d}`);
+        if (/\d/.test(d)) bad(s.where, `받아쓰기에 숫자가 들어 있음: ${d}`);
+      }
+    });
+  }
+  return errors;
+}
+
 export function kanjiIn(units) {
   const text = units.flatMap((u) => [u.titleJa, ...u.ja, ...u.terms.map((t) => t.ja)]).join('').replace(/《[^》]*》/g, '');
   return new Set([...text].filter((c) => HAN.test(c) && c !== '々'));

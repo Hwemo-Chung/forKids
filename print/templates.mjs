@@ -90,3 +90,44 @@ export function hangulSheet(l, i, { name, lang, gloss, paths } = HANGUL) {
   return letters + page(`<h2>낱말 따라 쓰기</h2><div class="${l.words.length > 6 ? 'tight' : ''}">${l.words.map(([ko, jp]) => `<p class="q"><span lang="${lang}">${esc(ko)}</span>　${gloss(jp)}</p>${grid(`${ko} ${ko}`, 1)}`).join('')}</div>
 <h2>문장 읽고 쓰기</h2>${l.sentences.map((t) => `<p class="q" lang="${lang}">${esc(t)}</p>${grid(t, 1)}`).join('')}`, '낱말');
 }
+
+export function wordSheets(step, grade) {
+  const num = Number(step.id.split('-')[1]);
+  const box = (label, body) => `<section class="sheet" data-id="words-${step.id} ${label}" style="--c:#0f766e;--soft:#e6f7f5"><div class="head"><b>${grade}학년 낱말 ${num}</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
+<h1>${esc(step.title)}</h1>${body}<div class="foot"><span>${esc(step.title)}</span><span>${label}</span></div></section>`;
+  const rows = step.words.map((w) => `<tr><td>${esc(w.w)}</td><td class="ja-cell">${ja(w.ja)}</td><td><b>${esc(w.meaning)}</b><br><small>${esc(w.ex)}</small></td></tr>`).join('');
+  const pairs = [];
+  for (let i = 0; i < step.words.length; i += 2) {
+    const a = step.words[i].w;
+    const b = step.words[i + 1]?.w ?? '';
+    pairs.push(b ? `${a}   ${b}` : a);
+  }
+  const recall = step.words.map((w, i) => `<div class="word-ask"><span>${i + 1}. ${esc(w.meaning)}</span><i></i></div>`).join('');
+  return box('보기', `<table class="word-table"><thead><tr><th>낱말</th><th>일본어</th><th>뜻과 예문</th></tr></thead><tbody>${rows}</tbody></table>`)
+    + box('확인', `<h2>뜻을 보고 알맞은 낱말을 쓰세요</h2><div class="word-recall">${recall}</div>
+<h2>낱말 따라 쓰기</h2><div class="tight">${pairs.map((line) => grid(line, 1)).join('')}</div>`);
+}
+
+export function wordAnswerKey(step, grade) {
+  const num = Number(step.id.split('-')[1]);
+  return `<div class="key" style="--c:#0f766e;--soft:#e6f7f5"><h3>${grade}학년 낱말 ${num} · ${esc(step.title)}</h3>
+<p>${step.words.map((w, i) => `<b>${i + 1}.</b> ${esc(w.w)} <small>(${esc(w.meaning)})</small>`).join('　')}</p></div>`;
+}
+
+export function spellingSheet(step, grade) {
+  const num = Number(step.id.split('-')[1]);
+  const dictRows = grade === 1 ? 1 : 2;
+  const items = step.items.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　)'))}</p><div class="opts sp-opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>`).join('');
+  return `<section class="sheet spelling-sheet" data-id="spelling-${step.id}" style="--c:#6d28d9;--soft:#f3e8ff"><div class="head"><b>${grade}학년 맞춤법 ${num}</b><span>공부한 날: ____월 ____일　이름: ______________</span></div>
+<h1>${esc(step.title)}</h1><div class="goal">${esc(step.rule.text)} <small>(${esc(step.rule.source)})</small></div>
+<h2>골라 보기</h2>${items}
+<h2>받아쓰기: 어른이 불러 주는 문장을 써요</h2>${step.dict.map(() => grid('', dictRows)).join('')}
+<div class="foot"><span>${esc(step.title)}</span><span>${num}</span></div></section>`;
+}
+
+export function spellingAnswerKey(step, grade) {
+  const num = Number(step.id.split('-')[1]);
+  return `<div class="key" style="--c:#6d28d9;--soft:#f3e8ff"><h3>${grade}학년 맞춤법 ${num} · ${esc(step.title)}</h3>
+${step.items.map((q, i) => `<p><b>${i + 1}.</b> ${'①②③④'[q.options.indexOf(q.answer)]} ${esc(q.answer)} <small>(${esc(q.why)})</small></p>`).join('')}
+<p><b>받아쓰기로 불러 줄 문장.</b> ${step.dict.map((d, i) => `(${i + 1}) ${esc(d)}`).join('　')}</p></div>`;
+}

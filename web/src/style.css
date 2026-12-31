@@ -117,6 +117,8 @@ summary::before { content: '▸'; color: var(--c); }
 .star { color: #b45309; white-space: nowrap; }
 .word { text-align: center; }
 .bigword { font-size: 2rem; border: 0; background: none; cursor: pointer; display: block; width: 100%; }
+.word-head { font-size: 1.4rem; }
+.word-meaning { margin: .4em 0 .2em; font-size: 1.05rem; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #161412; --card: #22201d; --ink: #f1ede7; --mute: #b3aca2; --line: #3a3631; --soft: #33291f; }
   .tinted { --soft: #33291f; }

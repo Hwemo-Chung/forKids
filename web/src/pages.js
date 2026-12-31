@@ -21,16 +21,23 @@ export function home(data) {
   const subjects = data.subjects.filter((s) => s.grade === state.settings.grade);
   const total = data.units.reduce((n, u) => n + stars(u.id), 0);
   const next = data.units.filter((u) => subjects.some((s) => s.id === u.subject) && stars(u.id) < 5).sort((a, b) => a.week - b.week)[0];
-  const again = due('r').length + due('w').length;
+  const again = due('r').length + due('w').length + due('v').length + due('s').length;
   const kanji = data.kanji.flatMap((g) => g.steps.flatMap(([, chars]) => [...chars]));
+  const words = data.words.flatMap((g) => g.steps.flatMap(([, list]) => list));
+  const spellings = data.spelling.flatMap((g) => g.steps.map((_, i) => `g${g.grade}-${String(i + 1).padStart(2, '0')}`));
   return h('div', null,
     h('h1', null, '오늘도 한 걸음'),
     h('p', { class: 'sub' }, `공부한 날 ${state.days.length}일 · 모은 별 ${total}개 · 다시 풀 문제 ${wrongKeys(data).length}개`),
     gradePicker(data),
     next ? h('a', { class: 'hero', href: `#/u/${next.id}/read` }, h('small', null, '이어서 하기'), h('b', null, `${data.subjects.find((s) => s.id === next.subject).ko} ${next.week}주 · ${next.title}`)) : null,
     again ? h('a', { class: 'hero again', href: '#/today' }, h('small', null, '잊기 전에 다시'), h('b', null, `오늘의 연습 · ${again}개`)) : null,
-    h('div', { class: 'bases' }, [['hangul', '한글', data.hangul.length, Object.keys(state.hangul).length], ['kana', '가나', data.kana.length, Object.keys(state.kana).length], ['kanji', '한자', kanji.length, kanji.filter((c) => known(`r:${c}`)).length]]
-      .map(([page, name, all, done]) => h('a', { class: 'hero hangul', href: `#/${page}` }, h('small', null, '글씨 · 읽기 · 외우기'), h('b', null, `${name} ${done}/${all}`)))),
+    h('div', { class: 'bases' }, [
+      ['hangul', '한글', '글씨 · 읽기 · 외우기', data.hangul.length, Object.keys(state.hangul).length],
+      ['kana', '가나', '글씨 · 읽기 · 외우기', data.kana.length, Object.keys(state.kana).length],
+      ['kanji', '한자', '글씨 · 읽기 · 외우기', kanji.length, kanji.filter((c) => known(`r:${c}`)).length],
+      ['words', '낱말', '뜻 · 예문 · 쓰기', words.length, words.filter((w) => known(`v:${w}`)).length],
+      ['spelling', '맞춤법', '규칙 · 고르기 · 받아쓰기', spellings.length, spellings.filter((s) => known(`s:${s}`)).length],
+    ].map(([page, name, sub, all, done]) => h('a', { class: 'hero hangul', href: `#/${page}` }, h('small', null, sub), h('b', null, `${name} ${done}/${all}`)))),
     h('div', { class: 'subjects' }, subjects.map((s) => {
       const list = data.units.filter((u) => u.subject === s.id);
       return h('a', { class: 'subject tinted', href: `#/s/${s.id}`, style: `--c:${s.color};--tint:${s.soft}` },
@@ -135,6 +142,8 @@ export function parent(data) {
     h('div', { class: 'card' }, h('h2', null, '인쇄용 PDF'), h('p', { class: 'hint' }, 'A4, 배율 100%로 인쇄합니다. 인터넷에 연결되어 있어야 열립니다.'),
       h('p', null, pdf('hangul', 'workbook', '한글 기초 학습지'), ' · ', pdf('kana', 'workbook', '가나 기초 학습지')),
       data.kanji.map(({ grade }) => h('p', null, pdf(`kanji-g${grade}`, 'workbook', `${grade}학년 한자 학습지`))),
+      data.words.map(({ grade }) => h('p', null, pdf(`words-g${grade}`, 'workbook', `${grade}학년 낱말 학습지`), ' · ', pdf(`words-g${grade}`, 'answers', '정답'))),
+      data.spelling.map(({ grade }) => h('p', null, pdf(`spelling-g${grade}`, 'workbook', `${grade}학년 맞춤법 학습지`), ' · ', pdf(`spelling-g${grade}`, 'answers', '정답'))),
       gradesIn(data).map((g) => h('details', null, h('summary', null, `${g}학년`), pdfs.filter((b) => b.grade === g).map(({ file, label }) => h('p', null, pdf(file, 'workbook', `${label} 학습지`), ' · ', pdf(file, 'answers', '정답')))))),
     h('div', { class: 'card' }, h('h2', null, '기록 옮기기'), h('p', { class: 'hint' }, '기록은 이 기기의 이 브라우저에만 저장됩니다. 아이패드에서는 공유 버튼의 "홈 화면에 추가"로 설치해 쓰세요. 설치하지 않고 7일 넘게 쓰지 않으면 Safari가 기록을 지울 수 있습니다.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => {
@@ -145,5 +154,5 @@ export function parent(data) {
       } }, '내보내기'), h('label', null, '가져오기 ', file),
       h('button', { class: 'btn ghost', onclick: () => { if (confirm('학습 기록을 모두 지울까요?')) { reset(); location.reload(); } } }, '기록 지우기'))),
     h('div', { class: 'card' }, h('h2', null, '출처와 라이선스'),
-      h('p', { class: 'hint' }, '한자 획순은 Ulrich Apel의 ', h('a', { href: 'https://kanjivg.tagaini.net' }, 'KanjiVG'), ' 데이터(', h('a', { href: 'https://creativecommons.org/licenses/by-sa/3.0/' }, 'CC BY-SA 3.0'), ')를 추려 썼습니다. 글꼴은 Gowun Dodum과 Klee One(', h('a', { href: 'https://openfontlicense.org' }, 'SIL Open Font License 1.1'), ')에서 쓰는 글자만 추렸습니다. 원고와 코드는 ', h('a', { href: 'https://github.com/Hwemo-Chung/forKids' }, 'GitHub'), '에 있습니다.')));
+      h('p', { class: 'hint' }, '한자 획순은 Ulrich Apel의 ', h('a', { href: 'https://kanjivg.tagaini.net' }, 'KanjiVG'), ' 데이터(', h('a', { href: 'https://creativecommons.org/licenses/by-sa/3.0/' }, 'CC BY-SA 3.0'), ')를 추려 썼습니다. 낱말 목록은 국립국어원 「한국어 학습용 어휘 선정 결과 보고서」(2003, 공공누리 제1유형)에서 뽑아 뜻풀이와 예문을 새로 썼습니다. 글꼴은 Gowun Dodum과 Klee One(', h('a', { href: 'https://openfontlicense.org' }, 'SIL Open Font License 1.1'), ')에서 쓰는 글자만 추렸습니다. 원고와 코드는 ', h('a', { href: 'https://github.com/Hwemo-Chung/forKids' }, 'GitHub'), '에 있습니다.')));
 }

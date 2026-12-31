@@ -7,6 +7,7 @@ import { question } from './quiz.js';
 import { plain, readQuestion, fillQuestion } from './ask.js';
 import { syllablePaths } from './strokes.js';
 import { roleOf } from './shape.js';
+import { wordReviewDrill, spellingReviewDrill } from './words.js';
 
 const gradeOf = (data, c) => data.kanji.find((g) => g.steps.some(([, chars]) => chars.includes(c)))?.grade;
 export const kanjiGrades = (data, chars) => [...new Set(chars.map((c) => gradeOf(data, c)).filter(Boolean))];
@@ -75,16 +76,45 @@ export function todayPage(data) {
   const entries = new Map(Object.values(data.kanjiSteps).flat().flatMap((s) => s.kanji).map((k) => [k.c, k]));
   const read = due('r').map((c) => entries.get(c)).filter(Boolean).slice(0, LIMIT);
   const write = due('w').filter((c) => data.strokes[c] || syllablePaths(c)).slice(0, LIMIT);
+  const wordPool = Object.values(data.wordSteps).flat().flatMap((s) => s.words);
+  const wordMap = new Map(wordPool.map((w) => [w.w, w]));
+  const words = due('v').map((w) => wordMap.get(w)).filter(Boolean).slice(0, LIMIT);
+  const spellMap = new Map(Object.values(data.spellingSteps).flat().map((s) => [s.id, s]));
+  const spellings = due('s').map((id) => spellMap.get(id)).filter(Boolean).slice(0, 5);
   const box = h('div');
+  const finish = () => { box.replaceChildren(h('p', { class: 'score' }, '오늘의 연습을 마쳤어요.'), h('a', { class: 'btn', href: '#/' }, '처음으로')); };
+  const doSpellings = () => {
+    if (!spellings.length) return finish();
+    box.replaceChildren(spellingReviewDrill(spellings, finish));
+  };
+  const doWords = () => {
+    if (!words.length) return doSpellings();
+    box.replaceChildren(wordReviewDrill(words, wordPool, () => (spellings.length
+      ? h('button', { class: 'btn', onclick: doSpellings }, '이어서 맞춤법')
+      : finish())));
+  };
   const writing = (i) => {
-    if (i === write.length) { box.replaceChildren(h('p', { class: 'score' }, '오늘의 연습을 마쳤어요.'), h('a', { class: 'btn', href: '#/' }, '처음으로')); return; }
+    if (i === write.length) {
+      if (words.length) return doWords();
+      if (spellings.length) return doSpellings();
+      return finish();
+    }
     const c = write[i];
     const k = entries.get(c);
     const lang = data.strokes[c] ? 'ja' : 'ko';
     box.replaceChildren(h('p', { class: 'hint' }, `가리고 쓰기 ${i + 1} / ${write.length}`), practice(c, { paths: data.strokes[c] ?? syllablePaths(c), strokes: data.strokes, lang, from: 2, onEnd: () => writing(i + 1),
       cue: k ? cueOf(k) : letterCue(data, lang === 'ja' ? 'kana' : 'hangul', c) }));
   };
-  if (read.length) box.append(drill(read, [...entries.values()], () => h('button', { class: 'btn', onclick: () => writing(0) }, '이어서 쓰기')));
-  else writing(0);
-  return h('div', null, h('h1', null, '오늘의 연습'), h('p', { class: 'sub' }, read.length + write.length ? `읽기 ${read.length}개, 쓰기 ${write.length}개` : '오늘 다시 볼 글자가 없어요.'), box);
+  if (read.length) {
+    const nextLabel = write.length || (!words.length && !spellings.length) ? '이어서 쓰기' : words.length ? '이어서 낱말' : '이어서 맞춤법';
+    box.append(drill(read, [...entries.values()], () => h('button', { class: 'btn', onclick: () => writing(0) }, nextLabel)));
+  } else writing(0);
+  const summary = (() => {
+    const total = read.length + write.length + words.length + spellings.length;
+    if (!total) return '오늘 다시 볼 글자가 없어요.';
+    if (!words.length && !spellings.length) return `읽기 ${read.length}개, 쓰기 ${write.length}개`;
+    return [['읽기', read.length], ['쓰기', write.length], ['낱말', words.length], ['맞춤법', spellings.length]]
+      .filter(([, n]) => n).map(([label, n]) => `${label} ${n}개`).join(', ');
+  })();
+  return h('div', null, h('h1', null, '오늘의 연습'), h('p', { class: 'sub' }, summary), box);
 }

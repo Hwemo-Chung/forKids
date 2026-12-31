@@ -27,3 +27,16 @@ export function fillQuestion(k, pool) {
   const others = shuffled(pool.filter((p) => p.c !== k.c && p.ko !== k.ko)).slice(0, 3).map((p) => p.c);
   return { type: 'choice', mute: true, q: `□에 들어갈 한자는? 「${plain(word).replaceAll(k.c, '□')}」 ${reading(word)}, ${k.ko}`, options: shuffled([k.c, ...others]), answer: k.c, say: reading(word), why: `${plain(word)} = ${reading(word)}` };
 }
+
+export function wordQuestion(w, pool) {
+  const blocked = new Set([w.w, ...(w.sim ?? [])]);
+  const valid = (x) => !blocked.has(x.w) && !(x.sim ?? []).includes(w.w) && x.meaning !== w.meaning;
+  const same = shuffled(pool.filter((x) => valid(x) && x.pos === w.pos));
+  const rest = shuffled(pool.filter((x) => valid(x) && x.pos !== w.pos));
+  const picked = [];
+  for (const x of [...same, ...rest]) {
+    if (picked.length === 3) break;
+    if (!picked.includes(x.w)) picked.push(x.w);
+  }
+  return { type: 'choice', q: `뜻이 '${w.meaning}'인 낱말은?`, options: shuffled([w.w, ...picked]), answer: w.w, why: `${w.w}: ${w.meaning} (${w.ex})` };
+}
