@@ -1,3 +1,9 @@
 {
-  "static": {}
+  "static": {},
+  "ui": {
+    "a11y-color-contrast": {
+      "forkids/@desktop": 1,
+      "forkids/@phone": 1
+    }
+  }
 }

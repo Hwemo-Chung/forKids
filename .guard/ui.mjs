@@ -58,8 +58,9 @@ async function visit(browser, origin, ui, route, viewport, shotPath) {
     locale: ui.locale ?? 'ko-KR',
     timezoneId: ui.timezone ?? 'Asia/Seoul',
     reducedMotion: 'reduce',
-    serviceWorkers: 'block',
+    serviceWorkers: ui.mock ? 'block' : 'allow',
   });
+  if (ui.mock) await context.addInitScript(() => delete Navigator.prototype.serviceWorker);
   const found = [];
   const add = (check, detail) => found.push({ check, detail });
   const quiet = (ui.ignoreConsole ?? []).map((p) => new RegExp(p));

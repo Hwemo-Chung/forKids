@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { count, writeBaseline } from './baseline.mjs';
@@ -10,6 +10,8 @@ import { scan } from './static.mjs';
 
 const WORKFLOW = '.github/workflows/guard.yml';
 const SHIPPED = ['guard.mjs', 'ui.mjs', 'lib', 'rules/common', 'rule-tests/common', 'ui-fixtures', 'package.json', 'package-lock.json', 'sgconfig.yml', '.gitignore'];
+const ESLINT = /(^|\/)(eslint\.config\.\w+|\.eslintrc(\.\w+)?)$/;
+const LINT_OFF = '/* eslint-disable */\n';
 const VIEWPORTS = [
   { name: 'phone', width: 390, height: 844 },
   { name: 'desktop', width: 1280, height: 800 },
@@ -41,6 +43,15 @@ function projectInstall(root, plan) {
     npm: plan.hasLock ? 'npm ci' : 'npm install',
   }[plan.pm];
   return [...(tool ? [`- run: npm install -g ${tool}`] : []), ...(plan.pm === 'yarn' ? ['- run: corepack enable'] : []), `- run: ${install}`];
+}
+
+// 저장소의 eslint .가 이 폴더까지 읽는다. 저장소의 ESLint 설정을 고치지 않고 빼는 방법은 파일 머리글뿐이다.
+function keepOutOfEslint(guardDir) {
+  const scripts = ['guard.mjs', 'ui.mjs', ...readdirSync(join(guardDir, 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => join('lib', f))];
+  for (const f of scripts.map((p) => join(guardDir, p))) {
+    const [, shebang, body] = readFileSync(f, 'utf8').match(/^(#![^\n]*\n)?([\s\S]*)$/);
+    if (!body.startsWith(LINT_OFF)) writeFileSync(f, `${shebang ?? ''}${LINT_OFF}${body}`);
+  }
 }
 
 export function workflow(root, plan, ui) {
@@ -191,6 +202,7 @@ export async function init(here, root, opt) {
       rmSync(join(guardDir, p), { recursive: true, force: true });
       cpSync(join(here, p), join(guardDir, p), { recursive: true });
     }
+    if (listFiles(root).some((f) => ESLINT.test(f))) keepOutOfEslint(guardDir);
   }
   for (const p of ['rules/project', 'rule-tests/project']) {
     if (existsSync(join(guardDir, p))) continue;
