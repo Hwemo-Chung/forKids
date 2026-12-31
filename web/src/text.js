@@ -27,12 +27,28 @@ const unify = (s) => s.normalize('NFC')
 const dropMarks = (s) => s.replace(/[,!?"()[\]…]|\.(?!\d)/g, '');
 
 export const answerKey = (s) => dropMarks(unify(s)).toLowerCase().replace(/[\s']/g, '');
+const ENDINGS = ['이에요', '예요', '입니다', '이요', '요'];
 export const accepts = (answers, value) => {
   const given = answerKey(value);
-  const word = given.replace(/(?:이에요|예요|입니다)$/, '');
-  return answers.map(answerKey).some((a) => a === given || a === word);
+  const said = [given, ...ENDINGS.filter((e) => given.endsWith(e)).map((e) => given.slice(0, -e.length))];
+  return answers.map(answerKey).some((a) => said.includes(a));
+};
+// '무엇을 샀나요?'에 '우산을'이라고 쓰거나 '4dL = ___mL'에 '400mL'라고 빈칸 뒤의 말까지 쓴 답도 맞습니다.
+const JOSA = ['을', '를', '이', '가', '은', '는'];
+export const isCorrect = (q, value) => {
+  if (q.type === 'choice') return value === q.answer;
+  if (accepts(q.answers, value)) return true;
+  const given = answerKey(value);
+  const after = answerKey(q.q.split('___')[1] ?? '');
+  const extra = q.type === 'blank' ? [...after].map((_, i) => after.slice(0, i + 1)) : JOSA;
+  return extra.some((e) => given.endsWith(e) && accepts(q.answers, given.slice(0, -e.length)));
 };
 export const dictationKey = (s) => dropMarks(unify(s)).replace(/\s+/g, ' ').trim();
+// 원고의 ^는 띄어 쓰는 것이 원칙이고 붙여 써도 되는 자리입니다 (한글 맞춤법 제43항, 제47항). 띄어 쓴 문장이 맨 앞에 옵니다.
+export const spellings = (sentence) => {
+  const [first, ...rest] = sentence.split('^');
+  return rest.reduce((all, part) => all.flatMap((s) => [`${s} ${part}`, s + part]), [first]);
+};
 
 export const sentences = (line) => line.match(/\S.*?(?:[.?!]+["'”’)\]]*(?=\s+(?!하고\s)|$)|$)/g) ?? [];
 

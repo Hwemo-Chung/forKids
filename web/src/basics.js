@@ -3,7 +3,7 @@ import { state, touchToday } from './store.js';
 import { speak } from './speech.js';
 import { pad, syllablePaths } from './strokes.js';
 import { practice } from './practice.js';
-import { soundKey } from './text.js';
+import { soundKey, syllable } from './text.js';
 
 const KINDS = {
   hangul: { title: '한글 기초 다지기', back: '한글 기초', lang: 'ko', voice: 'ko-KR', gloss: ja, same: (a, b) => soundKey(a) === soundKey(b), paths: (data, c) => syllablePaths(c) },
@@ -11,11 +11,18 @@ const KINDS = {
 };
 const FEW = 8;
 
-// 소리만으로는 あ와 ア, 애와 에를 가릴 수 없어서 글자 종류와 그 글자가 든 낱말을 함께 보여 줍니다.
+// 소리만으로는 あ와 ア, 애와 에, を와 お, ュ와 ユ를 가릴 수 없어서 글자 종류와 그 글자가 든 낱말을 함께 보여 줍니다.
+// 요즘 소리가 같은 모음은 그 모음이 든 낱말로 가립니다.
+const VOWELS = { ㅐ: ['개', '犬《いぬ》'], ㅔ: ['게', 'かに'], ㅒ: ['얘기', '話《はなし》'], ㅖ: ['시계', '時計《とけい》'], ㅙ: ['돼지', 'ぶた'], ㅚ: ['열쇠', 'かぎ'], ㅞ: ['스웨터', 'セーター'] };
 export function letterCue(data, kind, c) {
   const { lang, voice } = KINDS[kind];
-  const name = kind === 'hangul' ? '한글' : /\p{Script=Katakana}|ー/u.test(c) ? '가타카나' : '히라가나';
-  const [word, meaning] = data[kind].flatMap((l) => l.words).find(([w]) => w.length > 1 && w.includes(c)) ?? [];
+  if (VOWELS[c]) {
+    const [example, gloss] = VOWELS[c];
+    return h('div', null, h('p', { class: 'q' }, '□에 든 모음', h('br'), `「${[...example].map((x) => (syllable(x).jung === c ? '□' : x)).join('')}」 `, ja(gloss)),
+      h('button', { class: 'btn', onclick: () => speak(example, voice) }, '🔊 듣고 쓰기'));
+  }
+  const name = kind === 'hangul' ? '한글' : `${/[ぁぃぅぇぉっゃゅょァィゥェォッャュョ]/.test(c) ? '작은 ' : ''}${/\p{Script=Katakana}|ー/u.test(c) ? '가타카나' : '히라가나'}`;
+  const [word, meaning] = /[をヲ]/.test(c) ? [`ほん${c}よむ`, '책을 읽다'] : data[kind].flatMap((l) => l.words).find(([w]) => w.length > 1 && w.includes(c)) ?? [];
   return h('div', null, h('p', { class: 'q' }, name, word ? [h('br'), h('span', { lang }, `「${word.replaceAll(c, '□')}」`), ' ', KINDS[kind].gloss(meaning)] : null),
     h('button', { class: 'btn', onclick: () => speak(word ?? c, voice) }, '🔊 듣고 쓰기'));
 }

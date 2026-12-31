@@ -54,7 +54,7 @@ export function parseUnits(src, subject, file) {
     if (line.startsWith('## ')) {
       const [week, title, titleJa] = line.slice(3).split('|').map((s) => s.trim());
       u = { id: `${subject}-${String(week).padStart(2, '0')}`, subject, week: Number(week), title, titleJa,
-        goal: '', text: [], ja: [], terms: [], read: [], write: [], dict: [], quiz: [], checks: [], where };
+        goal: '', text: [], ja: [], terms: [], read: [], write: [], dict: [], loose: {}, quiz: [], checks: [], where };
       units.push(u);
       block = null;
       return;
@@ -73,7 +73,7 @@ export function parseUnits(src, subject, file) {
     else if (key === 'term') u.terms.push({ word: f[0], ja: f[1], meaning: f[2], extra: f[3] ?? '' });
     else if (key === 'read') u.read.push({ q: f[0], a: f[1], why: f[2] });
     else if (key === 'write') u.write.push({ prompt: f[0], model: f[1] });
-    else if (key === 'dict') u.dict.push(rest);
+    else if (key === 'dict') { if (rest.includes('^')) u.loose[u.dict.length] = rest; u.dict.push(rest.replaceAll('^', ' ')); }
     else if (key === 'check') u.checks.push({ expr: rest, where });
     else if (key === 'choice') {
       const answer = f[1];

@@ -1,7 +1,7 @@
 import { h, ja, reading, kanjiOf } from './ui.js';
 import { state, save, unit as record, touchToday, stars, progress } from './store.js';
 import { speak, speakList, stop } from './speech.js';
-import { sentences, syllable, dictationKey, align, hint } from './text.js';
+import { sentences, syllable, dictationKey, spellings, align, hint } from './text.js';
 import { pad, syllablePaths } from './strokes.js';
 import { practice, handLine, canHandWrite } from './practice.js';
 import { question } from './quiz.js';
@@ -40,9 +40,10 @@ const MARK = (o) => {
   if (!o.got) return h('span', { class: 'miss' }, '□');
   return h(o.want ? 'span' : 's', { class: 'miss' }, o.got);
 };
-function dictationResult(sentence, value) {
-  const ops = align(dictationKey(sentence), dictationKey(value));
-  const wrong = ops.filter((o) => o.want !== o.got);
+const misses = (ops) => ops.filter((o) => o.want !== o.got);
+function dictationResult(sentence, value, loose = sentence) {
+  const [ops] = spellings(loose).map((s) => align(dictationKey(s), dictationKey(value))).sort((a, b) => misses(a).length - misses(b).length);
+  const wrong = misses(ops);
   if (!wrong.length) return { ok: true, view: [h('p', { class: 'good' }, '정확해요!'), h('p', { class: 'letters' }, sentence)] };
   const spacing = (o) => o.want === ' ' || o.got === ' ';
   const letters = wrong.filter((o) => !spacing(o));
@@ -146,7 +147,7 @@ const views = {
           result.replaceChildren(h('p', null, '먼저 듣고 써 보세요.'));
           return;
         }
-        const { ok, view } = dictationResult(sentence, input.value);
+        const { ok, view } = dictationResult(sentence, input.value, u.loose[i]);
         if (ok) r.dict[i] = true;
         touchToday();
         title();
@@ -160,7 +161,7 @@ const views = {
       return h('div', { class: 'card' }, label,
         h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speak(sentence) }, '🔊 듣기'), h('button', { class: 'btn ghost', onclick: () => speakList(sentence.split(' '), undefined, { rate: SLOW }) }, '🐢 낱말씩 천천히')),
         h('form', { class: 'row dictation', onsubmit: check }, input, h('button', { class: 'btn' }, '확인')),
-        result, reveal('소리가 안 나오면: 3초 보고 쓰기', peek), canHandWrite(sentence) ? byHand(sentence) : null);
+        result, reveal('소리가 안 나오면: 3초 보고 쓰기', peek), canHandWrite(sentence) ? byHand(u.loose[i] ?? sentence) : null);
     })];
   },
   quiz(u, r) {

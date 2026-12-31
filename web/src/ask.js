@@ -3,12 +3,14 @@ import { misreadings } from './kana.js';
 
 export const plain = (s) => s.replace(/《[^》]*》/g, '');
 const hira = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
-// 한 글자짜리 낱말은 다른 읽기도 맞을 수 있습니다. 三つ는 みっつ로 세지만 みつ로도 읽습니다.
-const OTHER = { 三つ: 'みつ', 四つ: 'よつ', 六つ: 'むつ', 八つ: 'やつ' };
+// 사전(JMdict)에 다른 읽기가 있는 낱말입니다. 三つ는 みっつ로 세지만 みつ로도 읽으므로 틀린 보기로 내지 않습니다.
+const OTHER = { 三つ: 'みつ', 四つ: 'よつ', 六つ: 'むつ', 八つ: 'やつ', 山: 'むれ', 川: 'がわ', 人: 'と', 家: 'ち', 弟: 'おとと・おと', 時: 'どき', 安心: 'あんじん', 顔: 'がお',
+  回る: 'みる', 道: 'ち', 秋: 'とき', 羽: 'わ', 係: 'がかり', 反る: 'かえる', 平ら: 'だいら', 服: 'ぶく', 歯: 'よわい', 種: 'くさ', 好き: 'ずき', 城: 'き', 観客: 'かんかく', 付ける: 'づける', 位: 'ぐらい', 郡: 'こおり', 生産: 'せいざん' };
 function alsoRight(k, word) {
+  const listed = OTHER[plain(word)]?.split('・') ?? [];
   const tail = plain(word).split(k.c)[1];
-  if (plain(word)[0] !== k.c || /[^ぁ-ゖ]/.test(tail ?? '')) return [];
-  return [OTHER[plain(word)], ...[k.on, k.kun].flatMap((list) => hira(list).split('・')).map((r) => r.split('(')[0] + tail)].filter(Boolean);
+  if (plain(word)[0] !== k.c || /[^ぁ-ゖ]/.test(tail ?? '')) return listed;
+  return [...listed, ...[k.on, k.kun].flatMap((list) => hira(list).split('・')).map((r) => r.split('(')[0] + tail)];
 }
 
 export function readQuestion(k, pool) {

@@ -41,11 +41,11 @@ export function practice(c, { paths, strokes, lang = 'ko', cue = null, from = 0,
   return root;
 }
 
-// 문장을 칸마다 한 글자씩 손으로 쓰고 글자마다 확인합니다. 문장 부호와 숫자는 칸에 미리 적어 둡니다.
+// 문장을 칸마다 한 글자씩 손으로 쓰고 글자마다 확인합니다. ^는 붙여 써도 되는 자리입니다. 문장 부호와 숫자는 칸에 미리 적어 둡니다.
 export const canHandWrite = (text) => /[가-힣]/.test(text);
 export function handLine(text, pathsOf) {
   const letters = [...text];
-  const board = pad(letters.map((c) => (pathsOf(c) ? ' ' : c)).join(''), { cols: 10 });
+  const board = pad(letters.map((c) => (c === '^' || pathsOf(c) ? ' ' : c)).join(''), { cols: 10 });
   const note = h('div', { 'aria-live': 'polite' });
   const tools = h('div', { class: 'row' });
   const cellOf = (s) => {
@@ -62,9 +62,12 @@ export function handLine(text, pathsOf) {
     // 띄어 쓰지 않았거나 더 띄어 쓴 만큼 뒤의 글자가 밀린 칸 수
     let shift = 0;
     letters.forEach((c, i) => {
-      if (c === ' ') {
+      if (c === ' ' || c === '^') {
         asked++;
-        if (cells.has(i + shift) && look(letters[i + 1], i + shift)?.ok) { faults.push({ cell: i + shift, why: `'${letters[i + 1]}' 앞에서 한 칸을 띄어 써요.` }); shift--; }
+        if (cells.has(i + shift) && look(letters[i + 1], i + shift)?.ok) {
+          if (c === ' ') faults.push({ cell: i + shift, why: `'${letters[i + 1]}' 앞에서 한 칸을 띄어 써요.` });
+          shift--;
+        }
         return;
       }
       if (!pathsOf(c)) { shift = 0; return; }

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, strokesOf } from './lib.mjs';
-import { accepts, answerKey, dictationKey, align, hint, sentences, soundKey } from '../web/src/text.js';
+import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
 import { misreadings } from '../web/src/kana.js';
@@ -22,6 +22,15 @@ for (const said of ['달팽이', '달팽이예요.', '달팽이입니다']) asse
 for (const said of ['금강산이에요', '금강산 입니다']) assert.ok(accepts(['금강산'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['달팽', '예요', '달팽이가 아니에요', '개구리예요']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);
 assert.ok(accepts(['멈춰요', '예요'], '예요'));
+for (const said of ['날씨요', '날씨이요']) assert.ok(accepts(['날씨'], said), `'요'만 붙인 답: ${said}`);
+const blankOf = (q, ...answers) => ({ type: 'blank', q, answers });
+for (const [q, said] of [[blankOf('4dL = ___mL', '400'), '400mL'], [blankOf('___를 써요.', '돋보기'), '돋보기를'], [blankOf('일본의 都道府県은 모두 ___개예요.', '47'), '47개예요']]) assert.ok(isCorrect(q, said), `빈칸 뒤의 말까지 쓴 답: ${said}`);
+for (const [q, said] of [[blankOf('4dL = ___mL', '400'), 'mL'], [blankOf('4dL = ___mL', '400'), '40mL'], [blankOf('책___ 읽어요.', '을'), '를 읽어요']]) assert.ok(!isCorrect(q, said), `틀린 답: ${said}`);
+assert.ok(isCorrect({ type: 'short', q: '무엇을 소개하는 글인가요?', answers: ['우산'] }, '우산을'), '조사를 붙인 답');
+assert.ok(!isCorrect({ type: 'short', q: '무엇을 소개하는 글인가요?', answers: ['우산'] }, '우를'));
+assert.deepEqual(spellings('책을 읽어^드렸어요.'), ['책을 읽어 드렸어요.', '책을 읽어드렸어요.'], '붙여 써도 되는 자리');
+assert.deepEqual(spellings('여덟^시 삼십^분').length, 4);
+assert.deepEqual(spellings('밥을 먹어요.'), ['밥을 먹어요.']);
 assert.deepEqual(sentences('그래서 4cm 7mm는 4.7cm라고 써요. 0.1은 "영 점 일"이에요.'), ['그래서 4cm 7mm는 4.7cm라고 써요.', '0.1은 "영 점 일"이에요.']);
 assert.deepEqual(sentences('"가자!" 하고 말했어요. "좋아. 가자."'), ['"가자!" 하고 말했어요.', '"좋아.', '가자."']);
 const hints = (want, got) => align(dictationKey(want), dictationKey(got)).map(hint).filter(Boolean);
@@ -32,7 +41,7 @@ assert.deepEqual(hints('밥을 먹어요.', '밥을먹어요.'), ['∨ 자리는
 assert.deepEqual(hints('개가 와요.', '게가 와요.'), ["'게' 자의 모음을 다시 보세요."]);
 assert.equal(soundKey('개'), soundKey('게'));
 assert.deepEqual(untaught('누나는 가요.', 1), ['는', '가', '요'], '1주에 배우지 않은 글자');
-assert.deepEqual([untaught('과자', 11), untaught('과자', 12)], [['과'], []], '겹모음은 12주부터');
+assert.deepEqual([untaught('과자', 11), untaught('과자', 12)], [['과'], []], 'ㅘ는 12주부터');
 assert.deepEqual([untaught('앉아 읽어요', 13), untaught('앉아 읽어요', 14)], [['앉', '읽'], []], '겹받침은 14주부터');
 const STROKES = { ㄱ: 1, ㄴ: 1, ㄷ: 2, ㄹ: 3, ㅁ: 3, ㅂ: 4, ㅅ: 2, ㅇ: 1, ㅈ: 3, ㅊ: 4, ㅋ: 2, ㅌ: 3, ㅍ: 4, ㅎ: 3, ㄲ: 2, ㄸ: 4, ㅃ: 8, ㅆ: 4, ㅉ: 6,
   ㄳ: 3, ㄵ: 4, ㄶ: 4, ㄺ: 4, ㄻ: 6, ㄼ: 7, ㄽ: 5, ㄾ: 6, ㄿ: 7, ㅀ: 6, ㅄ: 6, ㅏ: 2, ㅑ: 3, ㅓ: 2, ㅕ: 3, ㅗ: 2, ㅛ: 3, ㅜ: 2, ㅠ: 3, ㅡ: 1, ㅣ: 1,
@@ -68,6 +77,11 @@ for (const { steps } of loadKanji()) {
   const pool = steps.flatMap((s) => s.kanji);
   for (const k of pool) for (let i = 0; i < 4; i++) for (const q of [readQuestion(k, pool), fillQuestion(k, pool)]) assert.ok(new Set(q.options).size === 4 && q.options.includes(q.answer), `${k.c} 보기: ${q.options}`);
   for (const k of pool.filter((p) => '三四六八'.includes(p.c))) for (let i = 0; i < 20; i++) assert.ok(!readQuestion(k, pool).options.some((o) => ['みつ', 'よつ', 'むつ', 'やつ'].includes(o)), '맞는 다른 읽기를 틀린 보기로 내지 않음');
+}
+const entry = new Map(loadKanji().flatMap(({ steps }) => steps.flatMap((s) => s.kanji)).map((k) => [k.c, k]));
+for (const [c, other, also] of [['上', '紙', 'かみ'], ['秋', '時', 'とき'], ['羽', '輪', 'わ'], ['種', '草', 'くさ'], ['城', '木', 'き']]) {
+  const pool = [c, other, '一', '二'].map((x) => entry.get(x));
+  for (let i = 0; i < 60; i++) { const q = readQuestion(entry.get(c), pool); assert.ok(!q.q.includes(`「${c}」`) || !q.options.includes(also), `${c}는 ${also}로도 읽으므로 틀린 보기로 내지 않음`); }
 }
 assert.match(look('川', kanjiStrokes, drawn(kanjiStrokes['川']).map((s) => [...s].reverse())).notes.join(), /반대쪽/);
 assert.match(look('二', kanjiStrokes, drawn(kanjiStrokes['二']).reverse()).notes.join(), /차례/);
@@ -223,7 +237,7 @@ try {
   const shown = await page.locator('.sentence').allTextContents();
   assert.ok(!shown.some((t) => /\d\.$/.test(t) && !decimal[1].includes(`${t} `) && !decimal[1].endsWith(t)), `소수점에서 끊김: ${shown.join(' / ')}`);
 
-  const point = units.flatMap((u) => u.quiz.map((q, i) => ({ u, q, i }))).find(({ q }) => q.answers?.every((a) => /\d\.\d/.test(a)));
+  const point = units.flatMap((u) => u.quiz.map((q, i) => ({ u, q, i }))).find(({ q }) => /\d\.\d/.test(q.answers?.[0]));
   await go(`/u/${point.u.id}/quiz`);
   const pointCard = page.locator('section .card').nth(point.i);
   await pointCard.locator('input').fill(point.q.answers[0].replace('.', ''));
@@ -414,6 +428,28 @@ try {
   assert.ok((await writeLine(sentence)).includes(`${cells}칸 중 ${cells}칸을 바르게`), '문장을 바르게 씀');
   const noSpace = await writeLine(sentence.replace(' ', ''));
   assert.ok(noSpace.includes(`${cells}칸 중 ${cells - 1}칸을 바르게`) && noSpace.includes('앞에서 한 칸을 띄어 써요'), `띄어쓰기만 틀림: ${noSpace}`);
+  const eitherWay = units.find((u) => u.id === 'g2-korean-01');
+  if (eitherWay) {
+    const [[at, marked]] = Object.entries(eitherWay.loose);
+    await go('/u/g2-korean-01/dict');
+    const card = page.locator('section .card').nth(Number(at));
+    await card.getByText('손으로 쓰고 글씨 확인하기').click();
+    const all = [...marked].filter((c) => /[가-힣 ^]/.test(c)).length;
+    for (const text of spellings(marked)) {
+      await card.locator('input').fill(text);
+      await card.locator('input').press('Enter');
+      assert.match(await card.textContent(), /정확해요/, `붙여 써도 되는 자리: ${text}`);
+      assert.ok((await writeLine(text)).includes(`${all}칸 중 ${all}칸을 바르게`), `손으로 써도 붙여 써도 됨: ${text}`);
+    }
+    await go('/kana/k03');
+    await page.locator('.kanji-picks button', { hasText: 'を' }).click();
+    await page.getByRole('button', { name: '3 가리고 쓰기' }).click();
+    assert.match(await page.locator('.cue').textContent(), /ほん□よむ/, 'お와 소리가 같은 を를 가릴 도움말');
+    await go('/hangul/h05');
+    await page.locator('.kanji-picks button', { hasText: 'ㅖ' }).click();
+    await page.getByRole('button', { name: '3 가리고 쓰기' }).click();
+    assert.match(await page.locator('.cue').textContent(), /모음「시□」/, 'ㅒ와 소리가 같은 ㅖ를 가릴 도움말');
+  }
   if (units.some((u) => u.subject === 'g1-korean')) {
     await go('/check/g1-korean');
     for (let i = 0; i < 10; i++) {
