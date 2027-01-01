@@ -293,11 +293,11 @@ function pieSvg(figure) {
 
 function dotSvg(figure) {
   const W = 480;
-  const H = 250;
+  const H = 170;
   const left = 34;
   const right = W - 18;
   const top = 16;
-  const axisY = 220;
+  const axisY = 140;
   const max = Math.max(...figure.values);
   const step = niceStep(max || 1);
   const high = Math.ceil(max / step) * step || step;
