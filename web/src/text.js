@@ -74,7 +74,7 @@ export const bare = (s) => s.replace(/\([^)]*\)/g, '');
 export const wordAnswers = (w) => [...new Set([bare(w), w, ...(w === '돌아가다(높임)' ? ['돌아가시다'] : [])])];
 // 영어 답은 문장으로 써도 맞습니다(He saw a paper pinwheel.). 정답 앞에는 주어·동사 같은 틀말만 와야 해서
 // not·than·and나 다른 꾸밈말(a plastic pinwheel)이 붙으면 틀립니다. 맨 앞의 대문자 낱말은 이름(Noa likes …)으로 봅니다.
-const FRAME = new Set(('a an the it it\'s its this that that\'s is are was were am be i i\'m i\'ll you he he\'s she she\'s we they they\'re '
+const FRAME = new Set(('a an the it it\'s its this that that\'s is are was were am be i i\'m i\'ll i\'d you he he\'s he\'d she she\'s she\'d we we\'d they they\'re they\'d said says '
   + 'my your his her our their can will would could do does did to at in on of for about saw see sees like likes liked love loves loved '
   + 'enjoy enjoys enjoyed want wants wanted read reads go goes went friend total answer name place job good really usually also').split(' '));
 const inSentence = (answers, value) => {
