@@ -5,7 +5,7 @@ const CACHE = PREFIX + VERSION;
 const ON_DEMAND = `${PREFIX}on-demand`;
 const root = new URL('./', self.location).href;
 // 단원과 획순은 하나쯤 못 받아도 설치를 마치고, 그 파일은 처음 열 때 다시 받습니다.
-const LATER = /(?:units|strokes|kanji|titles|words|spelling)-/;
+const LATER = /(?:units|strokes|kanji|titles|words|spelling|figures|quiz-items)-/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

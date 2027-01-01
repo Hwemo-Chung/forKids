@@ -45,6 +45,9 @@ const views = {
     const list = u.text.flatMap((line) => sentences(line));
     const passage = h('article', { class: 'card' });
     const helper = h('div', { class: 'helper' });
+    const pictures = h('div', { class: 'unit-figures' });
+    if (u.figures?.length) import('./quiz-items.js').then(({ figureElement }) => pictures.replaceChildren(...u.figures.map(figureElement)))
+      .catch(() => { pictures.textContent = '그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; });
     const mark = (i) => passage.querySelectorAll('.sentence').forEach((b, j) => b.classList.toggle('on', i === j));
     const bySentence = () => passage.replaceChildren(...u.text.map((line) => h('p', { class: 'passage' }, sentences(line).map((s) => [h('button', { class: 'sentence', onclick: () => speak(s) }, s), ' ']))));
     const byWord = () => passage.replaceChildren(...u.text.map((line) => h('p', { class: 'passage words' }, line.split(/\s+/).map((w) => [h('button', { class: 'word-pick', onclick: (e) => {
@@ -70,7 +73,7 @@ const views = {
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: () => { if (!passage.querySelector('.sentence')) setMode(false); speakList(list, mark); } }, '▶ 모두 듣기'),
         h('button', { class: 'btn ghost', onclick: stop }, '■ 멈춤'), speed),
-      passage, helper,
+      passage, pictures, helper,
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { r.reads++; touchToday(); count.textContent = `읽은 횟수 ${r.reads}`; } }, '소리 내어 읽었어요'), count),
       h('article', { class: 'card jp' }, h('h3', { lang: 'ja' }, '日本語で読もう ', say(u.ja.map(reading).join(' '), 'ja-JP')), u.ja.map((l) => h('p', null, ja(l))),
         reveal('따라 쓰기', u.ja.map((l) => pad(reading(l), { cols: 12, lang: 'ja' })))),

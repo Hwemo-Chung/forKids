@@ -1,6 +1,7 @@
-import { RUBY, HAN, SUBJECTS } from '../scripts/lib.mjs';
+import { RUBY, HAN, SUBJECTS, shuffle } from '../scripts/lib.mjs';
 import { jamoParts, numbersAt } from '../web/src/strokes.js';
 import { bare } from '../web/src/text.js';
+import { drawSvg, figureSvg, svgUrl } from '../web/src/figures.js';
 import { newLetters } from '../scripts/letters.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -8,6 +9,10 @@ const ja = (s) => `<span lang="ja">${esc(s).replace(RUBY, '<ruby>$1<rt>$2</rt></
 const plain = (s) => s.replace(RUBY, '$1');
 const reading = (s) => s.replace(RUBY, '$2');
 const subjectOf = (u) => SUBJECTS.find((s) => s.id === u.subject);
+const figureImage = (source, alt, kind = '') => `<figure class="lesson-figure ${kind}"><img src="${esc(svgUrl(source))}" alt="${esc(alt)}"></figure>`;
+const figure = (f) => figureImage(figureSvg(f), f.alt, f.type);
+const drawFigure = (q, answer) => figureImage(drawSvg(q, { reveal: answer }), q.alt, 'draw-grid');
+const quizAnswer = (q) => q.type === 'order' ? q.answer.join(' → ') : q.type === 'draw' ? q.answer.map(([x, y]) => `${x},${y}`).join(' → ') : q.answer ?? q.answers.join(' / ');
 const vars = (s) => `style="--c:${s.color};--soft:${s.soft}"`;
 const lines = (rows) => `<div class="lines" style="--rows:${rows}">${'<i></i>'.repeat(rows)}</div>`;
 // 손으로 쓰면 한 줄에 스물다섯 자쯤 들어갑니다.
@@ -44,11 +49,14 @@ export function unitSheets(u, strokes) {
   const kanji = [...new Set(u.terms.map((t) => plain(t.ja)).concat(u.ja.map(plain)).join(''))].filter((c) => HAN.test(c) && strokes[c]).slice(0, first ? 2 : 4);
   const p1 = `<h1>${esc(u.title)}</h1><p class="sub">${ja(u.titleJa)}</p><div class="goal">${esc(u.goal)}</div>
 <h2>읽기: 소리 내어 세 번 읽고 ○를 색칠해요 ○ ○ ○</h2><div class="passage${size}">${u.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+${(u.figures ?? []).map(figure).join('')}
 <h2>낱말: 한국어와 일본어</h2><table>${u.terms.map((t) => `<tr><td>${esc(t.word)}</td><td style="font-size:13pt">${ja(t.ja)}</td><td>${esc(t.meaning)}</td></tr>`).join('')}</table>${letterBox(newOnes)}`;
   const p2 = `<h2>읽고 답하기</h2>${u.read.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q)}</p>${lines(2)}`).join('')}
 <h2>써 보기</h2>${u.write.map((w, i) => `<p class="q">${i + 1}. ${esc(w.prompt.replace(/___/g, '________'))}</p>${lines(rowsFor(w.model))}`).join('')}
 <h2>받아쓰기: 어른이 불러 주는 문장을 써요</h2>${u.dict.map(() => grid('', 2)).join('')}`;
-  const p3 = `<h2>퀴즈</h2>${u.quiz.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　　　)'))}${q.type !== 'short' ? '' : '　답: ______________'}</p>${q.type === 'choice' ? `<div class="opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>` : ''}`).join('')}
+  const p3 = `<h2>퀴즈</h2>${u.quiz.map((q, i) => `<p class="q">${i + 1}. ${esc(q.q.replace(/___/g, '(　　　　　　)'))}${q.type === 'short' ? '　답: ______________' : ''}</p>
+${q.figure ? figure(q.figure) : ''}${q.type === 'choice' ? `<div class="opts">${q.options.map((o, j) => `<span>${'①②③④'[j]} ${esc(o)}</span>`).join('')}</div>` : ''}
+${q.type === 'order' ? `<ol class="order-list">${shuffle(q.items, `${u.id}${q.q}`).map((item) => `<li><i></i>${esc(item)}</li>`).join('')}</ol>` : ''}${q.type === 'draw' ? drawFigure(q, false) : ''}`).join('')}
 ${first ? tracing(u) : ''}
 ${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</span></h2>${kanji.map((c) => `<div class="kanji-row">${strokeSvg(strokes[c], 7)}<div class="cells">${[c, c, c, '', '', '', '', ''].map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}` : ''}
 <h2>일본어 읽고 옮겨 쓰기</h2><div class="jp">${u.ja.map((t) => `<p>${ja(t)}</p>`).join('')}</div>${lines(reading(u.ja.join('')).length > 45 ? 3 : 2)}`;
@@ -58,10 +66,12 @@ ${kanji.length ? `<h2>한자 따라 쓰기 <span lang="ja">かん字の練習</s
 export function answerKey(u) {
   const s = subjectOf(u);
   return `<div class="key" ${vars(s)}><h3>${s.grade}학년 ${s.ko} ${u.week}주 · ${esc(u.title)}</h3>
+${(u.figures ?? []).map(figure).join('')}
 ${u.read.map((q, i) => `<p><b>읽기 ${i + 1}.</b> ${esc(q.a)} <small>(${esc(q.why)})</small></p>`).join('')}
 ${u.write.map((w, i) => `<p><b>쓰기 ${i + 1} 예시.</b> ${esc(w.model)}</p>`).join('')}
 <p><b>받아쓰기로 불러 줄 문장.</b> ${u.dict.map((d, i) => `(${i + 1}) ${esc(d)}`).join('　')}</p>
-${u.quiz.map((q, i) => `<p><b>퀴즈 ${i + 1}.</b> ${q.type === 'choice' ? `${'①②③④'[q.options.indexOf(q.answer)]} ` : ''}${esc(q.answer ?? q.answers.join(' / '))} <small>(${esc(q.why)})</small></p>`).join('')}</div>`;
+${u.quiz.map((q, i) => `<p><b>퀴즈 ${i + 1}.</b> ${q.type === 'choice' ? `${'①②③④'[q.options.indexOf(q.answer)]} ` : ''}${esc(quizAnswer(q))} <small>(${esc(q.why)})</small></p>
+${q.figure ? figure(q.figure) : ''}${q.type === 'draw' ? drawFigure(q, true) : ''}`).join('')}</div>`;
 }
 
 export function cover(title, subtitle, color) {

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jamoParts } from '../web/src/strokes.js';
 import { shapeOf } from '../web/src/shape.js';
+import { parseFigure, validateDraw, validateFigure } from '../web/src/figures.js';
 import { untaught } from './letters.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,20 +46,26 @@ export function shuffle(list, seed) {
   return a;
 }
 
-const KEY = /^(goal|text|ja|term|read|write|dict|choice|short|blank|check):\s?(.*)$/;
+const KEY = /^(goal|text|ja|term|read|write|dict|choice|short|blank|order|draw|fig|check):\s?(.*)$/;
 
 export function parseUnits(src, subject, file) {
   const units = [];
   let u = null;
   let block = null;
+  let pendingFigure = null;
+  const flushFigure = () => {
+    if (pendingFigure && u) u.figures.push(pendingFigure);
+    pendingFigure = null;
+  };
   src.split('\n').forEach((raw, n) => {
     const line = raw.trim();
     const where = `${file}:${n + 1}`;
     if (!line) return;
     if (line.startsWith('## ')) {
+      flushFigure();
       const [week, title, titleJa] = line.slice(3).split('|').map((s) => s.trim());
       u = { id: `${subject}-${String(week).padStart(2, '0')}`, subject, week: Number(week), title, titleJa,
-        goal: '', text: [], ja: [], terms: [], read: [], write: [], dict: [], loose: {}, quiz: [], checks: [], where };
+        goal: '', text: [], ja: [], terms: [], read: [], write: [], dict: [], loose: {}, figures: [], quiz: [], checks: [], where };
       units.push(u);
       block = null;
       return;
@@ -70,8 +77,16 @@ export function parseUnits(src, subject, file) {
       return;
     }
     const [, key, rest] = m;
+    if (!u) throw new Error(`${where} 단원 제목보다 앞에 있음: ${line}`);
     const f = rest.split('|').map((s) => s.trim());
     block = null;
+    if (key === 'fig') {
+      flushFigure();
+      pendingFigure = parseFigure(f);
+      return;
+    }
+    const isQuiz = ['choice', 'short', 'blank', 'order', 'draw'].includes(key);
+    if (!isQuiz) flushFigure();
     if (key === 'text' || key === 'ja') { block = key; if (rest) u[key].push(rest); }
     else if (key === 'goal') u.goal = rest;
     else if (key === 'term') u.terms.push({ word: f[0], ja: f[1], meaning: f[2], extra: f[3] ?? '' });
@@ -83,9 +98,27 @@ export function parseUnits(src, subject, file) {
       const answer = f[1];
       const why = f.at(-1);
       const options = f.slice(1, -1);
-      u.quiz.push({ type: 'choice', q: f[0], options: shuffle(options, u.id + f[0]), answer, why, where });
-    } else u.quiz.push({ type: key, q: f[0], answers: f[1].split(';').map((s) => s.trim()), why: f[2], where });
+      u.quiz.push({ type: 'choice', q: f[0], options: shuffle(options, u.id + f[0]), answer, why, where, ...(pendingFigure ? { figure: pendingFigure } : {}) });
+      pendingFigure = null;
+    } else if (key === 'order') {
+      const answer = (f[1] ?? '').split('>').map((s) => s.trim());
+      u.quiz.push({ type: key, q: f[0], items: answer, answer, why: f[2], where, ...(pendingFigure ? { figure: pendingFigure } : {}) });
+      pendingFigure = null;
+    } else if (key === 'draw') {
+      const size = (f[1] ?? '').match(/^grid\s+(\d+)x(\d+)$/i);
+      const ring = (value) => value.trim().split(/\s+/).filter(Boolean).map((p) => p.split(',').map(Number));
+      const given = (f[2] ?? '').replace(/^(?:주어진|given):\s*/i, '').split(';').map(ring).filter((p) => p.length);
+      const answer = ring((f[3] ?? '').replace(/^(?:정답|answer):\s*/i, ''));
+      u.quiz.push({ type: key, q: f[0], grid: { columns: Number(size?.[1]), rows: Number(size?.[2]) }, given, answer,
+        alt: f[4], why: f[5], where, ...(pendingFigure ? { figure: pendingFigure } : {}) });
+      pendingFigure = null;
+    } else {
+      u.quiz.push({ type: key, q: f[0], answers: (f[1] ?? '').split(';').map((s) => s.trim()), why: f[2], where,
+        ...(pendingFigure ? { figure: pendingFigure } : {}) });
+      pendingFigure = null;
+    }
   });
+  flushFigure();
   return units;
 }
 
@@ -325,10 +358,21 @@ export function validate(units) {
     u.terms.forEach((t) => { if (!t.word || !t.ja || !t.meaning) bad(u, `용어 칸 부족: ${t.word}`); else rubyOk(u, t.ja); });
     // 3학년의 처음 여섯 과목은 되짚기 문항을 정하기 전에 만들었습니다.
     if (/^g|^writing$/.test(u.subject) && u.week > 3 && u.quiz.filter((q) => q.q.startsWith('되짚기: ')).length !== 1) bad(u, '앞 단원을 되짚는 문항이 하나가 아님');
+    for (const figure of [...(u.figures ?? []), ...u.quiz.map((q) => q.figure).filter(Boolean)]) {
+      validateFigure(figure).forEach((message) => bad(u, message));
+    }
     for (const q of u.quiz) {
+      if (!q.q) bad(u, '퀴즈 질문이 없음');
       if (!q.why) bad(u, `해설 없음: ${q.q}`);
       if (q.type === 'choice' && (q.options.length !== shape.options || new Set(q.options).size !== shape.options)) bad(u, `보기가 서로 다른 ${shape.options}개가 아님: ${q.q}`);
-      if (q.type === 'blank' && !q.q.includes('___')) bad(u, `빈칸 표시 없음: ${q.q}`);
+      else if (['short', 'blank'].includes(q.type)) {
+        if (!q.answers.length || q.answers.some((a) => !a)) bad(u, `정답이 없음: ${q.q}`);
+        if (q.type === 'blank' && !q.q.includes('___')) bad(u, `빈칸 표시 없음: ${q.q}`);
+      } else if (q.type === 'order') {
+        if (q.items.length < 2 || q.items.some((item) => !item) || new Set(q.items).size !== q.items.length) bad(u, `순서 항목이 서로 다른 2개 이상이 아님: ${q.q}`);
+      } else if (q.type === 'draw') {
+        validateDraw(q).forEach((message) => bad(u, `${q.q}: ${message}`));
+      } else if (q.type !== 'choice') bad(u, `알 수 없는 퀴즈 종류 ${q.type}: ${q.q}`);
     }
     for (const c of u.checks) {
       const [lhs, rhs] = c.expr.split('=');
