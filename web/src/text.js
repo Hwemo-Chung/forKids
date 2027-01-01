@@ -24,7 +24,7 @@ export const soundKey = (word) => [...word].map((c) => {
 const unify = (s) => s.normalize('NFC')
   .replace(/[！-～]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
-const dropMarks = (s) => s.replace(/[,!?"()[\]…]|\.(?!\d)/g, '');
+const dropMarks = (s) => s.replace(/[,!?"()[\]…·・･、。]|\.(?!\d)/g, '');
 
 export const answerKey = (s) => dropMarks(unify(s)).toLowerCase().replace(/[\s']/g, '');
 const ENDINGS = ['이에요', '예요', '입니다', '이요', '요'];
