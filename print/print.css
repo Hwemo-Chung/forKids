@@ -23,6 +23,17 @@ td:first-child { font-size: 13pt; white-space: nowrap; }
 .jp { border: 1pt solid var(--c); border-radius: 2mm; padding: 1mm 4mm; font-size: 12.5pt; line-height: 2.1; }
 .jp p { margin: 0; }
 .q { font-size: 12pt; margin: 1.5mm 0 0; line-height: 1.55; }
+.lesson-figure { --cap: 49mm; margin: 1.5mm 0; width: 100%; text-align: center; break-inside: avoid; }
+.lesson-figure img { display: block; max-width: 100%; max-height: var(--cap); width: auto; height: auto; margin: auto; object-fit: contain; }
+.lesson-figure.band { --cap: 40mm; }
+.lesson-figure.grid, .lesson-figure.draw-grid { --cap: 68mm; }
+.lesson-figure.protractor { --cap: 34mm; }
+/* 글이 긴 주는 읽기 쪽의 직접 그린 그림이 20mm까지 줄어 A4 안에 듭니다. 글자가 작은 그래프는 줄이지 않고, 그래도 넘치면 PDF 만들기가 알립니다. */
+.sheet > .passage ~ .lesson-figure.svg { flex-shrink: 1; min-height: 20mm; max-height: var(--cap); }
+.sheet > .passage ~ .lesson-figure.svg img { max-height: 100%; }
+.order-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 5mm; margin: 1mm 0 2mm; padding-left: 6mm; font-size: 10.5pt; }
+.order-list li { padding-left: 1mm; }
+.order-list i { display: inline-block; width: 8mm; height: 5mm; margin-right: 1.5mm; border-bottom: .5pt solid #777; vertical-align: baseline; }
 .sheet > .lines { flex: 1 0 auto; max-height: calc(var(--rows) * 13mm); display: flex; flex-direction: column; }
 .lines i { flex: 1 0 9mm; border-bottom: .5pt solid #888; }
 .grid { display: flex; flex-wrap: wrap; border-left: .6pt solid #b07a4a; margin-bottom: 3mm; }

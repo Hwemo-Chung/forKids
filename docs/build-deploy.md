@@ -18,7 +18,7 @@ npm run audit:furigana            # 후리가나를 형태소 분석기 읽기�
 - `{과목}-workbook.pdf`, `{과목}-answers.pdf`: 과목별 1학기 (1~16주)
 - `{과목}-2-workbook.pdf`, `{과목}-2-answers.pdf`: 과목별 2학기 (17~32주)
 - `week-NN-workbook.pdf`, `week-NN-answers.pdf`: 주차별 모든 과목
-- 1·2·4학년은 이름 앞에 `g1-`처럼 학년이 붙습니다. 3학년은 붙지 않습니다.
+- 1·2·4·5·6학년은 이름 앞에 `g1-`처럼 학년이 붙습니다. 3학년은 붙지 않습니다.
 - `hangul-workbook.pdf`, `kana-workbook.pdf`, `kanji-g1-workbook.pdf`: 한글, 가나, 학년별 한자
 
 책 목록은 `web/src/books.js`가 단원의 주차를 보고 만듭니다. PDF 생성과 보호자 화면의 링크가 이 목록을 함께 쓰므로, 단원 파일을 추가하면 둘 다 늘어납니다.

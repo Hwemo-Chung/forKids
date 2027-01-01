@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf } from './lib.mjs';
+import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf, validateKanji } from './lib.mjs';
 import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings, wordAnswers } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
@@ -18,11 +18,31 @@ assert.equal(answerKey(' 2.7. '), '2.7');
 assert.equal(answerKey('２.７'), '2.7', '전각 숫자');
 assert.equal(answerKey('우유'.normalize('NFD')), '우유', '풀어쓴 한글');
 assert.equal(answerKey('1,000'), '1000');
+assert.equal(answerKey('가연물·산소·열'), answerKey('가연물, 산소, 열'), '가운뎃점으로 나눈 답');
+assert.equal(answerKey('しょうこ・りゆう。'), answerKey('しょうこ、りゆう'), '일본어 문장 부호');
+assert.notEqual(answerKey('14/28'), answerKey('1428'), '분수의 빗금을 지우면 안 됨');
+for (const [a, b] of [['24.0%', '24%'], ['15.70cm', '15.7cm'], ['0.0480', '0.048'], ['9.0', '9'], ['24㎤', '24cm³'], ['24cm3', '24cm³'], ['94㎠', '94cm²'], ['『삼국유사』', '삼국유사']]) assert.equal(answerKey(a), answerKey(b), `같은 값: ${a} = ${b}`);
+for (const [a, b] of [['10.05', '10.5'], ['10', '1'], ['100', '1'], ['2.01', '2.1']]) assert.notEqual(answerKey(a), answerKey(b), `다른 값: ${a} ≠ ${b}`);
+for (const [a, b] of [['18제곱미터', '18m²'], ['12 리터', '12L'], ['5미터', '5m'], ['78.5제곱센티미터', '78.5㎠'], ['30세제곱센티미터', '30cm³'], ['2킬로그램', '2kg'], ['60퍼센트', '60%'], ['3제곱킬로미터', '3km²']]) assert.equal(answerKey(a), answerKey(b), `단위 이름: ${a} = ${b}`);
+for (const [a, b] of [['5밀리미터', '5m'], ['미터', 'm'], ['5센티미터', '5m'], ['2그램', '2kg']]) assert.notEqual(answerKey(a), answerKey(b), `다른 단위: ${a} ≠ ${b}`);
+assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5미터'), '빈칸 뒤 단위 이름까지 쓴 답');
+assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___cm예요.', answers: ['5'] }, '5센티미터'), '빈칸 뒤 단위 기호를 이름으로 쓴 답');
+assert.ok(!isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5밀리미터'), '다른 단위 이름');
+assert.ok(accepts(['3.1ppm'], '3.1 피피엠') && accepts(['16도'], '섭씨 16도') && accepts(['16℃'], '섭씨 16℃') && accepts(['섭씨'], '섭씨'), '피피엠·섭씨');
+{
+  const en = (answers, value) => isCorrect({ type: 'short', q: '영어로 쓰세요.', answers }, value);
+  for (const [answers, value] of [[['a paper pinwheel', 'pinwheel'], 'He saw a paper pinwheel.'], [['a paper pinwheel', 'pinwheel'], 'Seojun saw a pinwheel.'], [['dancing'], "Saki's friend is good at dancing."], [['moon stories'], 'Noa likes moon stories.'], [['five hundred yen', '500 yen'], 'The total is five hundred yen.'], [['500 yen'], "It's 500 yen."], [['Green Hall'], 'at Green Hall'], [['arrive'], 'to arrive'], [['park designer'], 'He would like to be a park designer.'], [['after lunch'], "I'll do it after lunch."], [['after lunch'], "They said they'd do it after lunch."]]) assert.ok(en(answers, value), `영어 문장 답: ${value}`);
+  assert.ok(isCorrect({ type: 'short', q: '무엇인가요?', answers: ['명반', '백반'] }, '명반(백반)') && isCorrect({ type: 'short', q: '무엇인가요?', answers: ['명반', '백반'] }, '백반 (명반)'), '두 이름을 함께 쓴 답');
+  assert.ok(!isCorrect({ type: 'short', q: '무엇인가요?', answers: ['명반', '백반'] }, '명반(소금)') && !isCorrect({ type: 'short', q: '무엇인가요?', answers: ['명반'] }, '명반(백반)'), '한 이름만 정답이면 틀림');
+  for (const [answers, value] of [[['pinwheel'], 'a plastic pinwheel'], [['pinwheel'], 'Plastic pinwheel'], [['designer'], 'He wants to be a fashion designer.'], [['moon stories'], 'He liked animal books more than moon stories.'], [['dancing'], 'She is not good at dancing.'], [['dancing'], "She isn't good at dancing."], [['dancing'], 'singing and dancing'], [['after lunch'], "I can't do it after lunch."], [['Green Hall'], 'not Green Hall'], [['order'], 'border'], [['우산'], '그 우산']]) assert.ok(!en(answers, value), `틀린 영어 문장 답: ${value}`);
+}
 for (const said of ['달팽이', '달팽이예요.', '달팽이입니다']) assert.ok(accepts(['달팽이'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['금강산이에요', '금강산 입니다']) assert.ok(accepts(['금강산'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['달팽', '예요', '달팽이가 아니에요', '개구리예요']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);
 assert.ok(accepts(['멈춰요', '예요'], '예요'));
 for (const said of ['날씨요', '날씨이요']) assert.ok(accepts(['날씨'], said), `'요'만 붙인 답: ${said}`);
+for (const [answer, said] of [['6개', '6개이다'], ['달팽이', '달팽이다'], ['1.5L', '1.5L이다'], ['사과', '사과이다.']]) assert.ok(accepts([answer], said), `'-(이)다'로 끝낸 답: ${said}`);
+for (const said of ['달팽이가 아니다', '개구리다', '달팽다']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);
 const blankOf = (q, ...answers) => ({ type: 'blank', q, answers });
 for (const [q, said] of [[blankOf('4dL = ___mL', '400'), '400mL'], [blankOf('___를 써요.', '돋보기'), '돋보기를'], [blankOf('일본의 都道府県은 모두 ___개예요.', '47'), '47개예요']]) assert.ok(isCorrect(q, said), `빈칸 뒤의 말까지 쓴 답: ${said}`);
 for (const [q, said] of [[blankOf('4dL = ___mL', '400'), 'mL'], [blankOf('4dL = ___mL', '400'), '40mL'], [blankOf('책___ 읽어요.', '을'), '를 읽어요']]) assert.ok(!isCorrect(q, said), `틀린 답: ${said}`);
@@ -79,9 +99,46 @@ for (const { steps } of loadKanji()) {
   for (const k of pool.filter((p) => '三四六八'.includes(p.c))) for (let i = 0; i < 20; i++) assert.ok(!readQuestion(k, pool).options.some((o) => ['みつ', 'よつ', 'むつ', 'やつ'].includes(o)), '맞는 다른 읽기를 틀린 보기로 내지 않음');
 }
 const entry = new Map(loadKanji().flatMap(({ steps }) => steps.flatMap((s) => s.kanji)).map((k) => [k.c, k]));
+const g1 = loadKanji().find(({ grade }) => grade === 1);
+const missingReading = { ...g1, steps: g1.steps.map((s) => ({ ...s, kanji: s.kanji.map((k) => k.c === '一' ? { ...k, on: 'イツ' } : k) })) };
+assert.ok(validateKanji([missingReading]).some((error) => error.includes('一 소학교 읽기가 빠짐: イチ')), '소학교 음훈이 빠지면 검사에서 찾음');
 for (const [c, other, also] of [['上', '紙', 'かみ'], ['秋', '時', 'とき'], ['羽', '輪', 'わ'], ['種', '草', 'くさ'], ['城', '木', 'き']]) {
   const pool = [c, other, '一', '二'].map((x) => entry.get(x));
   for (let i = 0; i < 60; i++) { const q = readQuestion(entry.get(c), pool); assert.ok(!q.q.includes(`「${c}」`) || !q.options.includes(also), `${c}는 ${also}로도 읽으므로 틀린 보기로 내지 않음`); }
+}
+// 河原・川原「かわはら」는 JMnedict(https://shirabe.dev/text/names/), 迷子「まよいご」는 Kotobank(https://kotobank.jp/word/%E8%BF%B7%E5%AD%90-632937)를 근거로 검사합니다.
+const SPECIAL_OTHER_READINGS = {
+  明日: ['あした', 'みょうにち'], 河原: ['かわはら'], 川原: ['かわはら'], 昨日: ['さくじつ'], 今日: ['こんにち', 'こんち', 'こんじつ'], 果物: ['かぶつ'],
+  今朝: ['こんちょう'], 景色: ['けいしょく'], 七夕: ['しちせき'], 今年: ['こんねん'], 一日: ['いちにち', 'いちじつ', 'ひとひ', 'いっぴ', 'つきたち'],
+  大人: ['たいじん', 'だいにん', 'うし', 'おおびと'], 母さん: ['かかさん'], 清水: ['せいすい', 'きよみず'], 上手: ['じょうて', 'じょうしゅ', 'うわて', 'かみて'],
+  兄さん: ['あにさん'], 姉さん: ['あねさん'], 博士: ['はくし'], 二十日: ['にじゅうにち'], 一人: ['いちにん'], 二人: ['ににん'],
+  下手: ['しもて', 'したて', 'したで'], 迷子: ['まよいご'], 真面目: ['しんめんもく', 'しんめんぼく'], 眼鏡: ['がんきょう'], 茨城: ['いばらぎ'],
+  宮城: ['きゅうじょう'], 鳥取: ['とりとり'], 大分: ['だいぶ', 'だいぶん'],
+};
+const special = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-readings.json'), 'utf8')).special;
+const specialYomi = new Map(special.flatMap(({ word, reading, alternateSpellings = [] }) => [[word, reading], ...alternateSpellings.map((s) => [s, reading])]));
+const marked = (word, yomi) => {
+  const parts = word.match(/[\p{Script=Han}々]+|[^\p{Script=Han}々]+/gu);
+  let offset = 0;
+  return parts.map((part, i) => {
+    if (!/[\p{Script=Han}々]/u.test(part)) { offset += part.length; return part; }
+    const next = parts.slice(i + 1).find((p) => !/[\p{Script=Han}々]/u.test(p));
+    const end = next ? yomi.indexOf(next, offset) : yomi.length;
+    assert.ok(end >= offset, `${word} 읽기를 한자와 가나에 나눔`);
+    const ruby = yomi.slice(offset, end);
+    offset = end;
+    return `${part}《${ruby}》`;
+  }).join('');
+};
+for (const [word, others] of Object.entries(SPECIAL_OTHER_READINGS)) {
+  const reading = specialYomi.get(word);
+  assert.ok(reading, `${word} 기준 읽기가 있음`);
+  const k = { c: word.match(/\p{Script=Han}/u)[0], on: '-', kun: '-', ko: '한자', words: [marked(word, reading)] };
+  for (const other of others) {
+    const decoy = { ...k, c: '偽', words: [`偽《${other}》`] };
+    const q = readQuestion(k, [k, decoy]);
+    assert.ok(!q.options.includes(other), `${word}는 ${other}로도 읽으므로 틀린 보기로 내지 않음`);
+  }
 }
 assert.match(look('川', kanjiStrokes, drawn(kanjiStrokes['川']).map((s) => [...s].reverse())).notes.join(), /반대쪽/);
 assert.match(look('二', kanjiStrokes, drawn(kanjiStrokes['二']).reverse()).notes.join(), /차례/);
@@ -95,7 +152,7 @@ assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size 
 
 for (const said of ['돌아가다', '돌아가시다']) assert.ok(accepts(wordAnswers('돌아가다(높임)'), said), `괄호 표기 낱말 답: ${said}`);
 const wordGradesData = loadWords();
-assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339], [4, 326]], '1~4학년 낱말 900개');
+assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339], [4, 326], [5, 303], [6, 302]], '1~6학년 낱말 1,505개');
 for (const { steps } of wordGradesData) {
   const pool = steps.flatMap((s) => s.words);
   for (const w of pool) {
@@ -115,7 +172,7 @@ const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다:
 for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
   assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
 }
-assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13], [4, 14]], '1~4학년 맞춤법 43단계');
+assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13], [4, 14], [5, 14], [6, 14]], '1~6학년 맞춤법 71단계');
 const extraBook = books(SUBJECTS, [{ id: 'g1-korean-33', subject: 'g1-korean', week: 33 }]).find((b) => b.file === 'g1-korean-3');
 assert.equal(extraBook?.label, '국어 보탬 단원', '33주부터는 보탬 단원으로 표시');
 
@@ -592,8 +649,9 @@ try {
   const names = [...received.values()].map(([url]) => url);
   const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
   if (process.env.SIZES) console.log(`첫 화면 ${Math.round(total)}KB`, [...received.values()].map(([url, size]) => `${url.split('/').pop()} ${Math.round(size / 1024)}`));
-  assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
-  assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
+  // 5·6학년의 과목·한자·낱말·맞춤법 목록과 글꼴 글자가 늘어 한도를 220KB에서 240KB로 올렸습니다. 단원·획순·전체 글꼴은 여전히 받지 않습니다.
+  assert.ok(total < 240, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 240KB)`);
+   assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g|figures-|quiz-items-/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
   await open(visit, '/u/korean-01/write');
   await visit.waitForLoadState('networkidle');
   assert.ok(![...received.values()].some(([url]) => url.includes('gowun-all')), '교재 글자는 추린 글꼴에 모두 있음');
