@@ -39,6 +39,7 @@ for (const { grade, steps } of loadSpelling()) {
 const LANES = 4;
 const queue = pages.filter(([name]) => !only || name.startsWith(only));
 const overflows = new Set();
+const blanks = new Set();
 const browser = await chromium.launch();
 async function lane(n) {
   const page = await browser.newPage();
@@ -53,6 +54,9 @@ async function lane(n) {
       const bad = await page.$$eval('.sheet', (els) => els.filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
         .map((e) => `${e.dataset.id} (+${e.scrollHeight - e.clientHeight}px)`));
       bad.forEach((b) => overflows.add(b));
+      const blank = await page.$$eval('img', (els) => els.filter((e) => !e.naturalWidth || !e.getBoundingClientRect().width || !e.getBoundingClientRect().height)
+        .map((e) => `${e.closest('[data-id]')?.dataset.id ?? 'answers'} (${e.alt})`));
+      blank.forEach((b) => blanks.add(`${name}: ${b}`));
       await page.pdf({ path: path.join(out, `${name}.pdf`), preferCSSPageSize: true, printBackground: true });
       console.log(name);
     }
@@ -65,7 +69,6 @@ try {
 } finally {
   await browser.close();
 }
-if (overflows.size) {
-  console.error(`A4를 넘친 쪽 ${overflows.size}개:\n${[...overflows].join('\n')}`);
-  process.exit(1);
-}
+if (overflows.size) console.error(`A4를 넘친 쪽 ${overflows.size}개:\n${[...overflows].join('\n')}`);
+if (blanks.size) console.error(`보이지 않는 그림 ${blanks.size}개:\n${[...blanks].join('\n')}`);
+if (overflows.size || blanks.size) process.exit(1);

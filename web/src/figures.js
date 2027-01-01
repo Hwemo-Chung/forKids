@@ -238,7 +238,9 @@ function chartSvg(figure) {
     const x = left + stepX * (i + 0.5);
     const y = top + ph - (value / high) * ph;
     const labelText = pairText(x, H - 15, label, 'text-anchor="middle" font-size="12" fill="#334155"');
-    const valueText = pairText(x, Math.max(top + 12, y - 5), fmt(value), 'text-anchor="middle" font-size="12" fill="#1e3a8a"');
+    // 맨 위에 닿는 값은 점·막대와 겹치지 않게 아래(막대는 안쪽 흰 글씨)에 씁니다.
+    const above = y - 5 >= top + 12;
+    const valueText = pairText(x, above ? y - 5 : y + 17, fmt(value), `text-anchor="middle" font-size="12" fill="${above || figure.type !== 'bar' ? '#1e3a8a' : '#fff'}"`);
     return figure.type === 'bar'
       ? `<rect x="${fmt(x - stepX * 0.28)}" y="${fmt(y)}" width="${fmt(stepX * 0.56)}" height="${fmt(top + ph - y)}" fill="#3b82f6"/>${valueText}${labelText}`
       : `${labelText}<circle cx="${fmt(x)}" cy="${fmt(y)}" r="5" fill="#b45309"/>${valueText}`;
@@ -258,7 +260,7 @@ function bandSvg(figure) {
   let x = x0;
   const bands = figure.values.map(({ label, value }, i) => {
     const w = width * value / 100;
-    const block = `<rect x="${fmt(x)}" y="${y0}" width="${fmt(w)}" height="${height}" fill="${colors[i]}"/><text x="${fmt(x + w / 2)}" y="${y0 + 23}" text-anchor="middle" font-size="13" fill="#fff">${value}%</text>${pairText(x + w / 2, y0 + 43, w > 62 ? label : '', 'text-anchor="middle" font-size="11" fill="#fff"')}`;
+    const block = `<rect x="${fmt(x)}" y="${y0}" width="${fmt(w)}" height="${height}" fill="${colors[i]}"/>${w > 30 ? `<text x="${fmt(x + w / 2)}" y="${y0 + 23}" text-anchor="middle" font-size="13" fill="#fff">${value}%</text>` : ''}${pairText(x + w / 2, y0 + 43, w > 62 ? label : '', 'text-anchor="middle" font-size="11" fill="#fff"')}`;
     x += w;
     const legendY = 96 + Math.floor(i / 2) * 22;
     const legendX = x0 + (i % 2) * 220;
