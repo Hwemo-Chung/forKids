@@ -255,7 +255,7 @@ export function validateWords(grades) {
   return errors;
 }
 
-const SPELLING_REQUIRED = { 1: 6, 2: 10, 3: 13, 4: 14 };
+const SPELLING_REQUIRED = { 1: 6, 2: 10, 3: 13, 4: 14, 5: 14, 6: 14 };
 export function loadSpelling() {
   return [1, 2, 3, 4, 5, 6].flatMap((grade) => {
     const file = path.join(ROOT, `content/spelling/g${grade}.md`);

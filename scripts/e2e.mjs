@@ -151,7 +151,7 @@ const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다:
 for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
   assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
 }
-assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13], [4, 14]], '1~4학년 맞춤법 43단계');
+assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13], [4, 14], [5, 14], [6, 14]], '1~6학년 맞춤법 71단계');
 const extraBook = books(SUBJECTS, [{ id: 'g1-korean-33', subject: 'g1-korean', week: 33 }]).find((b) => b.file === 'g1-korean-3');
 assert.equal(extraBook?.label, '국어 보탬 단원', '33주부터는 보탬 단원으로 표시');
 
