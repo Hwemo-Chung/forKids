@@ -132,7 +132,7 @@ assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size 
 
 for (const said of ['돌아가다', '돌아가시다']) assert.ok(accepts(wordAnswers('돌아가다(높임)'), said), `괄호 표기 낱말 답: ${said}`);
 const wordGradesData = loadWords();
-assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339], [4, 326]], '1~4학년 낱말 900개');
+assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339], [4, 326], [5, 303], [6, 302]], '1~6학년 낱말 1,505개');
 for (const { steps } of wordGradesData) {
   const pool = steps.flatMap((s) => s.words);
   for (const w of pool) {
