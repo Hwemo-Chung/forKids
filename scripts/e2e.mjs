@@ -4,7 +4,7 @@ import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf } from './lib.mjs';
-import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings } from '../web/src/text.js';
+import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings, wordAnswers } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
 import { misreadings } from '../web/src/kana.js';
@@ -93,8 +93,9 @@ const covered = (paths, size) => numbersAt(paths, size).some(([x, y], i, all) =>
 const drawings = [...Object.keys(STROKES).map((j) => [j, jamoParts(j)]), ...Object.entries(loadStrokes(loadUnits()))];
 assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size !== 10 || paths.length <= 8) && covered(paths, size))).map(([c]) => c), [], '획 번호가 서로 가려짐');
 
+for (const said of ['돌아가다', '돌아가시다']) assert.ok(accepts(wordAnswers('돌아가다(높임)'), said), `괄호 표기 낱말 답: ${said}`);
 const wordGradesData = loadWords();
-assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129]], '1·2학년 낱말 235개');
+assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339]], '1~3학년 낱말 574개');
 for (const { steps } of wordGradesData) {
   const pool = steps.flatMap((s) => s.words);
   for (const w of pool) {
@@ -110,7 +111,7 @@ for (const { steps } of wordGradesData) {
 }
 const spellingGradesData = loadSpelling();
 // 예문은 낱말의 쓰임을 보여야 합니다. '-다'로 끝나는 말은 모양이 바뀌므로 앞부분만 견줍니다.
-const CHANGED = { 돕다: '도왔' };
+const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다: '미워' };
 for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
   assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
 }
@@ -154,7 +155,7 @@ try {
     const tab = await wide.newPage();
     await prepare(tab);
     const screens = [...units.map((u) => `/u/${u.id}/read`), ...['words', 'ask', 'write', 'dict', 'quiz', 'kanji'].map((name) => `/u/math-01/${name}`),
-      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/words', '/words/g1-01', '/spelling', '/spelling/g1-01', '/spelling/g3-02', '/today', '/review', '/parent'];
+      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/words', '/words/g1-01', '/words/g3-01', '/spelling', '/spelling/g1-01', '/spelling/g3-02', '/today', '/review', '/parent'];
     for (const hash of screens) {
       await open(tab, hash);
       assert.ok((await overflow(tab)) <= 0, `가로 넘침: ${hash} ${width}px`);

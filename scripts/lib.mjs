@@ -150,7 +150,7 @@ export function validateKanji(grades) {
 }
 
 const KOREAN_WORDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/korean-words.json'), 'utf8'));
-const WORDS_REQUIRED = [1, 2];
+const WORDS_REQUIRED = [1, 2, 3];
 export function loadWords() {
   return Object.keys(KOREAN_WORDS).map(Number).flatMap((grade) => {
     const file = path.join(ROOT, `content/words/g${grade}.md`);

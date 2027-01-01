@@ -5,6 +5,7 @@ import { question } from './quiz.js';
 import { wordQuestion } from './ask.js';
 import { dictationCard } from './dictation.js';
 import { roleOf } from './shape.js';
+import { bare, wordAnswers } from './text.js';
 
 const stepOf = (id = '') => Number(id.match(/^g(\d)-\d\d$/)?.[1]);
 const say = (text, lang) => h('button', { class: 'say', 'aria-label': '소리 듣기', onclick: () => speak(text, lang) }, '🔊');
@@ -26,7 +27,7 @@ export function wordReviewDrill(entries, pool, onEnd) {
     box.replaceChildren(h('p', { class: 'hint' }, `${i + 1} / ${list.length}`), question(q, null, (ok) => {
       right += ok ? 1 : 0;
       mark(`v:${w.w}`, ok);
-      speak(w.w);
+      speak(bare(w.w));
       const next = h('button', { class: 'btn', onclick: () => show(i + 1) }, i + 1 < list.length ? '다음' : '결과 보기');
       box.append(next);
       next.focus({ preventScroll: true });
@@ -44,7 +45,7 @@ function wordWriteDrill(entries, onEnd) {
     if (i === list.length) { box.replaceChildren(h('p', { class: 'score' }, `${list.length}개 중 ${right}개 맞혔어요.`), onEnd()); return; }
     const w = list[i];
     let done = false;
-    const q = { type: 'short', mute: true, q: `뜻: ${w.meaning}`, answers: [w.w], why: `${w.w} (${w.ex})` };
+    const q = { type: 'short', mute: true, q: `뜻: ${w.meaning}`, answers: wordAnswers(w.w), why: `${w.w} (${w.ex})` };
     const card = question(q, null, (ok, changed) => {
       if (changed) { right++; mark(`v:${w.w}`, true); return; }
       if (done) return;
@@ -56,9 +57,9 @@ function wordWriteDrill(entries, onEnd) {
       next.focus({ preventScroll: true });
     });
     box.replaceChildren(h('p', { class: 'hint' }, `${i + 1} / ${list.length}`),
-      h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => speak(w.w) }, '🔊 낱말 듣기'), h('button', { class: 'btn small ghost', onclick: () => speak(w.meaning) }, '🔊 뜻 듣기')),
+      h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => speak(bare(w.w)) }, '🔊 낱말 듣기'), h('button', { class: 'btn small ghost', onclick: () => speak(w.meaning) }, '🔊 뜻 듣기')),
       card);
-    speak(w.w);
+    speak(bare(w.w));
   };
   show(0);
   return box;
@@ -125,7 +126,7 @@ export function wordsPage(data, id) {
     h('h1', null, step.title),
     h('div', { class: 'word-cards answer' }, step.words.map((w) => h('div', { class: 'card' },
       h('div', { class: 'row between' },
-        h('div', { class: 'row' }, h('b', { class: 'word-head' }, w.w), say(w.w)),
+        h('div', { class: 'row' }, h('b', { class: 'word-head' }, w.w), say(bare(w.w))),
         h('div', { class: 'row' }, ja(w.ja), h('button', { class: 'say', lang: 'ja', onclick: () => speak(reading(w.ja), 'ja-JP') }, '🔊 日本語'))),
       h('p', { class: 'word-meaning' }, w.meaning),
       h('p', { class: 'hint' }, w.ex, ' ', say(w.ex))))),

@@ -33,6 +33,9 @@ export const accepts = (answers, value) => {
   const said = [given, ...ENDINGS.filter((e) => given.endsWith(e)).map((e) => given.slice(0, -e.length))];
   return answers.map(answerKey).some((a) => said.includes(a));
 };
+// 낱말의 괄호는 뜻을 가리는 표시라 읽거나 답할 때 뺍니다.
+export const bare = (s) => s.replace(/\([^)]*\)/g, '');
+export const wordAnswers = (w) => [...new Set([bare(w), w, ...(w === '돌아가다(높임)' ? ['돌아가시다'] : [])])];
 // '무엇을 샀나요?'에 '우산을'이라고 쓰거나 '4dL = ___mL'에 '400mL'라고 빈칸 뒤의 말까지 쓴 답도 맞습니다.
 const JOSA = ['을', '를', '이', '가', '은', '는'];
 export const isCorrect = (q, value) => {

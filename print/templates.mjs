@@ -1,5 +1,6 @@
 import { RUBY, HAN, SUBJECTS } from '../scripts/lib.mjs';
 import { jamoParts, numbersAt } from '../web/src/strokes.js';
+import { bare } from '../web/src/text.js';
 import { newLetters } from '../scripts/letters.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -98,8 +99,8 @@ export function wordSheets(step, grade) {
   const rows = step.words.map((w) => `<tr><td>${esc(w.w)}</td><td class="ja-cell">${ja(w.ja)}</td><td><b>${esc(w.meaning)}</b><br><small>${esc(w.ex)}</small></td></tr>`).join('');
   const pairs = [];
   for (let i = 0; i < step.words.length; i += 2) {
-    const a = step.words[i].w;
-    const b = step.words[i + 1]?.w ?? '';
+    const a = bare(step.words[i].w);
+    const b = bare(step.words[i + 1]?.w ?? '');
     pairs.push(b ? `${a}   ${b}` : a);
   }
   const recall = step.words.map((w, i) => `<div class="word-ask"><span>${i + 1}. ${esc(w.meaning)}</span><i></i></div>`).join('');
