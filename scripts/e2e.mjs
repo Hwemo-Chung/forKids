@@ -28,6 +28,12 @@ for (const [a, b] of [['5밀리미터', '5m'], ['미터', 'm'], ['5센티미터'
 assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5미터'), '빈칸 뒤 단위 이름까지 쓴 답');
 assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___cm예요.', answers: ['5'] }, '5센티미터'), '빈칸 뒤 단위 기호를 이름으로 쓴 답');
 assert.ok(!isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5밀리미터'), '다른 단위 이름');
+assert.ok(accepts(['3.1ppm'], '3.1 피피엠') && accepts(['16도'], '섭씨 16도') && accepts(['16℃'], '섭씨 16℃') && accepts(['섭씨'], '섭씨'), '피피엠·섭씨');
+{
+  const en = (answers, value) => isCorrect({ type: 'short', q: '영어로 쓰세요.', answers }, value);
+  for (const [answers, value] of [[['a paper pinwheel', 'pinwheel'], 'He saw a paper pinwheel.'], [['a paper pinwheel', 'pinwheel'], 'Seojun saw a pinwheel.'], [['dancing'], "Saki's friend is good at dancing."], [['moon stories'], 'Noa likes moon stories.'], [['five hundred yen', '500 yen'], 'The total is five hundred yen.'], [['500 yen'], "It's 500 yen."], [['Green Hall'], 'at Green Hall'], [['arrive'], 'to arrive'], [['park designer'], 'He would like to be a park designer.'], [['after lunch'], "I'll do it after lunch."]]) assert.ok(en(answers, value), `영어 문장 답: ${value}`);
+  for (const [answers, value] of [[['pinwheel'], 'a plastic pinwheel'], [['pinwheel'], 'Plastic pinwheel'], [['designer'], 'He wants to be a fashion designer.'], [['moon stories'], 'He liked animal books more than moon stories.'], [['dancing'], 'She is not good at dancing.'], [['dancing'], "She isn't good at dancing."], [['dancing'], 'singing and dancing'], [['after lunch'], "I can't do it after lunch."], [['Green Hall'], 'not Green Hall'], [['order'], 'border'], [['우산'], '그 우산']]) assert.ok(!en(answers, value), `틀린 영어 문장 답: ${value}`);
+}
 for (const said of ['달팽이', '달팽이예요.', '달팽이입니다']) assert.ok(accepts(['달팽이'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['금강산이에요', '금강산 입니다']) assert.ok(accepts(['금강산'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['달팽', '예요', '달팽이가 아니에요', '개구리예요']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);

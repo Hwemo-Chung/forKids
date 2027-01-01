@@ -29,9 +29,10 @@ const dropMarks = (s) => s.replace(/[,!?"()[\]…·・･、。『』「」〈�
 const trimZeros = (s) => s.replace(/(\d)\.(\d*[1-9])?0+(?!\d)/g, (_, a, b) => a + (b ? `.${b}` : ''));
 
 // 수 뒤의 단위 이름은 기호로 맞춥니다(18제곱미터 = 18m², 12리터 = 12L). 긴 이름이 먼저 와야 합니다.
-const UNIT_WORDS = { 세제곱센티미터: 'cm3', 제곱센티미터: 'cm2', 세제곱미터: 'm3', 제곱킬로미터: 'km2', 제곱미터: 'm2', 센티미터: 'cm', 밀리미터: 'mm', 킬로미터: 'km', 밀리리터: 'ml', 킬로그램: 'kg', 미터: 'm', 리터: 'l', 그램: 'g', 퍼센트: '%' };
+const UNIT_WORDS = { 세제곱센티미터: 'cm3', 제곱센티미터: 'cm2', 세제곱미터: 'm3', 제곱킬로미터: 'km2', 제곱미터: 'm2', 센티미터: 'cm', 밀리미터: 'mm', 킬로미터: 'km', 밀리리터: 'ml', 킬로그램: 'kg', 미터: 'm', 리터: 'l', 그램: 'g', 퍼센트: '%', 피피엠: 'ppm' };
 const UNIT_RE = new RegExp(`(^|\\d)(${Object.keys(UNIT_WORDS).join('|')})`, 'g');
-const unitWords = (s, lead = false) => s.replace(UNIT_RE, (m, d, w) => (d || lead ? d + UNIT_WORDS[w] : m));
+// 수 앞의 '섭씨'는 뒤의 ℃·도와 뜻이 겹쳐 뺍니다(섭씨 16도 = 16도).
+const unitWords = (s, lead = false) => s.replace(/섭씨(?=-?\d)/g, '').replace(UNIT_RE, (m, d, w) => (d || lead ? d + UNIT_WORDS[w] : m));
 // NFKC는 ㎤·cm³·cm3처럼 같은 단위를 한 가지로 맞춥니다.
 export const answerKey = (s) => unitWords(trimZeros(dropMarks(unify(s).normalize('NFKC'))).toLowerCase().replace(/[\s']/g, ''));
 const ENDINGS = ['이에요', '예요', '입니다', '이요', '이다', '요', '다'];
@@ -71,13 +72,23 @@ export function samePolygon(expected, actual) {
 // 낱말의 괄호는 뜻을 가리는 표시라 읽거나 답할 때 뺍니다.
 export const bare = (s) => s.replace(/\([^)]*\)/g, '');
 export const wordAnswers = (w) => [...new Set([bare(w), w, ...(w === '돌아가다(높임)' ? ['돌아가시다'] : [])])];
+// 영어 답은 문장으로 써도 맞습니다(He saw a paper pinwheel.). 정답 앞에는 주어·동사 같은 틀말만 와야 해서
+// not·than·and나 다른 꾸밈말(a plastic pinwheel)이 붙으면 틀립니다. 맨 앞의 대문자 낱말은 이름(Noa likes …)으로 봅니다.
+const FRAME = new Set(('a an the it it\'s its this that that\'s is are was were am be i i\'m i\'ll you he he\'s she she\'s we they they\'re '
+  + 'my your his her our their can will would could do does did to at in on of for about saw see sees like likes liked love loves loved '
+  + 'enjoy enjoys enjoyed want wants wanted read reads go goes went friend total answer name place job good really usually also').split(' '));
+const inSentence = (answers, value) => {
+  const words = unify(value).trim().split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}¥$]+|[^\p{L}\p{N}%']+$/gu, '')).filter(Boolean);
+  return words.some((_, k) => k > 0 && k <= 6 && accepts(answers, words.slice(k).join(' '))
+    && words.slice(0, k).every((w, i) => FRAME.has(w.toLowerCase()) || (i === 0 && k > 1 && /^\p{Lu}/u.test(w))));
+};
 // '무엇을 샀나요?'에 '우산을'이라고 쓰거나 '4dL = ___mL'에 '400mL'라고 빈칸 뒤의 말까지 쓴 답도 맞습니다.
 const JOSA = ['을', '를', '이', '가', '은', '는'];
 export const isCorrect = (q, value) => {
   if (q.type === 'choice') return value === q.answer;
   if (q.type === 'order') return Array.isArray(value) && value.length === q.answer.length && q.answer.every((item, i) => item === value[i]);
   if (q.type === 'draw') return samePolygon(q.answer, value);
-  if (accepts(q.answers, value)) return true;
+  if (accepts(q.answers, value) || inSentence(q.answers, value)) return true;
   const given = answerKey(value);
   const after = unitWords(answerKey(q.q.split('___')[1] ?? ''), true);
   const extra = q.type === 'blank' ? [...after].map((_, i) => after.slice(0, i + 1)) : JOSA;
