@@ -4,7 +4,7 @@ import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf } from './lib.mjs';
-import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings } from '../web/src/text.js';
+import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings, wordAnswers } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
 import { misreadings } from '../web/src/kana.js';
@@ -93,8 +93,9 @@ const covered = (paths, size) => numbersAt(paths, size).some(([x, y], i, all) =>
 const drawings = [...Object.keys(STROKES).map((j) => [j, jamoParts(j)]), ...Object.entries(loadStrokes(loadUnits()))];
 assert.deepEqual(drawings.filter(([, paths]) => [7, 9, 10].some((size) => (size !== 10 || paths.length <= 8) && covered(paths, size))).map(([c]) => c), [], '획 번호가 서로 가려짐');
 
+for (const said of ['돌아가다', '돌아가시다']) assert.ok(accepts(wordAnswers('돌아가다(높임)'), said), `괄호 표기 낱말 답: ${said}`);
 const wordGradesData = loadWords();
-assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129]], '1·2학년 낱말 235개');
+assert.deepEqual(wordGradesData.map(({ grade, steps }) => [grade, steps.flatMap((s) => s.words).length]), [[1, 106], [2, 129], [3, 339], [4, 326]], '1~4학년 낱말 900개');
 for (const { steps } of wordGradesData) {
   const pool = steps.flatMap((s) => s.words);
   for (const w of pool) {
@@ -110,11 +111,11 @@ for (const { steps } of wordGradesData) {
 }
 const spellingGradesData = loadSpelling();
 // 예문은 낱말의 쓰임을 보여야 합니다. '-다'로 끝나는 말은 모양이 바뀌므로 앞부분만 견줍니다.
-const CHANGED = { 돕다: '도왔' };
+const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다: '미웠' };
 for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
   assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
 }
-assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13]], '1~3학년 맞춤법 29단계');
+assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13], [4, 14]], '1~4학년 맞춤법 43단계');
 const extraBook = books(SUBJECTS, [{ id: 'g1-korean-33', subject: 'g1-korean', week: 33 }]).find((b) => b.file === 'g1-korean-3');
 assert.equal(extraBook?.label, '국어 보탬 단원', '33주부터는 보탬 단원으로 표시');
 
@@ -154,7 +155,7 @@ try {
     const tab = await wide.newPage();
     await prepare(tab);
     const screens = [...units.map((u) => `/u/${u.id}/read`), ...['words', 'ask', 'write', 'dict', 'quiz', 'kanji'].map((name) => `/u/math-01/${name}`),
-      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/words', '/words/g1-01', '/spelling', '/spelling/g1-01', '/spelling/g3-02', '/today', '/review', '/parent'];
+      '/', '/s/korean', '/hangul', '/hangul/h08', '/kana', '/kana/k11', '/kanji', '/kanji/g1-06', '/words', '/words/g1-01', '/words/g3-01', '/spelling', '/spelling/g1-01', '/spelling/g3-02', '/today', '/review', '/parent'];
     for (const hash of screens) {
       await open(tab, hash);
       assert.ok((await overflow(tab)) <= 0, `가로 넘침: ${hash} ${width}px`);
@@ -608,8 +609,9 @@ try {
   await traveller.setOffline(true);
   await offline.reload();
   await offline.waitForSelector('.hero');
-  const last = Math.max(...units.map((u) => u.week));
-  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-${last}/kanji`);
+  // 보탬 단원 때문에 과목마다 마지막 주가 다릅니다.
+  const last = (s) => Math.max(...units.filter((u) => u.subject === s).map((u) => u.week));
+  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-${last(s)}/kanji`);
   assert.ok((await offline.locator('.strokes .ink').count()) > 0, '인터넷 없이 획순 보기');
   assert.ok(await offline.evaluate(() => document.fonts.load("20px 'Klee One'", '漢字').then((f) => f.every((x) => x.status === 'loaded'))), '인터넷 없이 글꼴 보기');
   await traveller.close();

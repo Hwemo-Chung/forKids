@@ -53,6 +53,7 @@ td:first-child { font-size: 13pt; white-space: nowrap; }
 .kanji-line svg path { fill: none; stroke: #555; stroke-width: 3; stroke-linecap: round; }
 .kanji-line svg text { font: 7px sans-serif; fill: #c2410c; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 1.6; }
 .kanji-line .info { flex: 1; display: grid; font-size: 10.5pt; line-height: 1.75; }
+.kanji-line .info > [lang="ja"] { font-size: 9pt; line-height: 1.45; }
 .recall { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 1mm 3mm; align-items: end; font-size: 14pt; }
 .recall i { border-bottom: .5pt solid #888; height: 8mm; }
 .tight .q { margin: 0; line-height: 1.35; }

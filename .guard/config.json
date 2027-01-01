@@ -1,0 +1,50 @@
+{
+  "exclude": [],
+  "rules": {},
+  "ui": [
+    {
+      "name": "forkids",
+      "build": "npm run build",
+      "static": "dist",
+      "routes": [
+        {
+          "path": "/",
+          "see": "두 나라 배움터"
+        },
+        {
+          "path": "/#/s/korean"
+        },
+        {
+          "path": "/#/u/korean-01/read"
+        },
+        {
+          "path": "/#/hangul"
+        },
+        {
+          "path": "/#/kana"
+        },
+        {
+          "path": "/#/kanji"
+        },
+        {
+          "path": "/#/review"
+        },
+        {
+          "path": "/#/parent"
+        }
+      ],
+      "viewports": [
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "name": "desktop",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    }
+  ]
+}

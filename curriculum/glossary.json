@@ -768,6 +768,54 @@
   "extra": ""
  },
  {
+  "subject": "g1-korean",
+  "unit": "g1-korean-33",
+  "word": "차례",
+  "ja": "じゅんばん",
+  "meaning": "여럿이 함께할 때 한 사람씩 돌아가며 맡는 순서",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-33",
+  "word": "끄덕이다",
+  "ja": "うなずく",
+  "meaning": "알겠다는 뜻으로 고개를 아래위로 가볍게 움직이다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-33",
+  "word": "번갈다",
+  "ja": "かわるがわる",
+  "meaning": "한 사람이 한 다음 다른 사람이 차례로 하다",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-34",
+  "word": "발표",
+  "ja": "はっぴょう",
+  "meaning": "여러 사람 앞에서 경험이나 생각을 말하는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-34",
+  "word": "자세",
+  "ja": "しせい",
+  "meaning": "몸을 움직이거나 가누는 모양",
+  "extra": ""
+ },
+ {
+  "subject": "g1-korean",
+  "unit": "g1-korean-34",
+  "word": "또렷하다",
+  "ja": "はっきり している",
+  "meaning": "말이나 소리가 분명하여 알아듣기 쉽다",
+  "extra": ""
+ },
+ {
   "subject": "g1-writing",
   "unit": "g1-writing-01",
   "word": "누나",
@@ -1824,6 +1872,54 @@
   "extra": ""
  },
  {
+  "subject": "g1-life",
+  "unit": "g1-life-05",
+  "word": "보도",
+  "ja": "歩道《ほどう》",
+  "meaning": "사람이 안전하게 걸을 수 있도록 길 옆에 마련된 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-05",
+  "word": "신호등",
+  "ja": "信号機《しんごうき》",
+  "meaning": "사람과 차가 안전하게 다니도록 불빛으로 알려 주는 장치",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-05",
+  "word": "횡단보도",
+  "ja": "横断歩道《おうだんほどう》",
+  "meaning": "사람들이 안전하게 길을 건너도록 표시한 곳",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-06",
+  "word": "준비물",
+  "ja": "用意《ようい》する もの",
+  "meaning": "어떤 일을 하기 전에 미리 갖추는 물건",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-06",
+  "word": "손 씻기",
+  "ja": "手《て》あらい",
+  "meaning": "손을 물로 깨끗이 씻는 일",
+  "extra": ""
+ },
+ {
+  "subject": "g1-life",
+  "unit": "g1-life-06",
+  "word": "아침밥",
+  "ja": "あさごはん",
+  "meaning": "아침에 먹는 밥",
+  "extra": ""
+ },
+ {
   "subject": "g2-korean",
   "unit": "g2-korean-01",
   "word": "방금",
@@ -2845,6 +2941,70 @@
   "word": "눈보라",
   "ja": "ふぶき",
   "meaning": "바람에 세차게 날리는 눈",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-33",
+  "word": "매체",
+  "ja": "媒体《ばいたい》",
+  "meaning": "생각이나 소식을 전하는 데 쓰는 도구",
+  "extra": "媒體"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-33",
+  "word": "매체 자료",
+  "ja": "メディアの 内容《ないよう》",
+  "meaning": "매체를 통해 사람들에게 전해지는 그림, 글, 영상 따위",
+  "extra": "媒體資料"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-33",
+  "word": "광고",
+  "ja": "広告《こうこく》",
+  "meaning": "물건이나 행사를 알리려고 만든 글이나 그림",
+  "extra": "廣告"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-33",
+  "word": "알리다",
+  "ja": "知《し》らせる",
+  "meaning": "다른 사람도 알 수 있게 소식이나 뜻을 전하다",
+  "extra": ""
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-34",
+  "word": "훈민정음",
+  "ja": "フンミンジョンウム",
+  "meaning": "세종이 만든 새 글자의 이름이자, 그 글자를 설명한 책의 이름",
+  "extra": "訓民正音"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-34",
+  "word": "자음",
+  "ja": "子音《しいん》",
+  "meaning": "숨길이 좁아지거나 막히며 나는 소리",
+  "extra": "子音"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-34",
+  "word": "모음",
+  "ja": "母音《ぼいん》",
+  "meaning": "숨길이 막히지 않고 나는 소리",
+  "extra": "母音"
+ },
+ {
+  "subject": "g2-korean",
+  "unit": "g2-korean-34",
+  "word": "본뜨다",
+  "ja": "かたどる",
+  "meaning": "어떤 모양을 본으로 삼아 닮게 만들다",
   "extra": ""
  },
  {
@@ -4382,6 +4542,38 @@
   "ja": "かかと",
   "meaning": "발의 뒤쪽 끝부분",
   "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-05",
+  "word": "계절",
+  "ja": "季節《きせつ》",
+  "meaning": "봄, 여름, 가을, 겨울처럼 한 해를 나눈 때",
+  "extra": "季節"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-05",
+  "word": "동네 행사",
+  "ja": "地域《ちいき》の 行事《ぎょうじ》",
+  "meaning": "이웃들이 함께 준비하거나 참여하는 동네의 활동",
+  "extra": "地域行事"
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-05",
+  "word": "본오도리",
+  "ja": "盆踊《ぼんおど》り",
+  "meaning": "여름 축제에서 여러 사람이 둥글게 서서 음악에 맞춰 추는 춤",
+  "extra": ""
+ },
+ {
+  "subject": "g2-life",
+  "unit": "g2-life-05",
+  "word": "게시판",
+  "ja": "掲示板《けいじばん》",
+  "meaning": "알림이나 안내를 붙여 두는 판",
+  "extra": "揭示板"
  },
  {
   "subject": "korean",
@@ -8480,6 +8672,134 @@
   "extra": "方法"
  },
  {
+  "subject": "math",
+  "unit": "math-33",
+  "word": "10배",
+  "ja": "十倍《じゅうばい》",
+  "meaning": "기준이 되는 수의 열 배인 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-33",
+  "word": "100배",
+  "ja": "百倍《ひゃくばい》",
+  "meaning": "기준이 되는 수의 백 배인 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-33",
+  "word": "1000배",
+  "ja": "千倍《せんばい》",
+  "meaning": "기준이 되는 수의 천 배인 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-33",
+  "word": "10으로 나누기",
+  "ja": "十《じゅう》でわること",
+  "meaning": "수를 10으로 나누는 계산",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-34",
+  "word": "묶음의 수",
+  "ja": "ふくろの数《かず》",
+  "meaning": "같은 수를 담은 봉지가 몇 개인지 나타내는 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-34",
+  "word": "한 묶음의 수",
+  "ja": "ひとふくろの数《かず》",
+  "meaning": "봉지 하나에 담긴 물건의 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-34",
+  "word": "곱셈식",
+  "ja": "かけ算《ざん》の式《しき》",
+  "meaning": "곱셈을 수와 기호로 나타낸 식",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-34",
+  "word": "곱하는 수의 순서",
+  "ja": "かける数《かず》の順《じゅん》",
+  "meaning": "곱셈식에서 두 수가 놓인 차례",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-35",
+  "word": "0.1",
+  "ja": "0.1",
+  "meaning": "1을 10으로 똑같이 나눈 하나",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-35",
+  "word": "소수 한 자리 수",
+  "ja": "小数第一位《しょうすうだいいちい》までの数《かず》",
+  "meaning": "소수점 바로 오른쪽 자리까지 나타낸 수",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-35",
+  "word": "분모가 같은 분수",
+  "ja": "分母《ぶんぼ》が同《おな》じ分数《ぶんすう》",
+  "meaning": "분수의 아래 수가 같은 경우",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-35",
+  "word": "분자끼리 계산",
+  "ja": "分子《ぶんし》どうしの計算《けいさん》",
+  "meaning": "분모가 같을 때 분자만 더하거나 빼는 계산",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-36",
+  "word": "윗알",
+  "ja": "五玉《ごだま》",
+  "meaning": "수판의 가름대 위에 있는 알. 하나가 5를 나타냄",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-36",
+  "word": "아래알",
+  "ja": "一玉《いちだま》",
+  "meaning": "수판의 가름대 아래에 있는 알. 하나가 1을 나타냄",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-36",
+  "word": "가름대",
+  "ja": "梁《はり》",
+  "meaning": "윗알과 아래알을 나누려고 가로로 댄 막대",
+  "extra": ""
+ },
+ {
+  "subject": "math",
+  "unit": "math-36",
+  "word": "정위점",
+  "ja": "定位点《ていいてん》",
+  "meaning": "수의 자리를 정할 때 기준으로 삼는 점",
+  "extra": ""
+ },
+ {
   "subject": "science",
   "unit": "science-01",
   "word": "관찰",
@@ -9501,6 +9821,102 @@
   "word": "먹이 사슬",
   "ja": "食物《しょくもつ》れんさ",
   "meaning": "먹고 먹히는 관계가 이어진 것",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-33",
+  "word": "평면거울",
+  "ja": "平面鏡《へいめんきょう》",
+  "meaning": "반사면이 평평한 거울",
+  "extra": "平面"
+ },
+ {
+  "subject": "science",
+  "unit": "science-33",
+  "word": "반사",
+  "ja": "反射《はんしゃ》",
+  "meaning": "빛이 물체에 닿아 되돌아오는 현상",
+  "extra": "反射"
+ },
+ {
+  "subject": "science",
+  "unit": "science-33",
+  "word": "겹치다",
+  "ja": "重《かさ》なる",
+  "meaning": "둘 이상이 같은 곳에 포개지다",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-33",
+  "word": "온도계",
+  "ja": "温度計《おんどけい》",
+  "meaning": "물체의 따뜻하고 차가운 정도를 재는 도구",
+  "extra": "溫度計"
+ },
+ {
+  "subject": "science",
+  "unit": "science-34",
+  "word": "찰흙",
+  "ja": "ねん土《ど》",
+  "meaning": "손으로 빚어 모양을 바꿀 수 있는 찰진 흙",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-34",
+  "word": "식용유",
+  "ja": "食用油《しょくようゆ》",
+  "meaning": "음식을 만들 때 쓰는 기름",
+  "extra": "食用油"
+ },
+ {
+  "subject": "science",
+  "unit": "science-34",
+  "word": "눈금",
+  "ja": "目盛《めも》り",
+  "meaning": "양이나 길이를 읽을 수 있게 표시한 선",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-34",
+  "word": "재료",
+  "ja": "材料《ざいりょう》",
+  "meaning": "물건을 만들거나 어떤 일을 하는 데 쓰는 것",
+  "extra": "材料"
+ },
+ {
+  "subject": "science",
+  "unit": "science-35",
+  "word": "일시 자석",
+  "ja": "一時的《いちじてき》な磁石《じしゃく》",
+  "meaning": "자석 가까이에서만 잠시 자석의 성질을 띠는 물체",
+  "extra": "一時磁石"
+ },
+ {
+  "subject": "science",
+  "unit": "science-35",
+  "word": "클립",
+  "ja": "クリップ",
+  "meaning": "종이나 문서를 끼워 두는 작은 기구",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-35",
+  "word": "약하다",
+  "ja": "弱《よわ》い",
+  "meaning": "힘이나 세기가 세지 않은 상태",
+  "extra": ""
+ },
+ {
+  "subject": "science",
+  "unit": "science-35",
+  "word": "끌어당기다",
+  "ja": "引《ひ》きつける",
+  "meaning": "가까이 오게 잡아당기다",
   "extra": ""
  },
  {
@@ -10526,6 +10942,102 @@
   "ja": "聞《き》き手《て》",
   "meaning": "발표를 듣는 사람들",
   "extra": "聽衆"
+ },
+ {
+  "subject": "social",
+  "unit": "social-33",
+  "word": "인구",
+  "ja": "人口《じんこう》",
+  "meaning": "일정한 지역에 사는 사람의 수",
+  "extra": "人口"
+ },
+ {
+  "subject": "social",
+  "unit": "social-33",
+  "word": "토지 이용",
+  "ja": "土地利用《とちりよう》",
+  "meaning": "땅을 집, 길, 공원, 밭처럼 쓰는 모습",
+  "extra": "土地利用"
+ },
+ {
+  "subject": "social",
+  "unit": "social-33",
+  "word": "통계",
+  "ja": "統計《とうけい》",
+  "meaning": "여러 수를 모아 차이를 알아보기 쉽게 나타낸 자료",
+  "extra": "統計"
+ },
+ {
+  "subject": "social",
+  "unit": "social-33",
+  "word": "연표",
+  "ja": "年表《ねんぴょう》",
+  "meaning": "일어난 일을 시간 차례대로 나타낸 표",
+  "extra": "年表"
+ },
+ {
+  "subject": "social",
+  "unit": "social-34",
+  "word": "공공시설",
+  "ja": "公共施設《こうきょうしせつ》",
+  "meaning": "나라나 시가 여러 사람이 함께 쓰도록 마련한 시설",
+  "extra": "公共施設"
+ },
+ {
+  "subject": "social",
+  "unit": "social-34",
+  "word": "세금",
+  "ja": "税金《ぜいきん》",
+  "meaning": "나라나 시가 여러 사람을 위한 일에 쓰려고 거두는 돈",
+  "extra": "稅金"
+ },
+ {
+  "subject": "social",
+  "unit": "social-34",
+  "word": "예산",
+  "ja": "予算《よさん》",
+  "meaning": "어디에 쓸 돈을 미리 정해 둔 것",
+  "extra": "豫算"
+ },
+ {
+  "subject": "social",
+  "unit": "social-34",
+  "word": "운영",
+  "ja": "運営《うんえい》",
+  "meaning": "시설이나 조직을 맡아 꾸려 나감",
+  "extra": "運營"
+ },
+ {
+  "subject": "social",
+  "unit": "social-35",
+  "word": "국기",
+  "ja": "国旗《こっき》",
+  "meaning": "나라를 나타내도록 정한 깃발",
+  "extra": "國旗"
+ },
+ {
+  "subject": "social",
+  "unit": "social-35",
+  "word": "태극기",
+  "ja": "韓国《かんこく》の国旗《こっき》",
+  "meaning": "대한민국을 나타내는 국기",
+  "extra": "太極旗"
+ },
+ {
+  "subject": "social",
+  "unit": "social-35",
+  "word": "해 무늬",
+  "ja": "太陽《たいよう》の丸《まる》",
+  "meaning": "일본 국기 가운데에 있는 둥근 해 표시",
+  "extra": "日章"
+ },
+ {
+  "subject": "social",
+  "unit": "social-35",
+  "word": "존중",
+  "ja": "尊重《そんちょう》",
+  "meaning": "소중히 여기고 예를 갖춤",
+  "extra": "尊重"
  },
  {
   "subject": "history",
@@ -12576,6 +13088,70 @@
   "extra": "轉學"
  },
  {
+  "subject": "g4-korean",
+  "unit": "g4-korean-33",
+  "word": "저작권",
+  "ja": "著作権《ちょさくけん》",
+  "meaning": "글·그림·사진처럼 창작한 것을 만든 사람이 지닌 권리",
+  "extra": "著作權"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-33",
+  "word": "이용 조건",
+  "ja": "利用条件《りようじょうけん》",
+  "meaning": "자료를 어떤 곳에 어떻게 쓸 수 있는지 정한 약속",
+  "extra": "利用條件"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-33",
+  "word": "허락",
+  "ja": "許可《きょか》",
+  "meaning": "다른 사람이 어떤 일을 해도 된다고 인정해 주는 일",
+  "extra": "許諾"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-33",
+  "word": "개인 정보",
+  "ja": "個人情報《こじんじょうほう》",
+  "meaning": "이름이나 얼굴처럼 누구인지 알아볼 수 있게 하는 정보",
+  "extra": "個人情報"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-34",
+  "word": "서운하다",
+  "ja": "残念《ざんねん》に感《かん》じる",
+  "meaning": "마음에 모자라 아쉽거나 섭섭한 느낌이 들다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-34",
+  "word": "오해",
+  "ja": "誤解《ごかい》",
+  "meaning": "말이나 생각의 뜻을 잘못 알아들음",
+  "extra": "誤解"
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-34",
+  "word": "되묻다",
+  "ja": "聞《き》き返《かえ》す",
+  "meaning": "잘 모르거나 다시 확인하려고 질문하다",
+  "extra": ""
+ },
+ {
+  "subject": "g4-korean",
+  "unit": "g4-korean-34",
+  "word": "관계",
+  "ja": "関係《かんけい》",
+  "meaning": "둘 이상의 사람이나 일이 서로 이어진 사이",
+  "extra": "關係"
+ },
+ {
   "subject": "g4-writing",
   "unit": "g4-writing-01",
   "word": "분실물",
@@ -13598,6 +14174,38 @@
   "ja": "遮断機《しゃだんき》",
   "meaning": "건널목에서 길을 막았다가 여는 장치",
   "extra": "遮斷機"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-33",
+  "word": "설문",
+  "ja": "アンケート",
+  "meaning": "여러 사람에게 같은 질문을 하여 답을 모으는 일",
+  "extra": "設問"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-33",
+  "word": "항목",
+  "ja": "項目《こうもく》",
+  "meaning": "전체를 이루는 낱낱의 부분이나 갈래",
+  "extra": "項目"
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-33",
+  "word": "막대그래프",
+  "ja": "棒《ぼう》グラフ",
+  "meaning": "막대 모양으로 수나 양을 나타낸 그래프",
+  "extra": ""
+ },
+ {
+  "subject": "g4-writing",
+  "unit": "g4-writing-33",
+  "word": "단위",
+  "ja": "単位《たんい》",
+  "meaning": "수나 양을 셀 때 기준이 되는 하나",
+  "extra": "單位"
  },
  {
   "subject": "g4-math",
@@ -14814,6 +15422,102 @@
   "ja": "国旗《こっき》",
   "meaning": "한 나라를 나타내는 깃발",
   "extra": "國旗"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-11",
+  "word": "북단",
+  "ja": "北端《ほくたん》",
+  "meaning": "한 지역의 북쪽 끝",
+  "extra": "北端"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-11",
+  "word": "해협",
+  "ja": "海峡《かいきょう》",
+  "meaning": "두 육지 사이에 끼어 있고 양쪽이 넓은 바다로 통하는 좁고 긴 바다",
+  "extra": "海峽"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-11",
+  "word": "내륙",
+  "ja": "内陸《ないりく》",
+  "meaning": "바다에서 멀리 떨어진 육지의 안쪽",
+  "extra": "內陸"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-11",
+  "word": "태평양",
+  "ja": "太平洋《たいへいよう》",
+  "meaning": "일본 동쪽에 펼쳐진 큰 바다",
+  "extra": "太平洋"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-12",
+  "word": "산지",
+  "ja": "山地《さんち》",
+  "meaning": "산이 많고 평지는 적은 지대",
+  "extra": "山地"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-12",
+  "word": "해안",
+  "ja": "海岸《かいがん》",
+  "meaning": "바다와 육지가 맞닿는 부분",
+  "extra": "海岸"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-12",
+  "word": "경계",
+  "ja": "境界《きょうかい》",
+  "meaning": "서로 다른 곳을 나누는 한계",
+  "extra": "境界"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-12",
+  "word": "동서",
+  "ja": "東西《とうざい》",
+  "meaning": "동쪽과 서쪽을 아울러 이르는 말",
+  "extra": "東西"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-13",
+  "word": "섬",
+  "ja": "島《しま》",
+  "meaning": "사방이 물로 둘러싸인 땅",
+  "extra": ""
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-13",
+  "word": "서단",
+  "ja": "西端《せいたん》",
+  "meaning": "한 지역의 서쪽 끝",
+  "extra": "西端"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-13",
+  "word": "맞은편",
+  "ja": "対岸《たいがん》",
+  "meaning": "서로 마주 바라보이는 편",
+  "extra": "便"
+ },
+ {
+  "subject": "g4-social",
+  "unit": "g4-social-13",
+  "word": "남서쪽",
+  "ja": "南西《なんせい》",
+  "meaning": "남쪽과 서쪽 사이의 방향",
+  "extra": "南西"
  },
  {
   "subject": "g4-english",
