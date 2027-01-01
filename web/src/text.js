@@ -89,6 +89,9 @@ export const isCorrect = (q, value) => {
   if (q.type === 'order') return Array.isArray(value) && value.length === q.answer.length && q.answer.every((item, i) => item === value[i]);
   if (q.type === 'draw') return samePolygon(q.answer, value);
   if (accepts(q.answers, value) || inSentence(q.answers, value)) return true;
+  // 같은 것을 두 이름으로 함께 쓴 답(명반(백반), 포자(홀씨))은 두 이름이 모두 정답일 때 맞습니다.
+  const both = typeof value === 'string' && value.match(/^([^()]+)\(([^()]+)\)$/);
+  if (both && accepts(q.answers, both[1]) && accepts(q.answers, both[2])) return true;
   const given = answerKey(value);
   const after = unitWords(answerKey(q.q.split('___')[1] ?? ''), true);
   const extra = q.type === 'blank' ? [...after].map((_, i) => after.slice(0, i + 1)) : JOSA;
