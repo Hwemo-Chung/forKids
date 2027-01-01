@@ -23,10 +23,10 @@ const GRADES = [
   [3, ['korean', 'writing', 'english', 'math', 'science', 'social', 'history']],
   [4, ['korean', 'writing', 'math', 'science', 'social', 'english']],
   [5, ['korean', 'writing', 'math', 'science', 'social', 'history', 'english']],
-  [6, ['korean', 'writing', 'math', 'science', 'social', 'history', 'english']],
+  [6, ['korean', 'writing', 'math', 'science', 'social', 'english']],
 ];
 // 3학년은 학년을 나누기 전에 만들었습니다. 이미 저장된 학습 기록이 이어지도록 이름 앞에 g3를 붙이지 않습니다.
-// 3학년 역사는 옛날의 생활이고, 5·6학년 역사는 한국사와 일본사입니다.
+// 3학년 역사는 옛날의 생활이고, 5학년 역사는 한국사입니다. 일본사는 5학년 역사 단원 끝에 짧게 보탭니다.
 export const SUBJECTS = GRADES.flatMap(([grade, kinds]) => kinds.map((kind) => ({
   id: grade === 3 ? kind : `g${grade}-${kind}`, grade, dir: grade === 3 ? kind : `g${grade}/${kind}`, ...KINDS[kind],
   ...(kind === 'history' && grade > 3 ? { ja: '歴史《れきし》' } : {}) })));
