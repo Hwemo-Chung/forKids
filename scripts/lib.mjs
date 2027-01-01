@@ -138,6 +138,7 @@ export function loadHangul() {
 export const loadKana = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/kana/lessons.json'), 'utf8'));
 
 const KANJI = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-grades.json'), 'utf8'));
+const KANJI_READINGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-readings.json'), 'utf8'));
 export function loadKanji() {
   return Object.keys(KANJI).map(Number).flatMap((grade) => {
     const file = path.join(ROOT, `content/kanji/g${grade}.md`);
@@ -163,6 +164,7 @@ const rubyFault = (s) => {
 };
 export function validateKanji(grades) {
   const errors = [];
+  const taught = new Set(grades.flatMap(({ steps }) => steps.flatMap((s) => s.kanji.map((k) => k.c))));
   for (const { grade, steps } of grades) {
     const got = steps.flatMap((s) => s.kanji.map((k) => k.c));
     const missing = [...KANJI[grade]].filter((c) => !got.includes(c));
@@ -180,8 +182,23 @@ export function validateKanji(grades) {
         if (!/^[가-힣 ]+ [가-힣]$/.test(k.ko ?? '')) bad(k.where, `${k.c} 뜻과 음을 '배울 학'처럼 적음`);
         if (k.words.length !== 2 || new Set(k.words).size !== 2) bad(k.where, `${k.c} 낱말이 2개가 아님`);
         for (const w of k.words) if (rubyFault(w) || !w.replace(RUBY, '$1').includes(k.c)) bad(k.where, `${k.c} 낱말을 다시 볼 것: ${w}`);
+        const assigned = KANJI_READINGS.kanji[k.c];
+        if (!assigned) bad(k.where, `${k.c} 기준 읽기가 없음`);
+        else {
+          const forms = (value) => value.split('・').map((r) => r.replace(/[()]/g, '')).filter((r) => r && r !== '-');
+          const listed = new Set([...forms(k.on), ...forms(k.kun)]);
+          const missingReadings = assigned.readings.filter((reading) => !listed.has(reading));
+          if (missingReadings.length) bad(k.where, `${k.c} 소학교 읽기가 빠짐: ${missingReadings.join('・')}`);
+        }
       }
     });
+  }
+  for (const { word, reading, alternateSpellings = [] } of KANJI_READINGS.special) {
+    const spellings = [word, ...alternateSpellings].filter((value) => [...value].filter((c) => HAN.test(c)).every((c) => taught.has(c)));
+    if (!spellings.length) continue;
+    const found = grades.some(({ steps }) => steps.some((s) => s.kanji.some((k) => k.words.some((w) =>
+      spellings.some((spelling) => w.replace(RUBY, '$1').includes(spelling)) && w.replace(RUBY, '$2').includes(reading)))));
+    if (!found) errors.push(`소학교 付表 낱말이 빠짐: ${spellings.join('・')}《${reading}》`);
   }
   return errors;
 }
