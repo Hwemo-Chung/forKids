@@ -138,6 +138,7 @@ export function loadHangul() {
 export const loadKana = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/kana/lessons.json'), 'utf8'));
 
 const KANJI = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-grades.json'), 'utf8'));
+export const kanjiGrade = (c) => Number(Object.keys(KANJI).find((g) => KANJI[g].includes(c))) || undefined;
 const KANJI_READINGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-readings.json'), 'utf8'));
 export function loadKanji() {
   return Object.keys(KANJI).map(Number).flatMap((grade) => {

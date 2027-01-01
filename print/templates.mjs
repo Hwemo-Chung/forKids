@@ -1,4 +1,4 @@
-import { RUBY, HAN, SUBJECTS, shuffle } from '../scripts/lib.mjs';
+import { RUBY, HAN, SUBJECTS, shuffle, kanjiGrade } from '../scripts/lib.mjs';
 import { jamoParts, numbersAt } from '../web/src/strokes.js';
 import { bare } from '../web/src/text.js';
 import { drawSvg, figureSvg, svgUrl } from '../web/src/figures.js';
@@ -46,7 +46,8 @@ export function unitSheets(u, strokes) {
   const first = subjectOf(u).grade === 1;
   const newOnes = /^g1-(korean|writing)$/.test(u.subject) ? newLetters(u.week) : [];
   const size = first ? (newOnes.length || u.text.join('').length < 101 ? ' first' : ' second') : letters > 430 ? ' longest' : letters > 230 ? ' long' : '';
-  const kanji = [...new Set(u.terms.map((t) => plain(t.ja)).concat(u.ja.map(plain)).join(''))].filter((c) => HAN.test(c) && strokes[c]).slice(0, first ? 2 : 4);
+  // 따라 쓰는 한자는 일본 학교 배당표에서 그 학년까지 배우는 것만 고릅니다.
+  const kanji = [...new Set(u.terms.map((t) => plain(t.ja)).concat(u.ja.map(plain)).join(''))].filter((c) => HAN.test(c) && strokes[c] && kanjiGrade(c) <= subjectOf(u).grade).slice(0, first ? 2 : 4);
   const p1 = `<h1>${esc(u.title)}</h1><p class="sub">${ja(u.titleJa)}</p><div class="goal">${esc(u.goal)}</div>
 <h2>읽기: 소리 내어 세 번 읽고 ○를 색칠해요 ○ ○ ○</h2><div class="passage${size}">${u.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
 ${(u.figures ?? []).map(figure).join('')}
