@@ -24,10 +24,13 @@ export const soundKey = (word) => [...word].map((c) => {
 const unify = (s) => s.normalize('NFC')
   .replace(/[！-～]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
-const dropMarks = (s) => s.replace(/[,!?"()[\]…·・･、。]|\.(?!\d)/g, '');
+const dropMarks = (s) => s.replace(/[,!?"()[\]…·・･、。『』「」〈〉《》]|\.(?!\d)/g, '');
+// 소수 끝의 0은 값을 바꾸지 않으므로 지웁니다(2.50 = 2.5, 24.0% = 24%).
+const trimZeros = (s) => s.replace(/(\d)\.(\d*[1-9])?0+(?!\d)/g, (_, a, b) => a + (b ? `.${b}` : ''));
 
-export const answerKey = (s) => dropMarks(unify(s)).toLowerCase().replace(/[\s']/g, '');
-const ENDINGS = ['이에요', '예요', '입니다', '이요', '요'];
+// NFKC는 ㎤·cm³·cm3처럼 같은 단위를 한 가지로 맞춥니다.
+export const answerKey = (s) => trimZeros(dropMarks(unify(s).normalize('NFKC'))).toLowerCase().replace(/[\s']/g, '');
+const ENDINGS = ['이에요', '예요', '입니다', '이요', '이다', '요', '다'];
 export const accepts = (answers, value) => {
   const given = answerKey(value);
   const said = [given, ...ENDINGS.filter((e) => given.endsWith(e)).map((e) => given.slice(0, -e.length))];
