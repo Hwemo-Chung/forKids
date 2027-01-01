@@ -154,5 +154,5 @@ export function parent(data) {
       } }, '내보내기'), h('label', null, '가져오기 ', file),
       h('button', { class: 'btn ghost', onclick: () => { if (confirm('학습 기록을 모두 지울까요?')) { reset(); location.reload(); } } }, '기록 지우기'))),
     h('div', { class: 'card' }, h('h2', null, '출처와 라이선스'),
-      h('p', { class: 'hint' }, '한자 획순은 Ulrich Apel의 ', h('a', { href: 'https://kanjivg.tagaini.net' }, 'KanjiVG'), ' 데이터(', h('a', { href: 'https://creativecommons.org/licenses/by-sa/3.0/' }, 'CC BY-SA 3.0'), ')를 추려 썼습니다. 낱말 목록은 국립국어원 「한국어 학습용 어휘 선정 결과 보고서」(2003, 공공누리 제1유형)에서 뽑아 뜻풀이와 예문을 새로 썼습니다. 글꼴은 Gowun Dodum과 Klee One(', h('a', { href: 'https://openfontlicense.org' }, 'SIL Open Font License 1.1'), ')에서 쓰는 글자만 추렸습니다. 원고와 코드는 ', h('a', { href: 'https://github.com/Hwemo-Chung/forKids' }, 'GitHub'), '에 있습니다.')));
+      h('p', { class: 'hint' }, '한자 획순은 Ulrich Apel의 ', h('a', { href: 'https://kanjivg.tagaini.net' }, 'KanjiVG'), ' 데이터(', h('a', { href: 'https://creativecommons.org/licenses/by-sa/3.0/' }, 'CC BY-SA 3.0'), ')를 추려 썼습니다. 낱말은 국립국어원 「한국어 학습용 어휘 목록」(2003, 공공누리 제1유형)에서 골라 일부를 보태고, 뜻풀이와 예문을 새로 썼습니다. 글꼴은 Gowun Dodum과 Klee One(', h('a', { href: 'https://openfontlicense.org' }, 'SIL Open Font License 1.1'), ')에서 쓰는 글자만 추렸습니다. 원고와 코드는 ', h('a', { href: 'https://github.com/Hwemo-Chung/forKids' }, 'GitHub'), '에 있습니다.')));
 }

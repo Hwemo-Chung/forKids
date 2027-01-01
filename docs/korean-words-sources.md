@@ -2,8 +2,9 @@
 
 1~3학년 맞춤법 다지기 29단계의 규정과 낱말 쓰임을 직접 열어 확인한 기록입니다.
 
-- 이 환경에서는 `stdict.korean.go.kr` 도메인에 직접 접속할 수 없어, 표준국어대사전 뜻풀이와 어문 규범 원문을 인용한 국립국어원 공식 누리집(`korean.go.kr` 어문 규범·온라인가나다·상담 사례 모음·새국어소식·새국어생활)을 직접 열어 확인했습니다.
-- 낱말 목록 출처: 국립국어원 「한국어 학습용 어휘 선정 결과 보고서」(2003, 공공누리 제1유형). 뜻풀이와 예문은 모두 새로 썼습니다.
+- 원고를 쓸 때는 국립국어원 누리집(`korean.go.kr`)의 어문 규범, 온라인가나다, 상담 사례 모음, 새국어소식, 새국어생활을 열어 확인했습니다.
+- 2027년 1월 1일에 다시 검수하면서 아래 주소 56개가 모두 열리는지 보고, 견주는 낱말 60여 개의 뜻을 [표준국어대사전](https://stdict.korean.go.kr)에서 직접 확인했습니다. 규정은 [한글 맞춤법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001) 원문과 견주었습니다.
+- 낱말 목록 출처: 국립국어원 [한국어 학습용 어휘 목록](https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70)(2003, 공공누리 제1유형). 느낌말, 가족말 등 일부는 이 교재가 보탰습니다. 뜻풀이와 예문은 모두 새로 썼습니다.
 
 | 단계 | 내용 | 연 주소 | 결과 |
 |---|---|---|---|
@@ -36,7 +37,7 @@
 | 3-6 | 안치다·앉히다, 묻히다·무치다 (한글 맞춤법 제6항·제57항) | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=321563&pageIndex=1 · https://www.korean.go.kr/nkview/nknews/200510/87_3.html · https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=324560&pageIndex=1&searchCondition=&searchKeyword= · https://www.korean.go.kr/nkview/nklife/1986_3/6_21.html | 확인함 ('밥을 안치다/의자에 앉히다', 제6항 '묻히다' vs '나물을 무치다') |
 | 3-7 | 들르다·들리다, 벌리다·벌이다, 띄다·띠다, 바라다·바래다 | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=321294&pageIndex=1 · https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&qna_seq=331734&pageIndex=1 · https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mn_id=217&mcfaq_seq=6107 · https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&qna_seq=327210&pageIndex=1 | 확인함 (네 쌍 모두 뜻과 활용 구별, 제34항 '바라') |
 | 3-8 | 이름말 만들기: 먹이, 높이, 웃음, 걸음·거름 (한글 맞춤법 제19항) | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=313814&pageIndex=1 · https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&qna_seq=334926&pageIndex=1 · https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=97&qna_seq=335683&pageIndex=1 | 확인함 (제19항 원형 밝힘 '먹이·높이·웃음·걸음', 본뜻에서 멀어진 '거름') |
-| 3-9 | 사이시옷: 나뭇잎, 바닷가, 콧물, 촛불 (한글 맞춤법 제30항) | https://www.korean.go.kr/nkview/nknews/200503/80_3.html | 확인함 (제30항 사이시옷 표기 조건과 용례) |
+| 3-9 | 사이시옷: 나뭇잎, 바닷가, 콧물, 촛불 (한글 맞춤법 제30항) | https://www.korean.go.kr/nkview/nknews/200503/80_3.html · https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001 | 확인함 (제30항 사이시옷 표기 조건과 용례) |
 | 3-10 | 깨끗이·솔직히: '이'와 '히' (한글 맞춤법 제51항) | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=323807&pageIndex=1 | 확인함 (제51항 ㅅ 받침 어근 뒤 '-이', 그 밖의 [히] 발음 '-히') |
 | 3-11 | 왠지·웬일, 오랜만, 눈곱, 곱빼기 | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=73&qna_seq=335294&pageIndex=1 · https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mn_id=217&mcfaq_seq=6119 · https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001&regltn_no=164 · https://korean.go.kr/front/mcfaq/mcfaqView.do?mn_id=217&mcfaq_seq=5925&pageIndex=212 | 확인함 ('왠지/웬일', '오랜만', 제5항 해설 '눈곱', 제54항 해설 '곱빼기') |
 | 3-12 | -던지·-든지 (한글 맞춤법 제56항) | https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=312390&pageIndex=1 | 확인함 (제56항 과거 회상 '-던지', 선택 '-든지') |

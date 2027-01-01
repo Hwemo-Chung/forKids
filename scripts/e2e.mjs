@@ -109,6 +109,11 @@ for (const { steps } of wordGradesData) {
   }
 }
 const spellingGradesData = loadSpelling();
+// 예문은 낱말의 쓰임을 보여야 합니다. '-다'로 끝나는 말은 모양이 바뀌므로 앞부분만 견줍니다.
+const CHANGED = { 돕다: '도왔' };
+for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
+  assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
+}
 assert.deepEqual(spellingGradesData.map(({ grade, steps }) => [grade, steps.length]), [[1, 6], [2, 10], [3, 13]], '1~3학년 맞춤법 29단계');
 const extraBook = books(SUBJECTS, [{ id: 'g1-korean-33', subject: 'g1-korean', week: 33 }]).find((b) => b.file === 'g1-korean-3');
 assert.equal(extraBook?.label, '국어 보탬 단원', '33주부터는 보탬 단원으로 표시');
@@ -420,7 +425,9 @@ try {
     await page.locator('.drill > .btn').click();
   }
   assert.equal(Object.keys(await memo()).filter((k) => k.startsWith('v:')).length, firstWordStep.words.length, '낱말 결과를 기록함');
+  assert.ok(await page.locator('.word-head').first().isVisible(), '문제를 마치면 낱말 카드가 다시 보임');
   await page.getByRole('button', { name: '듣고 쓰기' }).click();
+  assert.ok(!await page.locator('.word-head').first().isVisible(), '듣고 쓰는 동안 낱말 카드를 가림');
   await page.locator('.drill input').fill(firstWordStep.words[0].w);
   await page.locator('.drill input').press('Enter');
   assert.match(await page.locator('.drill .feedback').textContent(), /정답!|아쉬워요/, '낱말 듣고 쓰기 채점');

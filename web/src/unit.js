@@ -1,13 +1,13 @@
 import { h, ja, reading, kanjiOf } from './ui.js';
 import { state, save, unit as record, touchToday, stars, progress } from './store.js';
 import { speak, speakList, stop } from './speech.js';
-import { sentences, syllable, dictationKey, spellings, align, hint } from './text.js';
-import { pad, syllablePaths } from './strokes.js';
-import { practice, handLine, canHandWrite } from './practice.js';
+import { sentences, syllable } from './text.js';
+import { pad } from './strokes.js';
+import { practice } from './practice.js';
+import { SLOW, dictationCard, reveal } from './dictation.js';
 import { question } from './quiz.js';
 
 export const TABS = [['read', '읽기'], ['words', '낱말'], ['ask', '질문'], ['write', '쓰기'], ['dict', '받아쓰기'], ['quiz', '퀴즈'], ['kanji', '한자']];
-const SLOW = 0.55;
 const say = (text, lang) => h('button', { class: 'say', 'aria-label': '소리 듣기', onclick: () => speak(text, lang) }, '🔊');
 
 function area(label, value, onInput, rows = 2) {
@@ -15,9 +15,6 @@ function area(label, value, onInput, rows = 2) {
   t.value = value ?? '';
   t.addEventListener('input', () => { onInput(t.value); touchToday(); });
   return t;
-}
-function reveal(label, ...content) {
-  return h('details', null, h('summary', null, label), h('div', { class: 'model' }, content));
 }
 
 function syllables(word) {
@@ -31,32 +28,6 @@ function syllables(word) {
     h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: () => speak(letters, undefined, SLOW) }, '🔊 천천히'),
       h('button', { class: 'btn small ghost', onclick: () => speak(letters) }, '🔊 이어서'),
       h('small', null, h('i', { class: 'cho' }, '첫소리'), ' ', h('i', { class: 'jung' }, '모음'), ' ', h('i', { class: 'jong' }, '받침'))));
-}
-
-const MARK = (o) => {
-  if (o.want === o.got) return o.got;
-  if (o.want === ' ') return h('span', { class: 'miss' }, '∨');
-  if (o.got === ' ') return h('span', { class: 'miss' }, '⌒');
-  if (!o.got) return h('span', { class: 'miss' }, '□');
-  return h(o.want ? 'span' : 's', { class: 'miss' }, o.got);
-};
-const misses = (ops) => ops.filter((o) => o.want !== o.got);
-function dictationResult(sentence, value, loose = sentence) {
-  const [ops] = spellings(loose).map((s) => align(dictationKey(s), dictationKey(value))).sort((a, b) => misses(a).length - misses(b).length);
-  const wrong = misses(ops);
-  if (!wrong.length) return { ok: true, view: [h('p', { class: 'good' }, '정확해요!'), h('p', { class: 'letters' }, sentence)] };
-  const spacing = (o) => o.want === ' ' || o.got === ' ';
-  const letters = wrong.filter((o) => !spacing(o));
-  const hints = [...new Set((letters.length ? letters : wrong).map(hint))].slice(0, 2);
-  return { ok: false, view: [
-    h('p', { class: 'bad' }, letters.length ? '거의 다 왔어요. 표시한 곳을 고쳐 보세요.' : '글자는 다 맞았어요. 띄어쓰기만 고쳐 보세요.'),
-    h('p', { class: 'letters' }, ops.map(MARK)), hints.map((t) => h('p', null, t)),
-    reveal('정답 보기', h('p', { class: 'letters' }, sentence))] };
-}
-
-function byHand(sentence) {
-  const box = h('details', { ontoggle: () => { if (box.open && !box.querySelector('.pad')) box.append(h('p', { class: 'hint' }, '한 칸에 한 글자씩 쓰고, 띄어 쓰는 곳은 한 칸을 비워요.'), handLine(sentence, syllablePaths)); } }, h('summary', null, '손으로 쓰고 글씨 확인하기'));
-  return box;
 }
 
 // 그 한자가 처음 나온 말에서 한자를 가리고 읽기를 보여 줍니다.
@@ -135,34 +106,10 @@ const views = {
     });
   },
   dict(u, r) {
-    return [h('p', { class: 'hint' }, '듣고 써 보세요. 틀려도 고쳐서 다시 확인할 수 있어요.'), u.dict.map((sentence, i) => {
-      const label = h('p', { class: 'q' });
-      const title = () => { label.textContent = `${i + 1}번 문장${r.dict[i] ? ' ✓ 맞혔어요' : ''}`; };
-      title();
-      const result = h('div', { 'aria-live': 'polite' });
-      const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': `${i + 1}번 문장 받아쓰기` });
-      const check = (e) => {
-        e.preventDefault();
-        if (!dictationKey(input.value)) {
-          result.replaceChildren(h('p', null, '먼저 듣고 써 보세요.'));
-          return;
-        }
-        const { ok, view } = dictationResult(sentence, input.value, u.loose[i]);
-        if (ok) r.dict[i] = true;
-        touchToday();
-        title();
-        result.replaceChildren(...view.flat());
-      };
-      const peek = h('button', { class: 'btn small', onclick: () => {
-        peek.textContent = sentence;
-        peek.disabled = true;
-        setTimeout(() => { peek.textContent = '다시 보기'; peek.disabled = false; }, 3000);
-      } }, '문장 보기');
-      return h('div', { class: 'card' }, label,
-        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speak(sentence) }, '🔊 듣기'), h('button', { class: 'btn ghost', onclick: () => speakList(sentence.split(' '), undefined, { rate: SLOW }) }, '🐢 낱말씩 천천히')),
-        h('form', { class: 'row dictation', onsubmit: check }, input, h('button', { class: 'btn' }, '확인')),
-        result, reveal('소리가 안 나오면: 3초 보고 쓰기', peek), canHandWrite(sentence) ? byHand(u.loose[i] ?? sentence) : null);
-    })];
+    return [h('p', { class: 'hint' }, '듣고 써 보세요. 틀려도 고쳐서 다시 확인할 수 있어요.'), u.dict.map((sentence, i) => dictationCard(sentence, u.loose[i], i, {
+      passed: () => r.dict[i],
+      onTry: (ok) => { if (ok) r.dict[i] = true; touchToday(); },
+    }))];
   },
   quiz(u, r) {
     const box = h('div');
