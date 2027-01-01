@@ -86,6 +86,7 @@ for (const [c, other, also] of [['上', '紙', 'かみ'], ['秋', '時', 'とき
   const pool = [c, other, '一', '二'].map((x) => entry.get(x));
   for (let i = 0; i < 60; i++) { const q = readQuestion(entry.get(c), pool); assert.ok(!q.q.includes(`「${c}」`) || !q.options.includes(also), `${c}는 ${also}로도 읽으므로 틀린 보기로 내지 않음`); }
 }
+// 河原・川原「かわはら」는 JMnedict(https://shirabe.dev/text/names/), 迷子「まよいご」는 Kotobank(https://kotobank.jp/word/%E8%BF%B7%E5%AD%90-632937)를 근거로 검사합니다.
 const SPECIAL_OTHER_READINGS = {
   明日: ['あした', 'みょうにち'], 河原: ['かわはら'], 川原: ['かわはら'], 昨日: ['さくじつ'], 今日: ['こんにち', 'こんち', 'こんじつ'], 果物: ['かぶつ'],
   今朝: ['こんちょう'], 景色: ['けいしょく'], 七夕: ['しちせき'], 今年: ['こんねん'], 一日: ['いちにち', 'いちじつ', 'ひとひ', 'いっぴ', 'つきたち'],
