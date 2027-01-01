@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf } from './lib.mjs';
+import { ROOT, loadUnits, loadHangul, loadStrokes, loadKana, loadKanji, loadWords, loadSpelling, strokesOf, validateKanji } from './lib.mjs';
 import { accepts, answerKey, dictationKey, align, hint, isCorrect, sentences, soundKey, spellings, wordAnswers } from '../web/src/text.js';
 import { jamoParts, numberBox, numbersAt, pointsOn, syllablePaths } from '../web/src/strokes.js';
 import { judge, lookalikes } from '../web/src/hand.js';
@@ -79,9 +79,45 @@ for (const { steps } of loadKanji()) {
   for (const k of pool.filter((p) => '三四六八'.includes(p.c))) for (let i = 0; i < 20; i++) assert.ok(!readQuestion(k, pool).options.some((o) => ['みつ', 'よつ', 'むつ', 'やつ'].includes(o)), '맞는 다른 읽기를 틀린 보기로 내지 않음');
 }
 const entry = new Map(loadKanji().flatMap(({ steps }) => steps.flatMap((s) => s.kanji)).map((k) => [k.c, k]));
+const g1 = loadKanji().find(({ grade }) => grade === 1);
+const missingReading = { ...g1, steps: g1.steps.map((s) => ({ ...s, kanji: s.kanji.map((k) => k.c === '一' ? { ...k, on: 'イツ' } : k) })) };
+assert.ok(validateKanji([missingReading]).some((error) => error.includes('一 소학교 읽기가 빠짐: イチ')), '소학교 음훈이 빠지면 검사에서 찾음');
 for (const [c, other, also] of [['上', '紙', 'かみ'], ['秋', '時', 'とき'], ['羽', '輪', 'わ'], ['種', '草', 'くさ'], ['城', '木', 'き']]) {
   const pool = [c, other, '一', '二'].map((x) => entry.get(x));
   for (let i = 0; i < 60; i++) { const q = readQuestion(entry.get(c), pool); assert.ok(!q.q.includes(`「${c}」`) || !q.options.includes(also), `${c}는 ${also}로도 읽으므로 틀린 보기로 내지 않음`); }
+}
+const SPECIAL_OTHER_READINGS = {
+  明日: ['あした', 'みょうにち'], 河原: ['かわはら'], 川原: ['かわはら'], 昨日: ['さくじつ'], 今日: ['こんにち', 'こんち', 'こんじつ'], 果物: ['かぶつ'],
+  今朝: ['こんちょう'], 景色: ['けいしょく'], 七夕: ['しちせき'], 今年: ['こんねん'], 一日: ['いちにち', 'いちじつ', 'ひとひ', 'いっぴ', 'つきたち'],
+  大人: ['たいじん', 'だいにん', 'うし', 'おおびと'], 母さん: ['かかさん'], 清水: ['せいすい', 'きよみず'], 上手: ['じょうて', 'じょうしゅ', 'うわて', 'かみて'],
+  兄さん: ['あにさん'], 姉さん: ['あねさん'], 博士: ['はくし'], 二十日: ['にじゅうにち'], 一人: ['いちにん'], 二人: ['ににん'],
+  下手: ['しもて', 'したて', 'したで'], 迷子: ['まよいご'], 真面目: ['しんめんもく', 'しんめんぼく'], 眼鏡: ['がんきょう'], 茨城: ['いばらぎ'],
+  宮城: ['きゅうじょう'], 鳥取: ['とりとり'], 大分: ['だいぶ', 'だいぶん'],
+};
+const special = JSON.parse(fs.readFileSync(path.join(ROOT, 'curriculum/kanji-readings.json'), 'utf8')).special;
+const specialYomi = new Map(special.flatMap(({ word, reading, alternateSpellings = [] }) => [[word, reading], ...alternateSpellings.map((s) => [s, reading])]));
+const marked = (word, yomi) => {
+  const parts = word.match(/[\p{Script=Han}々]+|[^\p{Script=Han}々]+/gu);
+  let offset = 0;
+  return parts.map((part, i) => {
+    if (!/[\p{Script=Han}々]/u.test(part)) { offset += part.length; return part; }
+    const next = parts.slice(i + 1).find((p) => !/[\p{Script=Han}々]/u.test(p));
+    const end = next ? yomi.indexOf(next, offset) : yomi.length;
+    assert.ok(end >= offset, `${word} 읽기를 한자와 가나에 나눔`);
+    const ruby = yomi.slice(offset, end);
+    offset = end;
+    return `${part}《${ruby}》`;
+  }).join('');
+};
+for (const [word, others] of Object.entries(SPECIAL_OTHER_READINGS)) {
+  const reading = specialYomi.get(word);
+  assert.ok(reading, `${word} 기준 읽기가 있음`);
+  const k = { c: word.match(/\p{Script=Han}/u)[0], on: '-', kun: '-', ko: '한자', words: [marked(word, reading)] };
+  for (const other of others) {
+    const decoy = { ...k, c: '偽', words: [`偽《${other}》`] };
+    const q = readQuestion(k, [k, decoy]);
+    assert.ok(!q.options.includes(other), `${word}는 ${other}로도 읽으므로 틀린 보기로 내지 않음`);
+  }
 }
 assert.match(look('川', kanjiStrokes, drawn(kanjiStrokes['川']).map((s) => [...s].reverse())).notes.join(), /반대쪽/);
 assert.match(look('二', kanjiStrokes, drawn(kanjiStrokes['二']).reverse()).notes.join(), /차례/);
