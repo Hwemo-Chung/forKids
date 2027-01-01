@@ -628,7 +628,8 @@ try {
   const names = [...received.values()].map(([url]) => url);
   const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
   if (process.env.SIZES) console.log(`첫 화면 ${Math.round(total)}KB`, [...received.values()].map(([url, size]) => `${url.split('/').pop()} ${Math.round(size / 1024)}`));
-  assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
+  // 5·6학년의 과목·한자·낱말·맞춤법 목록과 글꼴 글자가 늘어 한도를 220KB에서 240KB로 올렸습니다. 단원·획순·전체 글꼴은 여전히 받지 않습니다.
+  assert.ok(total < 240, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 240KB)`);
    assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g|figures-|quiz-items-/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
   await open(visit, '/u/korean-01/write');
   await visit.waitForLoadState('networkidle');
