@@ -609,8 +609,9 @@ try {
   await traveller.setOffline(true);
   await offline.reload();
   await offline.waitForSelector('.hero');
-  const last = Math.max(...units.map((u) => u.week));
-  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-${last}/kanji`);
+  // 보탬 단원 때문에 과목마다 마지막 주가 다릅니다.
+  const last = (s) => Math.max(...units.filter((u) => u.subject === s).map((u) => u.week));
+  for (const s of ['korean', 'english', 'math', 'science', 'social', 'history']) await open(offline, `/u/${s}-${last(s)}/kanji`);
   assert.ok((await offline.locator('.strokes .ink').count()) > 0, '인터넷 없이 획순 보기');
   assert.ok(await offline.evaluate(() => document.fonts.load("20px 'Klee One'", '漢字').then((f) => f.every((x) => x.status === 'loaded'))), '인터넷 없이 글꼴 보기');
   await traveller.close();
