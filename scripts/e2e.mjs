@@ -23,6 +23,11 @@ assert.equal(answerKey('しょうこ・りゆう。'), answerKey('しょうこ�
 assert.notEqual(answerKey('14/28'), answerKey('1428'), '분수의 빗금을 지우면 안 됨');
 for (const [a, b] of [['24.0%', '24%'], ['15.70cm', '15.7cm'], ['0.0480', '0.048'], ['9.0', '9'], ['24㎤', '24cm³'], ['24cm3', '24cm³'], ['94㎠', '94cm²'], ['『삼국유사』', '삼국유사']]) assert.equal(answerKey(a), answerKey(b), `같은 값: ${a} = ${b}`);
 for (const [a, b] of [['10.05', '10.5'], ['10', '1'], ['100', '1'], ['2.01', '2.1']]) assert.notEqual(answerKey(a), answerKey(b), `다른 값: ${a} ≠ ${b}`);
+for (const [a, b] of [['18제곱미터', '18m²'], ['12 리터', '12L'], ['5미터', '5m'], ['78.5제곱센티미터', '78.5㎠'], ['30세제곱센티미터', '30cm³'], ['2킬로그램', '2kg'], ['60퍼센트', '60%'], ['3제곱킬로미터', '3km²']]) assert.equal(answerKey(a), answerKey(b), `단위 이름: ${a} = ${b}`);
+for (const [a, b] of [['5밀리미터', '5m'], ['미터', 'm'], ['5센티미터', '5m'], ['2그램', '2kg']]) assert.notEqual(answerKey(a), answerKey(b), `다른 단위: ${a} ≠ ${b}`);
+assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5미터'), '빈칸 뒤 단위 이름까지 쓴 답');
+assert.ok(isCorrect({ type: 'blank', q: '줄의 길이는 ___cm예요.', answers: ['5'] }, '5센티미터'), '빈칸 뒤 단위 기호를 이름으로 쓴 답');
+assert.ok(!isCorrect({ type: 'blank', q: '줄의 길이는 ___미터예요.', answers: ['5'] }, '5밀리미터'), '다른 단위 이름');
 for (const said of ['달팽이', '달팽이예요.', '달팽이입니다']) assert.ok(accepts(['달팽이'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['금강산이에요', '금강산 입니다']) assert.ok(accepts(['금강산'], said), `문장으로 쓴 답: ${said}`);
 for (const said of ['달팽', '예요', '달팽이가 아니에요', '개구리예요']) assert.ok(!accepts(['달팽이'], said), `틀린 답: ${said}`);

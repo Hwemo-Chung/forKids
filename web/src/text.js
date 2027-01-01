@@ -28,8 +28,12 @@ const dropMarks = (s) => s.replace(/[,!?"()[\]…·・･、。『』「」〈�
 // 소수 끝의 0은 값을 바꾸지 않으므로 지웁니다(2.50 = 2.5, 24.0% = 24%).
 const trimZeros = (s) => s.replace(/(\d)\.(\d*[1-9])?0+(?!\d)/g, (_, a, b) => a + (b ? `.${b}` : ''));
 
+// 수 뒤의 단위 이름은 기호로 맞춥니다(18제곱미터 = 18m², 12리터 = 12L). 긴 이름이 먼저 와야 합니다.
+const UNIT_WORDS = { 세제곱센티미터: 'cm3', 제곱센티미터: 'cm2', 세제곱미터: 'm3', 제곱킬로미터: 'km2', 제곱미터: 'm2', 센티미터: 'cm', 밀리미터: 'mm', 킬로미터: 'km', 밀리리터: 'ml', 킬로그램: 'kg', 미터: 'm', 리터: 'l', 그램: 'g', 퍼센트: '%' };
+const UNIT_RE = new RegExp(`(^|\\d)(${Object.keys(UNIT_WORDS).join('|')})`, 'g');
+const unitWords = (s, lead = false) => s.replace(UNIT_RE, (m, d, w) => (d || lead ? d + UNIT_WORDS[w] : m));
 // NFKC는 ㎤·cm³·cm3처럼 같은 단위를 한 가지로 맞춥니다.
-export const answerKey = (s) => trimZeros(dropMarks(unify(s).normalize('NFKC'))).toLowerCase().replace(/[\s']/g, '');
+export const answerKey = (s) => unitWords(trimZeros(dropMarks(unify(s).normalize('NFKC'))).toLowerCase().replace(/[\s']/g, ''));
 const ENDINGS = ['이에요', '예요', '입니다', '이요', '이다', '요', '다'];
 export const accepts = (answers, value) => {
   const given = answerKey(value);
@@ -75,7 +79,7 @@ export const isCorrect = (q, value) => {
   if (q.type === 'draw') return samePolygon(q.answer, value);
   if (accepts(q.answers, value)) return true;
   const given = answerKey(value);
-  const after = answerKey(q.q.split('___')[1] ?? '');
+  const after = unitWords(answerKey(q.q.split('___')[1] ?? ''), true);
   const extra = q.type === 'blank' ? [...after].map((_, i) => after.slice(0, i + 1)) : JOSA;
   return extra.some((e) => given.endsWith(e) && accepts(q.answers, given.slice(0, -e.length)));
 };
