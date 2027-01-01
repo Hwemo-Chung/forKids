@@ -33,6 +33,34 @@ export const accepts = (answers, value) => {
   const said = [given, ...ENDINGS.filter((e) => given.endsWith(e)).map((e) => given.slice(0, -e.length))];
   return answers.map(answerKey).some((a) => said.includes(a));
 };
+const samePoint = (a, b) => a[0] === b[0] && a[1] === b[1];
+const collinear = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) === (b[1] - a[1]) * (c[0] - b[0])
+  && b[0] >= Math.min(a[0], c[0]) && b[0] <= Math.max(a[0], c[0])
+  && b[1] >= Math.min(a[1], c[1]) && b[1] <= Math.max(a[1], c[1]);
+function simpleRing(points) {
+  if (!Array.isArray(points) || points.length < 3 || points.some((p) => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isInteger))) return [];
+  const ring = points.map((p) => [...p]);
+  if (ring.length > 3 && samePoint(ring[0], ring.at(-1))) ring.pop();
+  if (new Set(ring.map(([x, y]) => `${x},${y}`)).size !== ring.length) return [];
+  let changed = true;
+  while (changed && ring.length > 3) {
+    changed = false;
+    for (let i = 0; i < ring.length; i++) {
+      if (collinear(ring[(i + ring.length - 1) % ring.length], ring[i], ring[(i + 1) % ring.length])) {
+        ring.splice(i, 1);
+        changed = true;
+        break;
+      }
+    }
+  }
+  return ring;
+}
+export function samePolygon(expected, actual) {
+  const a = simpleRing(expected);
+  const b = simpleRing(actual);
+  if (a.length < 3 || b.length !== a.length) return false;
+  return [1, -1].some((direction) => b.some((_, start) => a.every((p, i) => samePoint(p, b[(start + direction * i + b.length * 2) % b.length]))));
+}
 // 낱말의 괄호는 뜻을 가리는 표시라 읽거나 답할 때 뺍니다.
 export const bare = (s) => s.replace(/\([^)]*\)/g, '');
 export const wordAnswers = (w) => [...new Set([bare(w), w, ...(w === '돌아가다(높임)' ? ['돌아가시다'] : [])])];
@@ -40,6 +68,8 @@ export const wordAnswers = (w) => [...new Set([bare(w), w, ...(w === '돌아가�
 const JOSA = ['을', '를', '이', '가', '은', '는'];
 export const isCorrect = (q, value) => {
   if (q.type === 'choice') return value === q.answer;
+  if (q.type === 'order') return Array.isArray(value) && value.length === q.answer.length && q.answer.every((item, i) => item === value[i]);
+  if (q.type === 'draw') return samePolygon(q.answer, value);
   if (accepts(q.answers, value)) return true;
   const given = answerKey(value);
   const after = answerKey(q.q.split('___')[1] ?? '');

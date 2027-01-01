@@ -593,7 +593,7 @@ try {
   const total = [...received.values()].reduce((n, [, size]) => n + size, 0) / 1024;
   if (process.env.SIZES) console.log(`첫 화면 ${Math.round(total)}KB`, [...received.values()].map(([url, size]) => `${url.split('/').pop()} ${Math.round(size / 1024)}`));
   assert.ok(total < 220, `첫 화면이 ${Math.round(total)}KB를 받음 (한도 220KB)`);
-  assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
+   assert.ok(!names.some((n) => /units-|strokes-|gowun-all|titles-[^3]|words-g|spelling-g|figures-|quiz-items-/.test(n)), `첫 화면에 필요 없는 파일: ${names}`);
   await open(visit, '/u/korean-01/write');
   await visit.waitForLoadState('networkidle');
   assert.ok(![...received.values()].some(([url]) => url.includes('gowun-all')), '교재 글자는 추린 글꼴에 모두 있음');

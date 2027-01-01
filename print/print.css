@@ -23,6 +23,14 @@ td:first-child { font-size: 13pt; white-space: nowrap; }
 .jp { border: 1pt solid var(--c); border-radius: 2mm; padding: 1mm 4mm; font-size: 12.5pt; line-height: 2.1; }
 .jp p { margin: 0; }
 .q { font-size: 12pt; margin: 1.5mm 0 0; line-height: 1.55; }
+.lesson-figure { margin: 1.5mm auto; text-align: center; break-inside: avoid; }
+.lesson-figure img { display: block; max-width: 100%; max-height: 49mm; width: auto; height: auto; margin: auto; object-fit: contain; }
+.lesson-figure.band img { max-height: 40mm; }
+.lesson-figure.grid img, .lesson-figure.draw-grid img { max-height: 68mm; }
+.lesson-figure.protractor img { max-height: 34mm; }
+.order-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 5mm; margin: 1mm 0 2mm; padding-left: 6mm; font-size: 10.5pt; }
+.order-list li { padding-left: 1mm; }
+.order-list i { display: inline-block; width: 8mm; height: 5mm; margin-right: 1.5mm; border-bottom: .5pt solid #777; vertical-align: baseline; }
 .sheet > .lines { flex: 1 0 auto; max-height: calc(var(--rows) * 13mm); display: flex; flex-direction: column; }
 .lines i { flex: 1 0 9mm; border-bottom: .5pt solid #888; }
 .grid { display: flex; flex-wrap: wrap; border-left: .6pt solid #b07a4a; margin-bottom: 3mm; }
