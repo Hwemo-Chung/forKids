@@ -111,7 +111,7 @@ for (const { steps } of wordGradesData) {
 }
 const spellingGradesData = loadSpelling();
 // 예문은 낱말의 쓰임을 보여야 합니다. '-다'로 끝나는 말은 모양이 바뀌므로 앞부분만 견줍니다.
-const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다: '미워' };
+const CHANGED = { 돕다: '도왔', '돌아가다(높임)': '돌아가', 밉다: '미웠' };
 for (const { grade, steps } of wordGradesData) for (const { w, ex } of steps.flatMap((s) => s.words)) {
   assert.ok(ex.includes(CHANGED[w] ?? (w.endsWith('다') ? w.slice(0, Math.max(1, w.length - 2)) : w)), `${grade}학년 '${w}'이 예문에 없음: ${ex}`);
 }
